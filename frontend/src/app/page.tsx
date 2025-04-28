@@ -1,5 +1,6 @@
 'use client';
 
+import css from '@/styles/pages/homePage.module.scss'
 import { useState, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
@@ -71,36 +72,38 @@ export default function Home() {
 
   if (!isAuthenticated) {
     return (
-      <div style={{ padding: 20 }}>
-        <h1>Se connecter</h1>
-        <form onSubmit={handleLogin}>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            style={{ display: 'block', marginBottom: 10 }}
-          />
-          <input
-            type="password"
-            placeholder="Mot de passe"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={{ display: 'block', marginBottom: 10 }}
-          />
-          <button type="submit">Connexion</button>
-        </form>
-      </div>
+      <main className={css.homePage}>
+        <div>
+          <h1>Se connecter</h1>
+          <form onSubmit={handleLogin}>
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              />
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              />
+            <button type="submit">Connexion</button>
+          </form>
+        </div>
+      </main>
     );
   }
 
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Landing Page protégée</h1>
-      <p>{message}</p>
-      <button onClick={handleLogout}>Déconnexion</button>
-    </div>
+    <main className={css.homePage}>
+      <div>
+        <h1>Landing Page protégée</h1>
+        <p>{message}</p>
+        <button onClick={handleLogout}>Déconnexion</button>
+      </div>
+    </main>
   );
 }
