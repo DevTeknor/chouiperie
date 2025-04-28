@@ -27,8 +27,8 @@ CREATE TABLE users(
    user_id INT AUTO_INCREMENT,
    firstname VARCHAR(50) NOT NULL,
    lastname VARCHAR(50) NOT NULL,
-   email VARCHAR(128) NOT NULL,
-   password VARCHAR(50) NOT NULL,
+   email VARCHAR(200) NOT NULL,
+   password VARCHAR(100) NOT NULL,
    role_id INT NOT NULL,
    PRIMARY KEY(user_id),
    FOREIGN KEY(role_id) REFERENCES roles(role_id)
@@ -104,8 +104,11 @@ CREATE TABLE Asso_7(
    FOREIGN KEY(permission_id) REFERENCES permissions(permission_id)
 );
 
-INSERT INTO permissions (permission_label, level) VALUES ('admin', 100), ('sci', 75), ('family', 50), ('guest', 25), ('anonymous', 0);
+INSERT INTO permissions (permission_label, level) VALUES
+('admin', 100), ('sci', 75), ('family', 50), ('guest', 25), ('anonymous', 0);
 
-INSERT INTO roles (name) VALUES ('admin'), ('sci'), ('family'), ('guest'), ('anonymous');
+INSERT INTO roles (name) VALUES
+('admin'), ('sci'), ('family'), ('guest'), ('anonymous');
 
-INSERT INTO users (firstname, lastname, email, password, role_id) VALUES ('John', 'Doe', 'root', 'root', 1);
+INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
+('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1);

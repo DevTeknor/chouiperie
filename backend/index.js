@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const db = require('./db');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -22,9 +23,12 @@ app.get('/api/users', async (req, res) => {
       console.error(err);
       res.status(500).json({ error: 'Erreur serveur' });
     }
-  });
+});
+
+
+app.use('/api', authRoutes);
 
 // Démarrer le serveur
 app.listen(PORT, () => {
-  console.log(`✅ Serveur démarré sur http://localhost:${PORT}`);
+  console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
