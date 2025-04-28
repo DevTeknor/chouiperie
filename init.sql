@@ -111,4 +111,5 @@ INSERT INTO roles (name) VALUES
 ('admin'), ('sci'), ('family'), ('guest'), ('anonymous');
 
 INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
-('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1);
+('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1),
+('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2);

@@ -1,18 +1,18 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const db = require('../db'); // ta connexion MariaDB
+const db = require('../db');
 
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'secret-access';
 const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || 'secret-refresh';
 const ACCESS_TOKEN_EXPIRE = '15m';
 const REFRESH_TOKEN_EXPIRE = '7d';
 
-// Util: Génère un access token
+// Génère un access token
 function generateAccessToken(user) {
   return jwt.sign({ userId: user.user_id, role: user.role_id }, ACCESS_TOKEN_SECRET, { expiresIn: ACCESS_TOKEN_EXPIRE });
 }
 
-// Util: Génère un refresh token
+// Génère un refresh token
 function generateRefreshToken(user) {
   return jwt.sign({ userId: user.user_id }, REFRESH_TOKEN_SECRET, { expiresIn: REFRESH_TOKEN_EXPIRE });
 }
@@ -36,7 +36,13 @@ exports.login = async (req, res) => {
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
 
-    // Stocker le refresh token dans un cookie sécurisé
+    res.cookie('accessToken', accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'Strict',
+      maxAge: 15 * 60 * 1000 // 15 minutes
+    });
+
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -44,11 +50,26 @@ exports.login = async (req, res) => {
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 jours
     });
 
-    res.json({
-      accessToken
-    });
+    res.json({ message: 'Connexion réussie' });
   } catch (err) {
     console.error('Erreur login :', err);
     res.status(500).json({ error: 'Erreur serveur' });
   }
 };
+
+// LOGOUT
+exports.logout = (req, res) => {
+  res.clearCookie('accessToken', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'Strict'
+  });
+  res.clearCookie('refreshToken', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'Strict'
+  });
+
+  res.json({ message: 'Déconnexion réussie' });
+};
+
