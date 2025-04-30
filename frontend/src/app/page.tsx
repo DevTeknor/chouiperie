@@ -1,14 +1,17 @@
 'use client';
 
-import css from '@/styles/pages/homePage.module.scss'
+import authCss from '@/styles/pages/authPage.module.scss'
+import homeCss from '@/styles/pages/homePage.module.scss'
 import { useState, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import Header from '@/components/Headers/Header';
+import { useAuth } from '@/hooks/useAuth';
 
-export default function Home() {
+export default function HomePage() {
+  const { refetchUser } = useAuth();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
-  const [message, setMessage] = useState<string>('');
   const router = useRouter();
 
   useEffect(() => {
@@ -20,7 +23,6 @@ export default function Home() {
 
       if (res.ok) {
         const data = await res.json();
-        setMessage(data.message);
         setIsAuthenticated(true);
       } else {
         setIsAuthenticated(false);
@@ -33,7 +35,7 @@ export default function Home() {
   async function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const res = await fetch('http://localhost:5000/api/login', {
+    const res = await fetch('http://localhost:5000/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -46,24 +48,12 @@ export default function Home() {
         method: 'GET',
         credentials: 'include'
       }).then(res => res.json());
-      setMessage(data.message);
 
-      router.refresh();
+      await refetchUser();
+      router.push('/'); 
     } else {
       alert('Identifiants invalides');
     }
-  }
-
-  async function handleLogout() {
-    await fetch('http://localhost:5000/api/logout', {
-      method: 'POST',
-      credentials: 'include'
-    });
-
-    setIsAuthenticated(false);
-    setEmail('');
-    setPassword('');
-    router.refresh();
   }
 
   if (isAuthenticated === null) {
@@ -72,10 +62,10 @@ export default function Home() {
 
   if (!isAuthenticated) {
     return (
-      <main className={css.homePage}>
-        <div>
-          <h1>Se connecter</h1>
+      <main className={authCss.authPage}>
+        <article>
           <form onSubmit={handleLogin}>
+            <h2>Se connecter</h2>
             <input
               type="email"
               placeholder="Email"
@@ -92,18 +82,22 @@ export default function Home() {
               />
             <button type="submit">Connexion</button>
           </form>
-        </div>
+          <section>
+            <h2>Pourquoi se connecter ?</h2>
+            <p>Cette page est protégée par un mot de passe pour des raisons de sécurité.</p>
+            <p>Veuillez entrer vos identifiants pour accéder à la page d'accueil.</p>
+          </section>
+        </article>
       </main>
     );
   }
 
   return (
-    <main className={css.homePage}>
-      <div>
-        <h1>Landing Page protégée</h1>
-        <p>{message}</p>
-        <button onClick={handleLogout}>Déconnexion</button>
-      </div>
-    </main>
+    <>
+      <Header />
+      <main className={homeCss.homePage}>
+        <img src="/famille-view.jpg" alt="photo de famille" />
+      </main>
+    </>
   );
 }

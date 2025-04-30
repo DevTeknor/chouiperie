@@ -88,7 +88,7 @@ CREATE TABLE poll_options(
    FOREIGN KEY(poll_id) REFERENCES polls(poll_id)
 );
 
-CREATE TABLE Asso_5(
+CREATE TABLE tagger(
    image_id INT AUTO_INCREMENT,
    tag_id INT,
    PRIMARY KEY(image_id, tag_id),
@@ -96,7 +96,7 @@ CREATE TABLE Asso_5(
    FOREIGN KEY(tag_id) REFERENCES tags(tag_id)
 );
 
-CREATE TABLE Asso_7(
+CREATE TABLE autoriser(
    role_id INT AUTO_INCREMENT,
    permission_id INT,
    PRIMARY KEY(role_id, permission_id),
@@ -105,11 +105,18 @@ CREATE TABLE Asso_7(
 );
 
 INSERT INTO permissions (permission_label, level) VALUES
-('admin', 100), ('sci', 75), ('family', 50), ('guest', 25), ('anonymous', 0);
+('admin', 100), ('sci', 75), ('family', 50), ('guest', 25);
 
 INSERT INTO roles (name) VALUES
-('admin'), ('sci'), ('family'), ('guest'), ('anonymous');
+('admin'), ('sci'), ('family'), ('guest');
+
+INSERT INTO autoriser (role_id, permission_id) VALUES
+(1, 1), -- admin
+(2, 2), -- sci
+(3, 3), -- family
+(4, 4); -- guest
 
 INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
-('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1),
-('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2);
+('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2),
+('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 3),
+('Gaël', 'Chouipe-Bréus', 'gaelchouipebreus@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1);

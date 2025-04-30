@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/app/globals.scss";
+import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: "Chouiperie",
@@ -17,7 +18,9 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
-        {children}
+        <AuthProvider>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

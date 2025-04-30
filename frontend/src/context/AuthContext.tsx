@@ -1,0 +1,93 @@
+'use client';
+
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+
+type Role = 'admin' | 'sci' | 'family' | 'guest' | null;
+
+interface AuthenticatedUser {
+    userId: number;
+    firstname: string;
+    lastname: string;
+    role: Role;
+    level: number;
+}
+  
+interface AuthContextType {
+    user: AuthenticatedUser | null;
+    isAuthenticating: boolean;
+    isAuthenticated: boolean;
+    error: string | null;
+    refetchUser: () => Promise<void>;
+    logout: () => Promise<void>;
+}
+  
+const initialState: AuthContextType = {
+    user: null,
+    isAuthenticating: true,
+    isAuthenticated: false,
+    error: null,
+    refetchUser: async () => {},
+    logout: async () => {}
+  };
+
+  const AuthContext = createContext<AuthContextType>(initialState);
+
+  export const AuthProvider = ({ children }: { children: ReactNode }) => {
+    const [user, setUser] = useState<AuthenticatedUser | null>(null);
+    const [isAuthenticating, setIsAuthenticating] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+  
+    const fetchUser = async () => {
+      setIsAuthenticating(true);
+      try {
+        const res = await fetch('http://localhost:5000/api/users/me', {
+          credentials: 'include'
+        });
+  
+        if (!res.ok) throw new Error('Non authentifié');
+  
+        const data = await res.json();
+  
+        setUser({
+          userId: data.userId,
+          firstname: data.firstname,
+          lastname: data.lastname,
+          role: data.role,
+          level: data.level
+        });
+        setError(null);
+      } catch (err: any) {
+        setUser(null);
+        setError(err.message);
+      } finally {
+        setIsAuthenticating(false);
+      }
+    };
+  
+    useEffect(() => {
+      fetchUser();
+    }, []);
+
+    const logout = async () => {
+        await fetch('http://localhost:5000/api/auth/logout', {
+          method: 'POST',
+          credentials: 'include'
+        });
+        setUser(null);
+      };
+  
+    return (
+      <AuthContext.Provider value={{
+        user,
+        isAuthenticating,
+        isAuthenticated: !!user,
+        error,
+        refetchUser: fetchUser,
+        logout
+      }}>
+        {children}
+      </AuthContext.Provider>
+    );
+  };
+  
+export default AuthContext;
