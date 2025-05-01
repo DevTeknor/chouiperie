@@ -1,0 +1,63 @@
+@import '@/styles/variables';
+
+.customButton {
+    padding: 2vh 4%;
+    border-radius: 25px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.bg-transparent {
+    background-color: transparent;
+}
+.bg-white {
+    background-color: $white;
+}
+.bg-black {
+    background-color: $black;
+}
+.bg-pink {
+    background-color: $pink;
+}
+.bg-red {
+    background-color: $red;
+}
+.bg-gradient {
+    background: linear-gradient(to right, $pink, $red);
+    color: $white;
+}
+.bg-gradient:hover {
+    transition: all 0.5s ease-in-out;
+    background: linear-gradient(to right, $red, $pink);
+}
+.txt-white {
+    color: $white;
+}
+.txt-black {
+    color: $black;
+}
+.txt-primary {
+    color: $text-primary;
+}
+.txt-secondary {
+    color: $text-secondary;
+}
+.txt-pink {
+    color: $pink;
+}
+.txt-red {
+    color: $red;
+}
+.bd-white {
+    border: 1px solid $white;
+}
+.bd-black {
+    border: 1px solid $black;
+}
+.bd-pink {
+    border: 1px solid $pink;
+}
+.bd-red {
+    border: 1px solid $red;
+}

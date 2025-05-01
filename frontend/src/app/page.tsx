@@ -6,6 +6,7 @@ import { useState, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Headers/Header';
 import { useAuth } from '@/hooks/useAuth';
+import CustomButton from '@/components/Buttons/CustomButton';
 
 export default function HomePage() {
   const { refetchUser } = useAuth();
@@ -80,7 +81,7 @@ export default function HomePage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               />
-            <button type="submit">Connexion</button>
+            <CustomButton type="submit" background='bg-gradient'>Connexion</CustomButton>
           </form>
           <section>
             <h2>Pourquoi se connecter ?</h2>

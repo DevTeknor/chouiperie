@@ -111,11 +111,10 @@ INSERT INTO roles (name) VALUES
 ('admin'), ('sci'), ('family'), ('guest');
 
 INSERT INTO autoriser (role_id, permission_id) VALUES
-(1, 1), -- admin
-(2, 2), -- sci
-(3, 3), -- family
-(4, 4); -- guest
-
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4);
 INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
 ('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2),
 ('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 3),

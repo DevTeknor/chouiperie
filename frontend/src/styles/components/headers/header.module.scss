@@ -1,5 +1,27 @@
 @import '@/styles/variables';
 
-.sciHeader {
-
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 94%;
+    padding: 2vh 4% 2vh 2%;
+    // background: linear-gradient(to right, $pink, $red);
+    // color: $white;
+    div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-right: 1.5vw;
+        a {
+            display: inline;
+            margin: 0 2vw;
+            font-size: 1.1rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        button {
+            margin-left: 2vw;
+        }
+    }
 }

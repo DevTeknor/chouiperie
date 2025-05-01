@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import Link from 'next/link';
+import CustomButton from '@/components/Buttons/CustomButton';
 
 
 export default function Header() {
@@ -27,17 +28,16 @@ export default function Header() {
         <header className={css.header}>
             <h1>Bienvenue {user.firstname} ({user.role})</h1>
             <div>
-                {user.role === 'admin' ? (
-                    <>
-                        <Link href='/'>Admin panel</Link>
-                        <Link href='/'>Accès SCI</Link>
-                    </>
-                ) : user.role === 'sci' ? (
+                {user.level >= 100 &&
+                    <Link href='/'>Admin panel</Link>
+                }
+                { user.level >= 75 &&
                     <Link href='/'>Accès SCI</Link>
-                ) : (null)}
+                }
                 <Link href='/'>Galerie</Link>
                 <Link href='/'>Profil</Link>
-                <button onClick={handleLogout}>Déconnexion</button>
+                <CustomButton onClick={handleLogout}
+                background='bg-gradient' textColor='txt-white'>Déconnexion</CustomButton>
             </div>
         </header>
     )
