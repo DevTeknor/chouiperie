@@ -34,8 +34,8 @@ export default function Header() {
                 { user.level >= 75 &&
                     <Link href='/'>Accès SCI</Link>
                 }
-                <Link href='/'>Galerie</Link>
-                <Link href='/'>Profil</Link>
+                <Link href='/gallery'>Galerie</Link>
+                <Link href='/profile'>Profil</Link>
                 <CustomButton onClick={handleLogout}
                 background='bg-gradient' textColor='txt-white'>Déconnexion</CustomButton>
             </div>

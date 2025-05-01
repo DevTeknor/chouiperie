@@ -2,11 +2,13 @@ DROP DATABASE IF EXISTS chouiperie_db;
 CREATE DATABASE IF NOT EXISTS chouiperie_db;
 USE chouiperie_db;
 
-CREATE TABLE tags(
+CREATE TABLE images_tags(
    tag_id INT AUTO_INCREMENT,
    name VARCHAR(50) NOT NULL,
-   PRIMARY KEY(tag_id)
+   PRIMARY KEY(tag_id),
+   UNIQUE(name)
 );
+
 
 CREATE TABLE roles(
    role_id INT AUTO_INCREMENT,
@@ -49,11 +51,15 @@ CREATE TABLE ag_reports(
 
 CREATE TABLE images(
    image_id INT AUTO_INCREMENT,
-   image_url VARCHAR(1000) NOT NULL UNIQUE,
+   image_url VARCHAR(1000) NOT NULL,
+   description VARCHAR(1000),
+   uploaded_at DATETIME NOT NULL,
    user_id INT NOT NULL,
    PRIMARY KEY(image_id),
+   UNIQUE(image_url),
    FOREIGN KEY(user_id) REFERENCES users(user_id)
 );
+
 
 CREATE TABLE polls(
    poll_id INT AUTO_INCREMENT,
@@ -80,13 +86,14 @@ CREATE TABLE poll_options(
    FOREIGN KEY(poll_id) REFERENCES polls(poll_id)
 );
 
-CREATE TABLE tagger(
-   image_id INT AUTO_INCREMENT,
+CREATE TABLE tag(
+   image_id INT,
    tag_id INT,
    PRIMARY KEY(image_id, tag_id),
    FOREIGN KEY(image_id) REFERENCES images(image_id),
-   FOREIGN KEY(tag_id) REFERENCES tags(tag_id)
+   FOREIGN KEY(tag_id) REFERENCES images_tags(tag_id)
 );
+
 
 INSERT INTO roles (name, level) VALUES
 ('admin', 100), ('sci', 75), ('family', 50), ('guest', 25);
