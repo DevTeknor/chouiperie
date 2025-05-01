@@ -10,17 +10,9 @@ CREATE TABLE tags(
 
 CREATE TABLE roles(
    role_id INT AUTO_INCREMENT,
-   name VARCHAR(50) NOT NULL,
-   PRIMARY KEY(role_id)
-);
-
-CREATE TABLE permissions(
-   permission_id INT AUTO_INCREMENT,
-   permission_label VARCHAR(50) NOT NULL,
+   name VARCHAR(50) NOT NULL UNIQUE,
    level INT NOT NULL,
-   PRIMARY KEY(permission_id),
-   UNIQUE(permission_label),
-   UNIQUE(level)
+   PRIMARY KEY(role_id)
 );
 
 CREATE TABLE users(
@@ -57,7 +49,7 @@ CREATE TABLE ag_reports(
 
 CREATE TABLE images(
    image_id INT AUTO_INCREMENT,
-   url VARCHAR(2000) NOT NULL,
+   image_url VARCHAR(1000) NOT NULL UNIQUE,
    user_id INT NOT NULL,
    PRIMARY KEY(image_id),
    FOREIGN KEY(user_id) REFERENCES users(user_id)
@@ -96,25 +88,9 @@ CREATE TABLE tagger(
    FOREIGN KEY(tag_id) REFERENCES tags(tag_id)
 );
 
-CREATE TABLE autoriser(
-   role_id INT AUTO_INCREMENT,
-   permission_id INT,
-   PRIMARY KEY(role_id, permission_id),
-   FOREIGN KEY(role_id) REFERENCES roles(role_id),
-   FOREIGN KEY(permission_id) REFERENCES permissions(permission_id)
-);
-
-INSERT INTO permissions (permission_label, level) VALUES
+INSERT INTO roles (name, level) VALUES
 ('admin', 100), ('sci', 75), ('family', 50), ('guest', 25);
 
-INSERT INTO roles (name) VALUES
-('admin'), ('sci'), ('family'), ('guest');
-
-INSERT INTO autoriser (role_id, permission_id) VALUES
-(1, 1),
-(2, 2),
-(3, 3),
-(4, 4);
 INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
 ('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2),
 ('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 3),
