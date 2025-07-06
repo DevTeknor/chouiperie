@@ -7,6 +7,8 @@ const db = require('./db');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const imageRoutes = require('./routes/images');
+const postRoutes = require('./routes/posts');
+const agRoutes = require('./routes/ag');
 const authenticateToken = require('./middlewares/authMiddleware');
 
 
@@ -21,11 +23,14 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
+
 app.use('/uploads', express.static('uploads'));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/images', imageRoutes);
+app.use('/api/posts', postRoutes);
+app.use('/api/ag', agRoutes);
 
 app.get('/home', authenticateToken, (req, res) => {
   res.json({ message: `Bienvenue utilisateur ID: ${req.user.userId}` });

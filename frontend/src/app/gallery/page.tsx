@@ -1,7 +1,7 @@
 'use client';
 
 import css from '@/styles/pages/galleryPage.module.scss'
-import Header from '@/components/Headers/Header';
+import Header from '@/components/Assets/Header';
 import CustomButton from '@/components/Buttons/CustomButton';
 
 export default function GalleryPage() {

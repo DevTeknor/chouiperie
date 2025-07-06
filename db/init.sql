@@ -3,9 +3,9 @@ CREATE DATABASE IF NOT EXISTS chouiperie_db;
 USE chouiperie_db;
 
 CREATE TABLE images_tags(
-   tag_id INT AUTO_INCREMENT,
+   images_tag_id INT AUTO_INCREMENT,
    name VARCHAR(50) NOT NULL,
-   PRIMARY KEY(tag_id),
+   PRIMARY KEY(images_tag_id),
    UNIQUE(name)
 );
 
@@ -19,13 +19,23 @@ CREATE TABLE roles(
 
 CREATE TABLE users(
    user_id INT AUTO_INCREMENT,
-   firstname VARCHAR(50) NOT NULL,
-   lastname VARCHAR(50) NOT NULL,
+   firstname VARCHAR(50),
+   lastname VARCHAR(50),
    email VARCHAR(200) NOT NULL,
-   password VARCHAR(100) NOT NULL,
+   password VARCHAR(100),
    role_id INT NOT NULL,
    PRIMARY KEY(user_id),
    FOREIGN KEY(role_id) REFERENCES roles(role_id)
+);
+
+CREATE TABLE posts(
+   post_id INT AUTO_INCREMENT,
+   title VARCHAR(50) NOT NULL,
+   content TEXT NOT NULL,
+   uploaded_at DATETIME NOT NULL,
+   user_id INT NOT NULL,
+   PRIMARY KEY(post_id),
+   FOREIGN KEY(user_id) REFERENCES users(user_id)
 );
 
 CREATE TABLE events(
@@ -43,7 +53,7 @@ CREATE TABLE events(
 
 CREATE TABLE ag_reports(
    report_id INT AUTO_INCREMENT,
-   report_date DATE NOT NULL,
+   uploaded_at DATE NOT NULL,
    user_id INT NOT NULL,
    PRIMARY KEY(report_id),
    FOREIGN KEY(user_id) REFERENCES users(user_id)
@@ -88,10 +98,10 @@ CREATE TABLE poll_options(
 
 CREATE TABLE tag(
    image_id INT,
-   tag_id INT,
-   PRIMARY KEY(image_id, tag_id),
+   images_tag_id INT,
+   PRIMARY KEY(image_id, images_tag_id),
    FOREIGN KEY(image_id) REFERENCES images(image_id),
-   FOREIGN KEY(tag_id) REFERENCES images_tags(tag_id)
+   FOREIGN KEY(images_tag_id) REFERENCES images_tags(images_tag_id)
 );
 
 

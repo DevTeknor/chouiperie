@@ -1,0 +1,49 @@
+@import '@/styles/variables';
+
+.event {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    width: 86%;
+    height: 16vh;
+    margin: 2vh auto;
+    padding: 2vh 1.5vw;
+    background-color: $dark-white;
+    border-radius: 15px;
+    overflow: hidden;
+    div {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        height: 100%;
+        width: 84%;
+        h3 {
+            color: $dark-red;
+        }
+        p {
+            margin: 2vh 0;
+        }
+        a {
+            margin: auto auto 0;
+        }
+        span {
+            position: absolute;
+            top: 1vh;
+            right: 1vw;
+            font-style: italic;
+        }
+    }
+    img {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 16%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &:hover {
+        border: 2px solid $dark-red;
+        cursor: pointer;
+    }
+}

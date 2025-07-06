@@ -3,7 +3,7 @@
 .authPage {
     height: 50vh;
     padding: 25vh 0;
-    background-color: $light-white;
+    background-color: $dark-white;
     article {
         display: flex;
         width: 70%;
@@ -29,7 +29,7 @@
                 margin: 0 auto 2vh;
                 border: none;
                 border-radius: 10px;
-                background-color: $light-white;
+                background-color: $dark-white;
             }
             button {
                 width: 70%;

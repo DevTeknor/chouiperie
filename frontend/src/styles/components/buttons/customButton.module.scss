@@ -11,6 +11,9 @@
 .bg-transparent {
     background-color: transparent;
 }
+.bg-dark-red {
+    background-color: $dark-red;
+}
 .bg-white {
     background-color: $white;
 }
@@ -48,6 +51,9 @@
 }
 .txt-red {
     color: $red;
+}
+.txt-dark-white {
+    color: $dark-white;
 }
 .bd-white {
     border: 1px solid $white;

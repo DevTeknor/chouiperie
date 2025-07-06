@@ -3,21 +3,16 @@
 .homePage {
     display: flex;
     flex-direction: column;
-    background-color: $light-white;
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        padding: 1vh 0;
-    }
     > img {
         width: 100%;
         height: 50vh;
         object-fit: cover;
     }
-    article {
-        width: 20%;
-        margin: 10vh auto;
+    h2 {
+        width: 88%;
+        margin: 6vh auto 3vh;
+        color: $dark-red;
+        font-family: $fontSecondary;
+        font-size: 2.5rem;
     }
 }

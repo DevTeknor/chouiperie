@@ -1,0 +1,92 @@
+const db = require('../db');
+
+async function createPost(title, content, userId) {
+  const query = `
+    INSERT INTO posts (title, content, uploaded_at, user_id)
+    VALUES (?, ?, NOW(), ?)
+  `;
+
+  try {
+    const [result] = await db.query(query, [title, content, userId]);
+    return result.insertId; // Return the ID of the newly created post
+  } catch (error) {
+    console.error('Erreur createPost:', error);
+    throw error;
+  }
+}
+
+async function getAllPosts() {
+  const query = `
+    SELECT p.post_id, p.title, p.content, p.uploaded_at, u.firstname, u.lastname
+    FROM posts p
+    JOIN users u ON p.user_id = u.user_id
+    ORDER BY p.uploaded_at DESC
+  `;
+
+  try {
+    const [result] = await db.query(query);
+    return result;
+  } catch (error) {
+    console.error('Erreur getAllPosts:', error);
+    throw error;
+  }
+}
+
+async function getPostById(postId) {
+    const query = `
+        SELECT p.post_id, p.title, p.content, p.uploaded_at, u.firstname, u.lastname
+        FROM posts p
+        JOIN users u ON p.user_id = u.user_id
+        WHERE p.post_id = ?
+    `;
+    
+    try {
+        const [result] = await db.query(query, [postId]);
+        if (result.length === 0) {
+        return null; // No post found with the given ID
+        }
+        return result[0];
+    } catch (error) {
+        console.error('Erreur getPostById:', error);
+        throw error;
+    }
+}
+
+async function updatePostById(postId, title, content) {
+    const query = `
+        UPDATE posts
+        SET title = ?, content = ?
+        WHERE post_id = ?
+    `;
+
+    try {
+        const [result] = await db.query(query, [title, content, postId]);
+        if (result.affectedRows === 0) {
+            throw new Error('Post introuvable');
+        }
+        return result.affectedRows;
+    } catch (error) {
+        console.error('Erreur updatePost:', error);
+        throw error;
+    }
+}
+
+async function deletePostById(postId) {
+    const query = `
+        DELETE FROM posts
+        WHERE post_id = ?
+    `;
+
+    try {
+        const [result] = await db.query(query, [postId]);
+        if (result.affectedRows === 0) {
+            return null;
+        }
+        return { message: 'Post supprimé avec succès' };
+    } catch (error) {
+        console.error('Erreur deletePost:', error);
+        throw error;
+    }
+}
+
+module.exports = { createPost, getAllPosts, getPostById, updatePostById, deletePostById };

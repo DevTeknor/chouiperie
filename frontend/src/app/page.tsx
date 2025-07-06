@@ -4,9 +4,11 @@ import authCss from '@/styles/pages/authPage.module.scss'
 import homeCss from '@/styles/pages/homePage.module.scss'
 import { useState, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import Header from '@/components/Headers/Header';
+import Header from '@/components/Assets/Header';
 import { useAuth } from '@/hooks/useAuth';
 import CustomButton from '@/components/Buttons/CustomButton';
+import Event from '@/components/Events/Event';
+import Footer from '@/components/Assets/Footer';
 
 export default function HomePage() {
   const { refetchUser } = useAuth();
@@ -23,7 +25,6 @@ export default function HomePage() {
       });
 
       if (res.ok) {
-        const data = await res.json();
         setIsAuthenticated(true);
       } else {
         setIsAuthenticated(false);
@@ -81,7 +82,7 @@ export default function HomePage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               />
-            <CustomButton type="submit" background='bg-gradient'>Connexion</CustomButton>
+            <CustomButton type="submit" textColor='txt-dark-white' background='bg-dark-red'>Connexion</CustomButton>
           </form>
           <section>
             <h2>Pourquoi se connecter ?</h2>
@@ -98,7 +99,15 @@ export default function HomePage() {
       <Header />
       <main className={homeCss.homePage}>
         <img src="/famille-view.jpg" alt="photo de famille" />
+
+        <h2>Dernièrement...</h2>
+
+        <Event />
+        <Event />
+        <Event />
+        <Event />
       </main>
+      <Footer />
     </>
   );
 }

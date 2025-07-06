@@ -1,7 +1,6 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const db = require('../db');
-const { getFullUserByEmail } = require('../services/usersService');
+const { getUserByEmail } = require('../services/userService');
 
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'secret-access';
 const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET || 'secret-refresh';
@@ -27,14 +26,14 @@ exports.login = async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    const user = await getFullUserByEmail(email);
+    const user = await getUserByEmail(email);
 
     if (!user) {
       return res.status(401).json({ error: 'Email invalide' });
     }
 
-    const passwordValid = await bcrypt.compare(password, user.password);
-    if (!passwordValid) {
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
       return res.status(401).json({ error: 'Mot de passe incorrect' });
     }
 
@@ -44,15 +43,15 @@ exports.login = async (req, res) => {
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'Lax', // A changer en 'Strict' pour la prod
-      maxAge: 15 * 60 * 1000, // 15 min
+      sameSite: 'Strict',
+      maxAge: 30 * 60000, // 30 min
     });
     
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'Lax', // A changer en 'Strict' pour la prod
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 jours
+      sameSite: 'Strict',
+      maxAge: 24 * 60 * 60000, // 1 jour
     });
 
     res.json({ message: 'Connexion réussie' });

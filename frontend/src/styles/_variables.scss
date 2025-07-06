@@ -1,5 +1,5 @@
 $white: #FFFFFF;
-$light-white: #F7F9FD;
+$dark-white: #F5F5F5;
 $grey: #c9c9c9;
 $black: #000000;
 
@@ -12,7 +12,25 @@ $yellow: #FFD166;
 $pink: #FF4386;
 $red: #FF4A54;
 
+$dark-red: #7C012F;
+
 $text-primary: #333333;
 $text-secondary: #666666;
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito/Static/Nunito-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Overlock';
+  src: url('/fonts/Overlock/Overlock-Regular.woff2') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+$fontPrimary: 'Nunito', sans-serif;
+$fontSecondary: 'Overlock', sans-serif;
 
 $breakpoint-sm: 576px;
