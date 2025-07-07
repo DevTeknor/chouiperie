@@ -1,0 +1,18 @@
+@import '@/styles/variables';
+
+.postPage {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 90%;
+    margin: 8vh auto;
+    min-height: 50vh;
+    h2 {
+        margin-bottom: 5vh;
+    }
+    span {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+}

@@ -1,13 +1,14 @@
 import css from '@/styles/components/posts/recentPosts.module.scss';
 import Post from '@/components/Posts/Post';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 interface PostData {
-    post_id: number
-    title: string
-    content: string
-    uploaded_at: string
-    firstname: string
+    post_id: number;
+    title: string;
+    content: string;
+    uploaded_at: string;
+    firstname: string;
 }
 
 export default function RecentPosts() {
@@ -36,6 +37,10 @@ export default function RecentPosts() {
     return (
         <article className={css.recentPosts}>
         {posts.map(post => (
+            <Link
+                key={post.post_id}
+                href={`/posts/${post.post_id}`}
+            >
             <Post
             key={post.post_id}
             title={post.title}
@@ -43,6 +48,7 @@ export default function RecentPosts() {
             date={new Date(post.uploaded_at).toLocaleDateString()}
             user={post.firstname}
             />
+        </Link>
         ))}
         </article>
     );

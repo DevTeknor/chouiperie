@@ -1,4 +1,5 @@
 import css from '@/styles/components/buttons/customButton.module.scss';
+import Link from 'next/link';
 
 interface CustomButtonProps {
     onClick?: () => void;
@@ -8,9 +9,18 @@ interface CustomButtonProps {
     background?: 'bg-transparent' | 'bg-black' | 'bg-white' | 'bg-pink' | 'bg-red' | 'bg-gradient' | 'bg-dark-red';
     border?: 'bd-black' | 'bd-white' | 'bd-pink' | 'bd-red';
     type?: 'submit';
+    link?: string;
 }
 
-export default function CustomButton ({ onClick, className, children, textColor, background, type }: CustomButtonProps) {
+export default function CustomButton ({ onClick, className, children, textColor, background, type, link }: CustomButtonProps) {
+
+    if (link) {
+        return (
+            <Link href={link} className={`${css.customButton} ${className} ${textColor ? css[textColor] : ''} ${background ? css[background] : ''}`}>
+                {children}
+            </Link>
+        )
+    }
 
     return (
         <button className={`${css.customButton} ${className} ${textColor ? css[textColor] : ''} ${background ? css[background] : ''}`} onClick={onClick} type={type ? type : undefined }>

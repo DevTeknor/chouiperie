@@ -1,6 +1,6 @@
 @import '@/styles/variables';
 
-.event {
+.post {
     display: flex;
     justify-content: space-between;
     position: relative;
@@ -23,8 +23,10 @@
         p {
             margin: 2vh 0;
         }
-        a {
+        strong {
             margin: auto auto 0;
+            text-decoration: underline;
+            cursor: pointer;
         }
         span {
             position: absolute;
@@ -44,6 +46,5 @@
 
     &:hover {
         border: 2px solid $dark-red;
-        cursor: pointer;
     }
 }

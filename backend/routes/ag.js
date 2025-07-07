@@ -1,20 +1,21 @@
 const express = require('express');
 const router = express.Router();
 const agController = require('../controllers/agController');
+const authenticateToken = require('../middlewares/auth');
 
-const makeUpload = require('../middlewares/uploadMiddleware');
+const makeUpload = require('../middlewares/upload');
 const uploadAg  = makeUpload('ag');
 
 // POST /api/ag/create
-router.post('/create', uploadAg, agController.uploadAg);
+router.post('/create', authenticateToken, uploadAg, agController.uploadAg);
 
 // GET /api/ag/all
-router.get('/all', agController.getAllAg);
+router.get('/all', authenticateToken, agController.getAllAg);
 
 // GET /api/ag/:id
-router.get('/:id', agController.getAgById);
+router.get('/:id', authenticateToken, agController.getAgById);
 
 // DELETE /api/ag/:id
-router.delete('/:id', agController.deleteAgById);
+router.delete('/:id', authenticateToken, agController.deleteAgById);
 
 module.exports = router;

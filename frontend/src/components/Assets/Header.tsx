@@ -1,7 +1,8 @@
+'use client'
+
 import css from '@/styles/components/assets/header.module.scss'
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
 import Link from 'next/link';
 import CustomButton from '@/components/Buttons/CustomButton';
 

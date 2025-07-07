@@ -9,7 +9,7 @@ const userRoutes = require('./routes/users');
 const imageRoutes = require('./routes/images');
 const postRoutes = require('./routes/posts');
 const agRoutes = require('./routes/ag');
-const authenticateToken = require('./middlewares/authMiddleware');
+const authenticateToken = require('./middlewares/auth');
 
 
 const app = express();

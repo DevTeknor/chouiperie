@@ -100,7 +100,10 @@ export default function HomePage() {
       <main className={homeCss.homePage}>
         <img src="/famille-view.jpg" alt="photo de famille" />
 
-        <h2>Dernièrement...</h2>
+        <div>
+          <h2>Dernièrement...</h2>
+          <CustomButton textColor='txt-dark-white' background='bg-dark-red' link='/posts/add'>Ajouter un post</CustomButton>
+        </div>
         
         <RecentPosts />
       </main>

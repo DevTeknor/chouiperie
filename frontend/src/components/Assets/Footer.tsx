@@ -1,3 +1,5 @@
+'use client';
+
 import css from '@/styles/components/assets/footer.module.scss';
 
 export default function Footer() {

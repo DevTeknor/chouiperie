@@ -3,7 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const authenticateToken = require('../middlewares/authMiddleware');
+const authenticateToken = require('../middlewares/auth');
 const imageController = require('../controllers/imageController');
 
 // === Multer config avec sous-dossiers ===
@@ -25,7 +25,7 @@ const upload = multer({ storage });
 // POST /api/images/upload
 router.post('/upload', authenticateToken, upload.single('image'), imageController.uploadImage);
 
-// GET /api/images/:id/view
-router.get('/:id/view', authenticateToken, imageController.viewImage);
+// GET /api/images/:id
+router.get('/:id', authenticateToken, imageController.viewImage);
 
 module.exports = router;

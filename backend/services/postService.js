@@ -8,7 +8,7 @@ async function createPost(title, content, userId) {
 
   try {
     const [result] = await db.query(query, [title, content, userId]);
-    return result.insertId; // Return the ID of the newly created post
+    return result.insertId;
   } catch (error) {
     console.error('Erreur createPost:', error);
     throw error;
