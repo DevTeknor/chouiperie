@@ -1,17 +1,40 @@
 @import '@/styles/variables';
 
-.addPostPage {
+.addpostPage {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    padding: 2vh 0;
-
+    h2 {
+        margin: 5vh 0 2vh;
+        color: $dark-red;
+        font-family: $fontSecondary;
+        font-size: 2.5rem;
+    }
     > form {
-        width: 80%;
-        max-width: 600px;
         display: flex;
         flex-direction: column;
-        gap: 2vh;
+        width: 60%;
+        margin: 0 auto;
+        padding: 0 10%;
+        label {
+            margin: 2vh 0;
+            textarea {
+                width: 100%;
+                min-height: 30vh;
+                padding: .7vh .5vw;
+                border-radius: 10px;
+            }
+            input {
+                width: 100%;
+                padding: .5vh .5vw;
+                border-radius: 5px;
+                font-size: 1.3rem;
+            }
+        }
+        button {
+            width: 30%;
+            margin: 0 auto;
+        }
     }
 }

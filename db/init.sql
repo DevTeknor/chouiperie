@@ -1,3 +1,9 @@
+SET NAMES utf8mb4;
+SET character_set_client = utf8mb4;
+SET character_set_connection = utf8mb4;
+SET character_set_results = utf8mb4;
+SET character_set_server = utf8mb4;
+
 DROP DATABASE IF EXISTS chouiperie_db;
 CREATE DATABASE IF NOT EXISTS chouiperie_db;
 USE chouiperie_db;
@@ -53,6 +59,8 @@ CREATE TABLE events(
 
 CREATE TABLE ag_reports(
    report_id INT AUTO_INCREMENT,
+   name VARCHAR(100) NOT NULL,
+   file_url VARCHAR(1000) NOT NULL,
    uploaded_at DATE NOT NULL,
    user_id INT NOT NULL,
    PRIMARY KEY(report_id),
@@ -123,6 +131,13 @@ INSERT INTO images (image_url, description, uploaded_at, user_id) VALUES
 ('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-10 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-05 12:00:00', 1),
 ('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-04 12:00:00', 2),
 ('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-01 12:00:00', 3);
+
+INSERT INTO ag_reports (name, file_url, uploaded_at, user_id) VALUES
+('rapport_ag_2025', 'http://localhost:5000/uploads/ag/rapport_ag_2025.pdf', '2025-06-20', 1),
+('rapport_ag_2024', 'http://localhost:5000/uploads/ag/rapport_ag_2024.pdf', '2024-06-21', 2),
+('rapport_ag_2023', 'http://localhost:5000/uploads/ag/rapport_ag_2023.pdf', '2023-06-22', 3),
+('rapport_ag_2022', 'http://localhost:5000/uploads/ag/rapport_ag_2022.pdf', '2022-06-21', 2),
+('rapport_ag_2021', 'http://localhost:5000/uploads/ag/rapport_ag_2021.pdf', '2021-06-22', 3);
 
 INSERT INTO posts (title, content, uploaded_at, user_id) VALUES
 ('Lorem Ipsum', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur. Lorem Ipsum Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', '2025-06-20 12:00:00', 3),

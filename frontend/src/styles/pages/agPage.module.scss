@@ -1,6 +1,7 @@
 @import '@/styles/variables';
 
 .agPage {
+    min-height: 50vh;
     > div {
         display: flex;
         justify-content: space-between;

@@ -14,7 +14,7 @@ function makeUpload(subfolder) {
     destination: (req, file, cb) => cb(null, uploadDir),
     filename:    (req, file, cb) => {
       const ext  = path.extname(file.originalname);
-      const name = `${subfolder}-${Date.now()}${ext}`;
+      const name = `${subfolder}-${ext}`;
       cb(null, name);
     }
   });

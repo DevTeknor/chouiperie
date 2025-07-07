@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react';
 import CustomButton from '@/components/Buttons/CustomButton';
 import router from 'next/router';
 import css from '@/styles/components/images/addImagesModal.module.scss';
-import SvgClose from '../Svg/Close';
+import SvgClose from '@/components/Svg/SvgClose';
 
 export default function AddImagesModal() {
     const [isOpen, setIsOpen] = useState(false);

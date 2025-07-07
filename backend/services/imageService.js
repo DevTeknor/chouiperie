@@ -2,7 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const db = require('../db');
 
-async function saveImage(userId, file, body) {
+async function uploadImage(userId, file, body) {
   if (!file) throw new Error('Aucun fichier');
 
   const description = body;
@@ -20,7 +20,7 @@ async function saveImage(userId, file, body) {
   return { message: 'Image uploadée', imageId, imageUrl };
 };
 
-async function getImageStream(imageId) {
+async function getImageById(imageId) {
   const [[image]] = await db.query(`SELECT * FROM images WHERE image_id = ?`, [imageId]);
   if (!image) throw { code: 'NOT_FOUND' };
 
@@ -41,4 +41,4 @@ async function getRecentImages() {
   return images;
 };
 
-module.exports = { saveImage, getImageStream, getRecentImages };
+module.exports = { uploadImage, getImageById, getRecentImages };

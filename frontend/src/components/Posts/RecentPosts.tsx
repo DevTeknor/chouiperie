@@ -24,7 +24,7 @@ export default function RecentPosts() {
             credentials: 'include',
         });
         if (!res.ok) {
-            throw new Error(`Back status: ${res.status}`);
+            throw new Error(`status: ${res.status}`);
         }
         const data: PostData[] = await res.json();
         setPosts(data);
@@ -35,6 +35,10 @@ export default function RecentPosts() {
     }
     loadRecent();
     }, []);
+
+        if (posts.length === 0) {
+        return <p>Aucune publication n'est disponible pour le moment.</p>;
+    }
 
     return (
         <article className={css.recentPosts}>

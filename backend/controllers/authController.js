@@ -12,6 +12,7 @@ function generateAccessToken(user) {
     userId: user.user_id,
     firstname: user.firstname,
     lastname: user.lastname,
+    email: user.email,
     role: user.role,
     level: user.level
   }, ACCESS_TOKEN_SECRET, { expiresIn: ACCESS_TOKEN_EXPIRE });

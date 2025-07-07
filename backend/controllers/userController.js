@@ -2,11 +2,11 @@
 const bcrypt = require('bcryptjs');
 
 exports.getCurrentUser = (req, res) => {
-  const { userId, firstname, lastname, role, level } = req.user;
+  const { userId, firstname, lastname, email, role, level } = req.user;
 
   if (!userId) return res.status(404).json({ error: 'Utilisateur non trouvé' });
 
-  res.json({ userId, firstname, lastname, role, level });
+  res.json({ userId, firstname, lastname, email, role, level });
 };
 
 exports.getUserById = async (req, res) => {

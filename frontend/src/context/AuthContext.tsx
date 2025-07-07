@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode, use } from 'react';
+import { useRouter } from 'next/navigation';
+import { createContext, useEffect, useState, ReactNode, use } from 'react';
 
 type Role = 'admin' | 'sci' | 'family' | 'guest' | null;
 
@@ -8,6 +9,7 @@ interface AuthenticatedUser {
     userId: number;
     firstname: string;
     lastname: string;
+    email: string;
     role: Role;
     level: number;
 }
@@ -36,6 +38,7 @@ const initialState: AuthContextType = {
     const [user, setUser] = useState<AuthenticatedUser | null>(null);
     const [isAuthenticating, setIsAuthenticating] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const router = useRouter();
   
     const fetchUser = async () => {
       setIsAuthenticating(true);
@@ -52,6 +55,7 @@ const initialState: AuthContextType = {
           userId: data.userId,
           firstname: data.firstname,
           lastname: data.lastname,
+          email: data.email,
           role: data.role,
           level: data.level
         });
@@ -74,7 +78,8 @@ const initialState: AuthContextType = {
           credentials: 'include'
         });
         setUser(null);
-         window.location.reload()
+        router.push('/');
+        window.location.reload()
       };
   
     return (

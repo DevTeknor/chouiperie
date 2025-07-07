@@ -2,7 +2,7 @@ const imageService = require('../services/imageService');
 
 exports.uploadImage = async (req, res) => {
   try {
-    const result = await imageService.saveImage(req.user.userId, req.file, req.body);
+    const result = await imageService.uploadImage(req.user.userId, req.file, req.body);
     res.status(201).json(result);
   } catch (err) {
     console.error('Erreur controller uploadImage:', err);
@@ -12,7 +12,7 @@ exports.uploadImage = async (req, res) => {
 
 exports.getImageById = async (req, res) => {
   try {
-    const fileStream = await imageService.getImageStream(req.params.id, req.user.userId);
+    const fileStream = await imageService.getImagebyId(req.params.id, req.user.userId);
     fileStream.pipe(res);
   } catch (err) {
     if (err.code === 'NOT_FOUND') return res.status(404).send('Image introuvable');

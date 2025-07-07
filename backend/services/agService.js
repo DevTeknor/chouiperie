@@ -1,4 +1,3 @@
-// services/agService.js
 const db = require('../db');
 
 async function uploadAg(fileUrl, userId) {
@@ -6,14 +5,13 @@ async function uploadAg(fileUrl, userId) {
     INSERT INTO ag_reports (uploaded_at, user_id, file_url)
     VALUES (NOW(), ?, ?)
   `;
-  // Si ta table n’a pas de colonne file_url, adapte la requête
   const [result] = await db.query(sql, [userId, fileUrl]);
   return result.insertId;
 }
 
 async function getAllAg() {
   const query = `
-    SELECT ag.report_id, ag.file_url, ag.uploaded_at, u.firstname, u.lastname
+    SELECT ag.report_id, ag.name, ag.file_url, ag.uploaded_at, u.firstname, u.lastname
     FROM ag_reports ag
     JOIN users u ON ag.user_id = u.user_id
     ORDER BY ag.uploaded_at DESC
@@ -30,7 +28,7 @@ async function getAllAg() {
 
 async function getAgById(agId) {
   const query = `
-    SELECT ag.report_id, ag.file_url, ag.uploaded_at, u.firstname, u.lastname
+    SELECT ag.report_id, ag.name, ag.file_url, ag.uploaded_at, u.firstname, u.lastname
     FROM ag_reports ag
     JOIN users u ON ag.user_id = u.user_id
     WHERE ag.report_id = ?

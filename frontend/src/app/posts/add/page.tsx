@@ -6,6 +6,7 @@ import css from '@/styles/pages/addpostPage.module.scss';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { cookies } from 'next/headers'
+import CustomButton from '@/components/Buttons/CustomButton';
 
 export default function AddPostPage() {
     const [title, setTitle] = useState('');
@@ -38,7 +39,7 @@ export default function AddPostPage() {
         throw new Error(err.error || `Status ${res.status}`)
       }
 
-      router.push('/')
+      router.push('/forum')
     } catch (err: any) {
       console.error('Impossible de créer le post :', err)
       setError(err.message)
@@ -49,11 +50,9 @@ export default function AddPostPage() {
     <>
     <Header />
     <main className={css.addpostPage}>
-      <h2>Ajouter un nouveau post</h2>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      <h2>Publier un message</h2>
 
       <form onSubmit={handleSubmit}>
-        <div>
           <label>
             Titre<br/>
             <input
@@ -62,23 +61,14 @@ export default function AddPostPage() {
               onChange={e => setTitle(e.target.value)}
               />
           </label>
-        </div>
-
-        <div style={{ marginTop: 12 }}>
           <label>
             Contenu<br/>
             <textarea
               value={content}
               onChange={e => setContent(e.target.value)}
-              rows={6}
-              style={{ width: '100%' }}
             />
           </label>
-        </div>
-
-        <button type="submit" style={{ marginTop: 12 }}>
-          Créer le post
-        </button>
+        <CustomButton type='submit' textColor='txt-dark-white' background='bg-dark-red'>Publier</CustomButton>
       </form>
     </main>
     <Footer />

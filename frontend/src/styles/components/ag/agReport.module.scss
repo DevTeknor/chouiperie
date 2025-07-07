@@ -1,0 +1,23 @@
+@import '@/styles/variables';
+
+.agReport {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 88%;
+    margin: 2vh auto;
+    padding: 1vh 1vw;
+    border-radius: 15px;
+    background-color: $dark-white;
+    div {
+        display: flex;
+        align-items: center;
+        svg {
+            margin-left: 1vw;
+            cursor: pointer;
+        }
+        &:first-of-type p {
+            margin-left: .6vw;
+        }
+    }
+}
