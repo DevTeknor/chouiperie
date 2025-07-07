@@ -35,7 +35,7 @@ async function getRecentImages() {
     SELECT image_id, image_url, description, uploaded_at
     FROM images
     ORDER BY uploaded_at DESC
-    LIMIT 10`
+    LIMIT 12`
   );
 
   return images;

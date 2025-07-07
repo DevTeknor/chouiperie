@@ -24,7 +24,9 @@
             margin: 2vh 0;
         }
         strong {
-            margin: auto auto 0;
+            position: absolute;
+            bottom: 0;
+            left: 45%;
             text-decoration: underline;
             cursor: pointer;
         }

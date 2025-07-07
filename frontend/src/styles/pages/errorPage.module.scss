@@ -1,16 +1,17 @@
 @import '@/styles/variables';
 
-.unauthorizedPage {
+.errorPage {
     display: flex;
     height: 100vh;
     background-color: $dark-red;
     div {
         display: flex;
         flex-direction: column;
-        margin: 40vh auto;
+        margin: 35vh auto;
     }
-    h1, p {
+    h1, p, a {
         text-align: center;
+        margin: 2vh 0;
         color: $dark-white;
     }
 }

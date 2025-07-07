@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, ReactNode, use } from 'react';
 
 type Role = 'admin' | 'sci' | 'family' | 'guest' | null;
 
@@ -74,6 +74,7 @@ const initialState: AuthContextType = {
           credentials: 'include'
         });
         setUser(null);
+         window.location.reload()
       };
   
     return (

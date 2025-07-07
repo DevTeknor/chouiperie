@@ -12,8 +12,7 @@ export default function Header() {
     const { user, isAuthenticating, isAuthenticated, logout } = useAuth();
 
     async function handleLogout() {
-        await logout();
-        router.push('/');     
+        await logout();    
       }
 
       if (isAuthenticating) {
@@ -27,23 +26,23 @@ export default function Header() {
 
     return (
         <header className={css.header}>
-            {/* <h1>Bienvenue {user.firstname} ({user.role})</h1> */}
-            <h1>Bienvenue sur la Chouiperie !</h1>
+            <h1>Bienvenue {user.firstname} ({user.role})</h1>
+            {/* <h1>Bienvenue sur la Chouiperie !</h1> */}
             <div>
                 {user.level >= 100 &&
                     <Link href='/'>Admin panel</Link>
                 }
                 <Link href='/'>Home</Link>
-                <Link href='/gallery'>Forum</Link>
+                <Link href='/forum'>Forum</Link>
                 <Link href='/gallery'>Galerie</Link>
-                <Link href='/gallery'>Evènements</Link>
-                <Link href='/gallery'>AG</Link>
+                <Link href='/'>Evènements</Link>
+                <Link href='/ag'>AG</Link>
                 { user.level >= 75 &&
                     <Link href='/'>SCI</Link>
                 }
                 <Link href='/profile'>Profil</Link>
                 <CustomButton onClick={handleLogout}
-                background='bg-gradient' textColor='txt-white'>Déconnexion</CustomButton>
+                background='bg-dark-white' textColor='txt-dark-red'>Déconnexion</CustomButton>
             </div>
         </header>
     )

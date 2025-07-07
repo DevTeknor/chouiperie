@@ -3,11 +3,13 @@
 .galleryPage {
     display: flex;
     flex-direction: column;
+    width: 90%;
+    margin: 0 auto;
     > div {
         display: flex;
         justify-content: space-between;
         margin: 6vh auto 3vh;
-        width: 88%;
+        width: 95%;
         h2 {
             color: $dark-red;
             font-family: $fontSecondary;

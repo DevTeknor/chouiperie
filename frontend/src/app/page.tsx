@@ -65,6 +65,7 @@ export default function HomePage() {
   if (!isAuthenticated) {
     return (
       <main className={authCss.authPage}>
+        <h1>La Chouiperie</h1>
         <article>
           <form onSubmit={handleLogin}>
             <h2>Se connecter</h2>
@@ -82,13 +83,10 @@ export default function HomePage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               />
-            <CustomButton type="submit" textColor='txt-dark-white' background='bg-dark-red'>Connexion</CustomButton>
+            <CustomButton type="submit" textColor='txt-dark-red' background='bg-dark-white'>Connexion</CustomButton>
           </form>
-          <section>
-            <h2>Pourquoi se connecter ?</h2>
-            <p>Cette page est protégée par un mot de passe pour des raisons de sécurité.</p>
-            <p>Veuillez entrer vos identifiants pour accéder à la page d'accueil.</p>
-          </section>
+          <img src="/vandieres.jpg" alt="vandieres landing page image" />
+          
         </article>
       </main>
     );

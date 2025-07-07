@@ -1,5 +1,6 @@
 'use client'
 
+import css from '@/styles/components/images/recentImages.module.scss';
 import { useEffect, useState } from "react";
 
 interface ImageData {
@@ -38,16 +39,16 @@ export default function RecentImages() {
     }, []);
 
     return (
-        <div>
+        <article className={css.recentImages}>
         {images.map((img, i) => (
             <figure key={i}>
             <img
                 src={img.image_url}
                 alt={img.description}
             />
-            <figcaption>{img.description}</figcaption>
+            {/* <figcaption>{img.description}</figcaption> */}
             </figure>
         ))}
-        </div>
+        </article>
     );
 }

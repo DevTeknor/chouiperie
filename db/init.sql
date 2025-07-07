@@ -66,7 +66,7 @@ CREATE TABLE images(
    uploaded_at DATETIME NOT NULL,
    user_id INT NOT NULL,
    PRIMARY KEY(image_id),
-   UNIQUE(image_url),
+   -- UNIQUE(image_url),
    FOREIGN KEY(user_id) REFERENCES users(user_id)
 );
 
@@ -115,8 +115,14 @@ INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
 
 INSERT INTO images (image_url, description, uploaded_at, user_id) VALUES
 ('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-20 12:00:00', 1),
-('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-21 12:00:00', 2),
-('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-22 12:00:00', 3);
+('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-19 12:00:00', 2),
+('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-22 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-18 12:00:00', 1),
+('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-16 12:00:00', 2),
+('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-22 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-15 12:00:00', 1),
+('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-14 12:00:00', 2),
+('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-10 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-05 12:00:00', 1),
+('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-04 12:00:00', 2),
+('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-01 12:00:00', 3);
 
 INSERT INTO posts (title, content, uploaded_at, user_id) VALUES
 ('Lorem Ipsum', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur. Lorem Ipsum Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.', '2025-06-20 12:00:00', 3),
