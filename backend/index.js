@@ -24,7 +24,14 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-app.use('/uploads', express.static('uploads'));
+app.use(
+  '/uploads',
+  cors({
+    origin: 'http://localhost:3000',
+    credentials: true,
+  }),
+  express.static('uploads')
+);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);

@@ -15,12 +15,8 @@ export default function PostIdLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body>
-        <ProtectedLayout>
-            {children}
-        </ProtectedLayout>
-      </body>
-    </html>
+    <ProtectedLayout>
+        {children}
+    </ProtectedLayout>
   );
 }

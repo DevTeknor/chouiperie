@@ -15,12 +15,8 @@ export default function GalleryLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body>
-        <ProtectedLayout>
-            {children}
-        </ProtectedLayout>
-      </body>
-    </html>
+    <ProtectedLayout>
+        {children}
+    </ProtectedLayout>
   );
 }

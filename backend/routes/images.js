@@ -25,7 +25,10 @@ const upload = multer({ storage });
 // POST /api/images/upload
 router.post('/upload', authenticateToken, upload.single('image'), imageController.uploadImage);
 
+// GET /api/images/recent
+router.get('/recent', authenticateToken, imageController.getRecentImages);
+
 // GET /api/images/:id
-router.get('/:id', authenticateToken, imageController.viewImage);
+router.get('/:id', authenticateToken, imageController.getImageById);
 
 module.exports = router;

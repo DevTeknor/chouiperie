@@ -38,7 +38,7 @@ async function getRecentPosts() {
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
     ORDER BY p.uploaded_at DESC
-    LIMIT 10
+    LIMIT 5
   `;
   try {
     const [result] = await db.query(query);
