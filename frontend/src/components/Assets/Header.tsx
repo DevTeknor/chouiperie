@@ -38,7 +38,7 @@ export default function Header() {
                 <Link href='/'>Evènements</Link>
                 <Link href='/ag'>AG</Link>
                 { user.level >= 75 &&
-                    <Link href='/'>SCI</Link>
+                    <Link href='/sci'>SCI</Link>
                 }
                 <Link href='/profile'>Profil</Link>
                 <CustomButton onClick={handleLogout}

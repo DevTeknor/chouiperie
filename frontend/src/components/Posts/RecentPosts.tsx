@@ -1,3 +1,5 @@
+'use client';
+
 import css from '@/styles/components/posts/recentPosts.module.scss';
 import Post from '@/components/Posts/Post';
 import { useEffect, useState } from 'react';

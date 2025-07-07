@@ -1,12 +1,20 @@
 'use client';
 
+import { useAuth } from '@/hooks/useAuth';
 import css from '@/styles/components/assets/footer.module.scss';
+import Link from 'next/link';
 
 export default function Footer() {
+    const { logout } = useAuth();
+
+    async function handleLogout() {
+        await logout();
+    }
+
     return (
         <footer className={css.footer}>
             <div>
-                <p>Mentions légales</p>
+                <Link href='/rgpd'>Mentions légales</Link>
                 <p>© 2025 - Chouiperie</p>
             </div>
             <div>
@@ -15,8 +23,8 @@ export default function Footer() {
                 <a href="mailto: gaelchouipebreus@gmail.com">Contactez-moi !</a>
             </div>
             <div>
-                <p>Profil</p>
-                <p>Déconnexion</p>
+                <Link href='/profile'>Profil</Link>
+                <a onClick={handleLogout}>Déconnexion</a>
             </div>
         </footer>
     )
