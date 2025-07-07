@@ -1,4 +1,5 @@
 @import '@/styles/variables';
+@import '@/styles/mixin';
 
 .footer {
     display: flex;
@@ -25,6 +26,20 @@
         a:hover {
             text-decoration: underline;
             cursor: pointer;
+        }
+    }
+
+    @include respond-to(mobile) {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 4vh 0;
+        div {
+            align-items: center;
+            p,
+            a {
+                text-align: center;
+            }
         }
     }
 }

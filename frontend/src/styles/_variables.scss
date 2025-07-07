@@ -22,4 +22,6 @@ $text-secondary: #666666;
 $fontPrimary: 'Nunito', sans-serif;
 $fontSecondary: 'Overlock', sans-serif;
 
-$breakpoint-sm: 576px;
+// max-width
+$mobile-breakpoint: 450px;
+$tablet-breakpoint: 1050px;

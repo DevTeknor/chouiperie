@@ -1,4 +1,5 @@
 @import '@/styles/variables';
+@import '@/styles/mixin';
 
 .profilePage {
     display: flex;
@@ -46,6 +47,45 @@
             transform: translateY(-5vh);
             button {
                 margin-top: 4vh;
+            }
+        }
+    }
+
+    @include respond-to(mobile) {
+        h2 {
+            margin-top: 5vh;
+        }
+        article {
+            flex-direction: column;
+            width: 70%;
+            margin: 3vh auto;
+            section {
+                width: 100%;
+                div {
+                    align-items: center;
+                    margin-bottom: 0;
+                    p {
+                        text-align: center;
+                    }
+                }
+                img {
+                    height: 20vh;
+                    width: 20vh;
+                }
+            }
+            section:last-of-type div:first-of-type {
+                flex-direction: column;
+                align-items: center;
+                p {
+                    font-size: 1.5rem;
+                }
+            }
+            section:first-of-type div {
+                transform: translateY(0);
+                margin-top: 0;
+                button {
+                    margin-top: 1.5vh;
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
 @import '@/styles/variables';
+@import '@/styles/mixin';
 
 .header {
     display: flex;
@@ -25,6 +26,27 @@
         }
         button {
             margin-left: 2vw;
+        }
+    }
+
+    @include respond-to(mobile) {
+        width: 100%;
+        padding: 2vh 0;
+        h1 {
+            display: none;
+        }
+        div {
+            width: 100%;
+            justify-content: center;
+            a {
+                margin: 0 1vw;
+                font-size: 0.7rem;
+            }
+            button {
+                font-size: 0.7rem;
+                margin-left: 0;
+                padding: 0.2vh 0.2vw;
+            }
         }
     }
 }

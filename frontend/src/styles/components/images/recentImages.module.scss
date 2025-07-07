@@ -1,4 +1,5 @@
 @import '@/styles/variables';
+@import '@/styles/mixin';
 
 .recentImages {
     display: flex;
@@ -16,6 +17,15 @@
                 // border: 2px solid $dark-red;
                 cursor: pointer;
             }
+        }
+    }
+
+    @include respond-to(mobile) {
+        align-items: center;
+        justify-content: center;
+        figure {
+            width: 80%;
+            height: 20vh;
         }
     }
 }

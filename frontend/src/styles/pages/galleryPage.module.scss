@@ -1,4 +1,5 @@
 @import '@/styles/variables';
+@import '@/styles/mixin';
 
 .galleryPage {
     display: flex;
@@ -14,6 +15,23 @@
             color: $dark-red;
             font-family: $fontSecondary;
             font-size: 2.5rem;
+        }
+    }
+
+    @include respond-to(mobile) {
+        width: 100%;
+        > div {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            h2 {
+                font-size: 2rem;
+                margin-bottom: 2vh;
+            }
+            button {
+                width: 40vw;
+                margin: 0 auto;
+            }
         }
     }
 }
