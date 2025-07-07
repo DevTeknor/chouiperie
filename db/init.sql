@@ -112,3 +112,8 @@ INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
 ('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2),
 ('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 3),
 ('Gaël', 'Chouipe-Bréus', 'gaelchouipebreus@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1);
+
+INSERT INTO posts (title, content, uploaded_at, user_id) VALUES
+('Lorem Ipsum', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur', '2025-06-20 12:00:00', 3),
+('Dolor Sit Amet', 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur', '2025-06-21 12:00:00', 2), 
+('Consectetur Adipiscing', 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.', '2025-06-22 12:00:00', 1);

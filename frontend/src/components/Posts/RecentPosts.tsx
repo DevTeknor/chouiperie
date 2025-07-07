@@ -1,0 +1,49 @@
+import css from '@/styles/components/posts/recentPosts.module.scss';
+import Post from '@/components/Posts/Post';
+import { useEffect, useState } from 'react';
+
+interface PostData {
+    post_id: number
+    title: string
+    content: string
+    uploaded_at: string
+    firstname: string
+}
+
+export default function RecentPosts() {
+    const [posts, setPosts] = useState<PostData[]>([])
+
+    useEffect(() => {
+    async function loadRecent() {
+        try {
+        const res = await fetch('http://localhost:5000/api/posts/recent', {
+            method: 'GET',
+            credentials: 'include',
+        });
+        if (!res.ok) {
+            throw new Error(`Back status: ${res.status}`);
+        }
+        const data: PostData[] = await res.json();
+        setPosts(data);
+        } catch (err) {
+        console.error('Impossible de charger les posts :', err);
+        setPosts([]);
+        }
+    }
+    loadRecent();
+    }, []);
+
+    return (
+        <article className={css.recentPosts}>
+        {posts.map(post => (
+            <Post
+            key={post.post_id}
+            title={post.title}
+            content={post.content}
+            date={new Date(post.uploaded_at).toLocaleDateString()}
+            user={post.firstname}
+            />
+        ))}
+        </article>
+    );
+}

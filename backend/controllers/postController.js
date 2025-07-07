@@ -1,3 +1,5 @@
+const postService = require('../services/postService');
+
 exports.createPost = async (req, res) => {
   const { title, content } = req.body;
   const userId = req.user.userId;
@@ -8,7 +10,7 @@ exports.createPost = async (req, res) => {
   }
 
   try {
-    const postId = await createPost(title, content, userId);
+    const postId = await postService.createPost(title, content, userId);
     res.status(201).json({ message: 'Post créé OK, id :', postId });
   } catch (error) {
     console.error('Erreur createPost:', error);
@@ -18,7 +20,7 @@ exports.createPost = async (req, res) => {
 
 exports.getAllPosts = async (req, res) => {
   try {
-    const posts = await getAllPosts();
+    const posts = await postService.getAllPosts();
     res.json(posts);
   } catch (error) {
     console.error('Erreur getAllPosts:', error);
@@ -30,7 +32,7 @@ exports.getPostById = async (req, res) => {
   const postId = req.params.id;
 
   try {
-    const post = await getPostById(postId);
+    const post = await postService.getPostById(postId);
     if (!post) {
       return res.status(404).json({ error: 'Post non trouvé' });
     }
@@ -41,6 +43,16 @@ exports.getPostById = async (req, res) => {
   }
 }
 
+exports.getRecentPosts = async (req, res) => {
+  try {
+    const posts = await postService.getRecentPosts();
+    return res.json(posts);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Erreur serveur' });
+  }
+};
+
 exports.updatePostById = async (req, res) => {
   const postId = req.params.id;
   const { title, content } = req.body;
@@ -50,7 +62,7 @@ exports.updatePostById = async (req, res) => {
   }
 
   try {
-    const affectedRows = await updatePostById(postId, title, content);
+    const affectedRows = await postService.updatePostById(postId, title, content);
     if (affectedRows === 0) {
       return res.status(404).json({ error: 'Post non trouvé' });
     }
@@ -65,7 +77,7 @@ exports.deletePostById = async (req, res) => {
   const postId = req.params.id;
 
   try {
-    const result = await deletePostById(postId);
+    const result = await postService.deletePostById(postId);
     if (!result) {
       return res.status(404).json({ error: 'Post non trouvé' });
     }

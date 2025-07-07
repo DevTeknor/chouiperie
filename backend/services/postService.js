@@ -32,6 +32,23 @@ async function getAllPosts() {
   }
 }
 
+async function getRecentPosts() {
+  const query = `
+    SELECT p.post_id, p.title, p.content, p.uploaded_at, u.firstname
+    FROM posts p
+    JOIN users u ON p.user_id = u.user_id
+    ORDER BY p.uploaded_at DESC
+    LIMIT 10
+  `;
+  try {
+    const [result] = await db.query(query);
+    return result;
+  } catch (error) {
+    console.error('Erreur getRecentPosts:', error);
+    throw error;
+  }
+}
+
 async function getPostById(postId) {
     const query = `
         SELECT p.post_id, p.title, p.content, p.uploaded_at, u.firstname, u.lastname
@@ -43,7 +60,7 @@ async function getPostById(postId) {
     try {
         const [result] = await db.query(query, [postId]);
         if (result.length === 0) {
-        return null; // No post found with the given ID
+        return null;
         }
         return result[0];
     } catch (error) {
@@ -89,4 +106,4 @@ async function deletePostById(postId) {
     }
 }
 
-module.exports = { createPost, getAllPosts, getPostById, updatePostById, deletePostById };
+module.exports = { createPost, getAllPosts, getPostById, getRecentPosts, updatePostById, deletePostById };

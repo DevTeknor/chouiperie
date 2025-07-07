@@ -8,13 +8,16 @@ router.post('/create', postController.createPost);
 // GET /api/posts/all
 router.get('/all', postController.getAllPosts);
 
-// GET /api/post/:id
+// GET /api/posts/recent
+router.get('/recent', postController.getRecentPosts);
+
+// GET /api/posts/:id
 router.get('/:id', postController.getPostById);
 
-// PUT /api/post/:id
+// PUT /api/posts/:id
 router.put('/:id', postController.updatePostById);
 
-// DELETE /api/post/:id
+// DELETE /api/posts/:id
 router.delete('/:id', postController.deletePostById);
 
 module.exports = router;

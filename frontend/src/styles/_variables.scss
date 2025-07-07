@@ -1,3 +1,5 @@
+@import 'fonts';
+
 $white: #FFFFFF;
 $dark-white: #F5F5F5;
 $grey: #c9c9c9;
@@ -16,19 +18,6 @@ $dark-red: #7C012F;
 
 $text-primary: #333333;
 $text-secondary: #666666;
-
-@font-face {
-  font-family: 'Nunito';
-  src: url('/fonts/Nunito/Static/Nunito-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Overlock';
-  src: url('/fonts/Overlock/Overlock-Regular.woff2') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
 
 $fontPrimary: 'Nunito', sans-serif;
 $fontSecondary: 'Overlock', sans-serif;

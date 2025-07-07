@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import Header from '@/components/Assets/Header';
 import { useAuth } from '@/hooks/useAuth';
 import CustomButton from '@/components/Buttons/CustomButton';
-import Event from '@/components/Events/Event';
+import RecentPosts from '@/components/Posts/RecentPosts';
 import Footer from '@/components/Assets/Footer';
 
 export default function HomePage() {
@@ -101,11 +101,8 @@ export default function HomePage() {
         <img src="/famille-view.jpg" alt="photo de famille" />
 
         <h2>Dernièrement...</h2>
-
-        <Event />
-        <Event />
-        <Event />
-        <Event />
+        
+        <RecentPosts />
       </main>
       <Footer />
     </>
