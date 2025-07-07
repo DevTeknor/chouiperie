@@ -1,46 +1,47 @@
-import Footer from '@/components/Assets/Footer'
-import Header from '@/components/Assets/Header'
-import css from '@/styles/pages/postPage.module.scss'
-import { cookies } from 'next/headers'
+import Footer from '@/components/Assets/Footer';
+import Header from '@/components/Assets/Header';
+import css from '@/styles/pages/postPage.module.scss';
+import { cookies } from 'next/headers';
 
 interface Props {
-  params: { id: string }
+    params: { id: string };
 }
 interface PostData {
-  post_id: number;
-  title: string;
-  content: string;
-  uploaded_at: string;
-  firstname: string;
+    post_id: number;
+    title: string;
+    content: string;
+    uploaded_at: string;
+    firstname: string;
 }
 
 export default async function PostPage({ params }: Props) {
-  const cookieHeader = (await cookies())
-    .getAll()
-    .map(c => `${c.name}=${c.value}`)
-    .join('; ');
+    const cookieHeader = (await cookies())
+        .getAll()
+        .map((c) => `${c.name}=${c.value}`)
+        .join('; ');
 
-  const res = await fetch(
-    `http://localhost:5000/api/posts/${params.id}`,
-    { cache: 'no-store',
-      headers: {
-        Cookie: cookieHeader
-      }
-     }
-  )
-  if (!res.ok) throw new Error('Failed to fetch post')
+    const res = await fetch(`http://localhost:5000/api/posts/${params.id}`, {
+        cache: 'no-store',
+        headers: {
+            Cookie: cookieHeader,
+        },
+    });
+    if (!res.ok) throw new Error('Failed to fetch post');
 
-  const post: PostData = await res.json()
+    const post: PostData = await res.json();
 
-  return (
-    <>
-        <Header />
-        <main className={css.postPage}>
-            <h2>{post.title}</h2>
-            <p>{post.content}</p>
-            <span>Publié par {post.firstname} le {new Date(post.uploaded_at).toLocaleDateString()}</span>
-        </main>
-        <Footer />
-    </>
-  )
+    return (
+        <>
+            <Header />
+            <main className={css.postPage}>
+                <h2>{post.title}</h2>
+                <p>{post.content}</p>
+                <span>
+                    Publié par {post.firstname} le{' '}
+                    {new Date(post.uploaded_at).toLocaleDateString()}
+                </span>
+            </main>
+            <Footer />
+        </>
+    );
 }

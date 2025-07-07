@@ -14,7 +14,9 @@ export default function Post({ title, content, date, user }: PostProps) {
                 <h3>{title}</h3>
                 <p>{content}</p>
                 <strong>Voir plus</strong>
-                <span>Publié par {user} le {date}</span>
+                <span>
+                    Publié par {user} le {date}
+                </span>
             </div>
             <img src="/vandieres.jpg" alt="image event" />
         </section>

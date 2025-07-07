@@ -1,22 +1,18 @@
-import type { Metadata } from "next";
-import ProtectedLayout from "@/components/ProtectedLayout";
+import type { Metadata } from 'next';
+import ProtectedLayout from '@/components/ProtectedLayout';
 
 export const metadata: Metadata = {
-  title: "Chouiperie",
-  description: "Chouiperie profile page",
-  icons: {
-    icon: '/chouiperie-home.png',
-  },
+    title: 'Chouiperie',
+    description: 'Chouiperie profile page',
+    icons: {
+        icon: '/chouiperie-home.png',
+    },
 };
 
 export default function ProfileLayout({
-  children,
+    children,
 }: Readonly<{
-  children: React.ReactNode;
+    children: React.ReactNode;
 }>) {
-  return (
-    <ProtectedLayout>
-        {children}
-    </ProtectedLayout>
-  );
+    return <ProtectedLayout>{children}</ProtectedLayout>;
 }

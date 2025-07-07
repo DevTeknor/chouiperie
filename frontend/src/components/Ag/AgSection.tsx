@@ -13,26 +13,26 @@ interface AgReportData {
 }
 
 export default function AgSection() {
-    const [reports, setReports] = useState<AgReportData[]>([])
+    const [reports, setReports] = useState<AgReportData[]>([]);
 
     useEffect(() => {
-    async function loadAgReports() {
-        try {
-        const res = await fetch('http://localhost:5000/api/ag/all', {
-            method: 'GET',
-            credentials: 'include',
-        });
-        if (!res.ok) {
-            throw new Error(`status: ${res.status}`);
+        async function loadAgReports() {
+            try {
+                const res = await fetch('http://localhost:5000/api/ag/all', {
+                    method: 'GET',
+                    credentials: 'include',
+                });
+                if (!res.ok) {
+                    throw new Error(`status: ${res.status}`);
+                }
+                const data: AgReportData[] = await res.json();
+                setReports(data);
+            } catch (err) {
+                console.error('Impossible de charger les rapports :', err);
+                setReports([]);
+            }
         }
-        const data: AgReportData[] = await res.json();
-        setReports(data);
-        } catch (err) {
-        console.error('Impossible de charger les rapports :', err);
-        setReports([]);
-        }
-    }
-    loadAgReports();
+        loadAgReports();
     }, []);
 
     if (reports.length === 0) {
@@ -41,14 +41,14 @@ export default function AgSection() {
 
     return (
         <article className={css.agSection}>
-        {reports.map(report => (
-            <AgReport
-            key={report.report_id}
-            name={report.name}
-            date={new Date(report.uploaded_at).toLocaleDateString()}
-            user={report.firstname}
-            />
-        ))}
+            {reports.map((report) => (
+                <AgReport
+                    key={report.report_id}
+                    name={report.name}
+                    date={new Date(report.uploaded_at).toLocaleDateString()}
+                    user={report.firstname}
+                />
+            ))}
         </article>
     );
 }

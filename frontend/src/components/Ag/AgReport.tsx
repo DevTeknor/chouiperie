@@ -13,7 +13,12 @@ export default function AgReport({ name, date, user }: AgReportProps) {
     return (
         <section className={css.agReport}>
             <div>
-                <Image src="/pdfFile.svg" alt="pdf file icon" width={32} height={32} />
+                <Image
+                    src="/pdfFile.svg"
+                    alt="pdf file icon"
+                    width={32}
+                    height={32}
+                />
                 <p>{name}</p>
             </div>
             <p>Déposé par {user}</p>

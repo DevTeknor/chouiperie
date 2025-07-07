@@ -5,26 +5,60 @@ interface CustomButtonProps {
     onClick?: () => void;
     children: React.ReactNode;
     className?: string;
-    textColor?: 'txt-primary' | 'txt-secondary' | 'txt-black' | 'txt-white' | 'txt-pink' | 'txt-red' | 'txt-dark-white' | 'txt-dark-red';
-    background?: 'bg-transparent' | 'bg-black' | 'bg-white' |'bg-dark-white' | 'bg-pink' | 'bg-red' | 'bg-gradient' | 'bg-dark-red';
+    textColor?:
+        | 'txt-primary'
+        | 'txt-secondary'
+        | 'txt-black'
+        | 'txt-white'
+        | 'txt-pink'
+        | 'txt-red'
+        | 'txt-dark-white'
+        | 'txt-dark-red';
+    background?:
+        | 'bg-transparent'
+        | 'bg-black'
+        | 'bg-white'
+        | 'bg-dark-white'
+        | 'bg-pink'
+        | 'bg-red'
+        | 'bg-gradient'
+        | 'bg-dark-red';
     border?: 'bd-black' | 'bd-white' | 'bd-pink' | 'bd-red';
     type?: 'submit';
     link?: string;
 }
 
-export default function CustomButton ({ onClick, className, children, textColor, background, type, link }: CustomButtonProps) {
-
+export default function CustomButton({
+    onClick,
+    className,
+    children,
+    textColor,
+    background,
+    type,
+    link,
+}: CustomButtonProps) {
     if (link) {
         return (
-            <Link href={link} className={`${css.customButton} ${className} ${textColor ? css[textColor] : ''} ${background ? css[background] : ''}`}>
+            <Link
+                href={link}
+                className={`${css.customButton} ${className} ${
+                    textColor ? css[textColor] : ''
+                } ${background ? css[background] : ''}`}
+            >
                 {children}
             </Link>
-        )
+        );
     }
 
     return (
-        <button className={`${css.customButton} ${className} ${textColor ? css[textColor] : ''} ${background ? css[background] : ''}`} onClick={onClick} type={type ? type : undefined }>
+        <button
+            className={`${css.customButton} ${className} ${
+                textColor ? css[textColor] : ''
+            } ${background ? css[background] : ''}`}
+            onClick={onClick}
+            type={type ? type : undefined}
+        >
             {children}
         </button>
-    )
+    );
 }

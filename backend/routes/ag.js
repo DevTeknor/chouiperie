@@ -4,7 +4,7 @@ const agController = require('../controllers/agController');
 const authenticateToken = require('../middlewares/auth');
 
 const makeUpload = require('../middlewares/upload');
-const uploadAg  = makeUpload('ag');
+const uploadAg = makeUpload('ag');
 
 // POST /api/ag/create
 router.post('/upload', authenticateToken, uploadAg, agController.uploadAg);

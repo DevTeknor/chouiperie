@@ -14,7 +14,7 @@ export default function Footer() {
     return (
         <footer className={css.footer}>
             <div>
-                <Link href='/rgpd'>Mentions légales</Link>
+                <Link href="/rgpd">Mentions légales</Link>
                 <p>© 2025 - Chouiperie</p>
             </div>
             <div>
@@ -23,9 +23,9 @@ export default function Footer() {
                 <a href="mailto: gaelchouipebreus@gmail.com">Contactez-moi !</a>
             </div>
             <div>
-                <Link href='/profile'>Profil</Link>
+                <Link href="/profile">Profil</Link>
                 <a onClick={handleLogout}>Déconnexion</a>
             </div>
         </footer>
-    )
+    );
 }

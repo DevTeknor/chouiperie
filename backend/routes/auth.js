@@ -8,5 +8,4 @@ router.post('/login', authController.login);
 // POST /api/auth/logout
 router.post('/logout', authController.logout);
 
-
 module.exports = router;

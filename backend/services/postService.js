@@ -1,52 +1,53 @@
 const db = require('../db');
 
 async function createPost(title, content, userId) {
-  const query = `
+    const query = `
     INSERT INTO posts (title, content, uploaded_at, user_id)
     VALUES (?, ?, NOW(), ?)
   `;
 
-  try {
-    const [result] = await db.query(query, [title, content, userId]);
-    return result.insertId;
-  } catch (error) {
-    console.error('Erreur createPost:', error);
-    throw error;
-  }
+    try {
+        const [result] = await db.query(query, [title, content, userId]);
+        return result.insertId;
+    } catch (error) {
+        console.error('Erreur createPost:', error);
+        throw error;
+    }
 }
 
 async function getAllPosts() {
-  const query = `
+    const query = `
     SELECT p.post_id, p.title, p.content, p.uploaded_at, u.firstname, u.lastname
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
     ORDER BY p.uploaded_at DESC
   `;
 
-  try {
-    const [result] = await db.query(query);
-    return result;
-  } catch (error) {
-    console.error('Erreur getAllPosts:', error);
-    throw error;
-  }
+    try {
+        const [result] = await db.query(query);
+        return result;
+    } catch (error) {
+        console.error('Erreur getAllPosts:', error);
+        throw error;
+    }
 }
 
 async function getRecentPosts() {
-  const query = `
+    const query = `
     SELECT p.post_id, p.title, p.content, p.uploaded_at, u.firstname
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
     ORDER BY p.uploaded_at DESC
     LIMIT 5
   `;
-  try {
-    const [result] = await db.query(query);
-    return result;
-  } catch (error) {
-    console.error('Erreur getRecentPosts:', error);
-    throw error;
-  }
+
+    try {
+        const [result] = await db.query(query);
+        return result;
+    } catch (error) {
+        console.error('Erreur getRecentPosts:', error);
+        throw error;
+    }
 }
 
 async function getPostById(postId) {
@@ -56,11 +57,11 @@ async function getPostById(postId) {
         JOIN users u ON p.user_id = u.user_id
         WHERE p.post_id = ?
     `;
-    
+
     try {
         const [result] = await db.query(query, [postId]);
         if (result.length === 0) {
-        return null;
+            return null;
         }
         return result[0];
     } catch (error) {
@@ -106,4 +107,11 @@ async function deletePostById(postId) {
     }
 }
 
-module.exports = { createPost, getAllPosts, getPostById, getRecentPosts, updatePostById, deletePostById };
+module.exports = {
+    createPost,
+    getAllPosts,
+    getPostById,
+    getRecentPosts,
+    updatePostById,
+    deletePostById,
+};
