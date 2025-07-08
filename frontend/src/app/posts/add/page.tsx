@@ -59,6 +59,7 @@ export default function AddPostPage() {
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
+                            required
                         />
                     </label>
                     <label>
@@ -67,6 +68,7 @@ export default function AddPostPage() {
                         <textarea
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
+                            required
                         />
                     </label>
                     <CustomButton
