@@ -29,7 +29,7 @@
         }
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         width: 100%;
         padding: 2vh 0;
         h1 {

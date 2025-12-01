@@ -41,7 +41,7 @@
         }
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         h2 {
             font-size: 2rem;
         }

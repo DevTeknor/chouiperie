@@ -24,7 +24,7 @@
         font-size: 1.2rem;
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         h2 {
             margin: 0 0 3vh 0;
         }

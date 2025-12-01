@@ -18,7 +18,7 @@
         }
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         width: 100%;
         > div {
             flex-direction: column;

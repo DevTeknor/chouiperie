@@ -45,7 +45,7 @@
         }
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         width: 90%;
         form {
             left: 5%;

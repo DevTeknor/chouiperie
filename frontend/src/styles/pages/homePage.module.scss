@@ -17,7 +17,7 @@
         font-size: 2.5rem;
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         > img {
             height: 30vh;
         }

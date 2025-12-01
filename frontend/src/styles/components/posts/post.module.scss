@@ -51,7 +51,7 @@
         border: 2px solid variables.$dark-red;
     }
 
-    @include respond-to(mobile) {
+    @include mixin.respond-to(mobile) {
         padding: 1.5vh 1.5%;
         width: 92%;
         height: auto;
