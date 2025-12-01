@@ -1,15 +1,15 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .authPage {
     height: 80vh;
     padding: 10vh 0;
-    background-color: $dark-white;
+    background-color: variables.$dark-white;
     h1 {
         text-align: center;
-        font-family: $fontSecondary;
+        font-family: variables.$fontSecondary;
         font-size: 3rem;
-        color: $dark-red;
+        color: variables.$dark-red;
         margin-bottom: 5vh;
     }
     article {
@@ -19,8 +19,8 @@
         height: 60vh;
         margin: 0 auto;
         border-radius: 20px;
-        box-shadow: 1.5px 1.5px 0 0 $dark-red;
-        background-color: $white;
+        box-shadow: 1.5px 1.5px 0 0 variables.$dark-red;
+        background-color: variables.$white;
         overflow: hidden;
         form {
             display: flex;
@@ -28,11 +28,11 @@
             justify-content: center;
             padding: 10vh 0;
             width: 60%;
-            background-color: $dark-red;
+            background-color: variables.$dark-red;
             h2 {
                 margin: 0 auto 5vh;
                 font-size: 2rem;
-                color: $dark-white;
+                color: variables.$dark-white;
             }
             input {
                 width: 66%;
@@ -40,7 +40,7 @@
                 margin: 0 auto 2vh;
                 border: none;
                 border-radius: 10px;
-                background-color: $dark-white;
+                background-color: variables.$dark-white;
             }
             button {
                 width: 30%;

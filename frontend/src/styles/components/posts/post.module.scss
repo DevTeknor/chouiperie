@@ -1,5 +1,5 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .post {
     display: flex;
@@ -9,7 +9,7 @@
     height: 16vh;
     margin: 2vh auto;
     padding: 2vh 1.5%;
-    background-color: $dark-white;
+    background-color: variables.$dark-white;
     border-radius: 15px;
     overflow: hidden;
     div {
@@ -19,7 +19,7 @@
         height: 100%;
         width: 84%;
         h3 {
-            color: $dark-red;
+            color: variables.$dark-red;
         }
         p {
             margin: 2vh 0;
@@ -48,7 +48,7 @@
     }
 
     &:hover {
-        border: 2px solid $dark-red;
+        border: 2px solid variables.$dark-red;
     }
 
     @include respond-to(mobile) {

@@ -1,5 +1,5 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .footer {
     display: flex;
@@ -9,7 +9,7 @@
     min-height: 10vh;
     margin-top: 10vh;
     padding: 6vh 15%;
-    background-color: $dark-red;
+    background-color: variables.$dark-red;
     div {
         display: flex;
         flex-direction: column;
@@ -18,7 +18,7 @@
         a {
             width: 100%;
             margin-top: 2vh;
-            color: $dark-white;
+            color: variables.$dark-white;
         }
         a {
             text-decoration: none;

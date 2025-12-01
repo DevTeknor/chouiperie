@@ -1,4 +1,4 @@
-@import '@/styles/variables';
+@use '@/styles/variables';
 
 .customButton {
     padding: 2vh 4%;
@@ -7,71 +7,71 @@
     border: none;
     text-decoration: none;
     cursor: pointer;
-    font-family: $fontPrimary;
+    font-family: variables.$fontPrimary;
 }
 
 .bg-transparent {
     background-color: transparent;
 }
 .bg-dark-red {
-    background-color: $dark-red;
+    background-color: variables.$dark-red;
 }
 .bg-white {
-    background-color: $white;
+    background-color: variables.$white;
 }
 .bg-black {
-    background-color: $black;
+    background-color: variables.$black;
 }
 .bg-pink {
-    background-color: $pink;
+    background-color: variables.$pink;
 }
 .bg-red {
-    background-color: $red;
+    background-color: variables.$red;
 }
 .bg-dark-white {
-    background-color: $dark-white;
+    background-color: variables.$dark-white;
 }
 .bg-gradient {
-    background: linear-gradient(to right, $pink, $red);
-    color: $white;
+    background: linear-gradient(to right, variables.$pink, variables.$red);
+    color: variables.$white;
 }
 .bg-gradient:hover {
     transition: all 0.5s ease-in-out;
-    background: linear-gradient(to right, $red, $pink);
+    background: linear-gradient(to right, variables.$red, variables.$pink);
 }
 .txt-white {
-    color: $white;
+    color: variables.$white;
 }
 .txt-black {
-    color: $black;
+    color: variables.$black;
 }
 .txt-primary {
-    color: $text-primary;
+    color: variables.$text-primary;
 }
 .txt-secondary {
-    color: $text-secondary;
+    color: variables.$text-secondary;
 }
 .txt-pink {
-    color: $pink;
+    color: variables.$pink;
 }
 .txt-red {
-    color: $red;
+    color: variables.$red;
 }
 .txt-dark-white {
-    color: $dark-white;
+    color: variables.$dark-white;
 }
 .txt-dark-red {
-    color: $dark-red;
+    color: variables.$dark-red;
 }
 .bd-white {
-    border: 1px solid $white;
+    border: 1px solid variables.$white;
 }
 .bd-black {
-    border: 1px solid $black;
+    border: 1px solid variables.$black;
 }
 .bd-pink {
-    border: 1px solid $pink;
+    border: 1px solid variables.$pink;
 }
 .bd-red {
-    border: 1px solid $red;
+    border: 1px solid variables.$red;
 }

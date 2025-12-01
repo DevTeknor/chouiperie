@@ -1,5 +1,5 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .rgpdPage {
     display: flex;
@@ -8,19 +8,19 @@
     margin: 5vh auto 10vh;
     h2 {
         margin: 5vh 0 5vh;
-        color: $dark-red;
-        font-family: $fontSecondary;
+        color: variables.$dark-red;
+        font-family: variables.$fontSecondary;
         font-size: 2.5rem;
     }
     h3 {
-        color: $dark-red;
-        font-family: $fontSecondary;
+        color: variables.$dark-red;
+        font-family: variables.$fontSecondary;
         font-size: 1.5rem;
         margin: 2vh 0 2vh;
     }
     p,
     ul li {
-        font-family: $fontPrimary;
+        font-family: variables.$fontPrimary;
         font-size: 1.2rem;
     }
 

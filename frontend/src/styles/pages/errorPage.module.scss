@@ -1,10 +1,10 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .errorPage {
     display: flex;
     height: 100vh;
-    background-color: $dark-red;
+    background-color: variables.$dark-red;
     div {
         display: flex;
         flex-direction: column;
@@ -15,6 +15,6 @@
     a {
         text-align: center;
         margin: 2vh 0;
-        color: $dark-white;
+        color: variables.$dark-white;
     }
 }

@@ -1,12 +1,12 @@
-@import 'variables';
+@use 'variables';
 
 @mixin respond-to($breakpoint) {
     @if $breakpoint == mobile {
-        @media (max-width: $mobile-breakpoint) {
+        @media (max-width: variables.$mobile-breakpoint) {
             @content;
         }
     } @else if $breakpoint == tablet {
-        @media (max-width: $tablet-breakpoint) {
+        @media (max-width: variables.$tablet-breakpoint) {
             @content;
         }
     }

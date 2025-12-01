@@ -1,5 +1,5 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .sciPage {
     > div {
@@ -8,8 +8,8 @@
         margin: 6vh auto 3vh;
         width: 88%;
         h2 {
-            color: $dark-red;
-            font-family: $fontSecondary;
+            color: variables.$dark-red;
+            font-family: variables.$fontSecondary;
             font-size: 2.5rem;
         }
     }

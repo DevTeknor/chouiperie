@@ -1,5 +1,5 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .addImagesModal {
     display: flex;
@@ -28,7 +28,7 @@
         min-height: 50vh;
         padding: 5vh 2vw;
         border-radius: 15px;
-        background-color: $dark-red;
+        background-color: variables.$dark-red;
         z-index: 2;
         svg {
             position: absolute;

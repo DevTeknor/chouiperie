@@ -1,13 +1,13 @@
-@import '@/styles/variables';
-@import '@/styles/mixin';
+@use '@/styles/variables';
+@use '@/styles/mixin';
 
 .profilePage {
     display: flex;
     flex-direction: column;
     h2 {
         margin: 10vh auto 3vh auto;
-        color: $dark-red;
-        font-family: $fontSecondary;
+        color: variables.$dark-red;
+        font-family: variables.$fontSecondary;
         font-size: 2.5rem;
     }
     button {
@@ -35,7 +35,7 @@
                 width: 30vh;
                 object-fit: cover;
                 border-radius: 50%;
-                border: 2px solid $dark-red;
+                border: 2px solid variables.$dark-red;
             }
         }
         section:last-of-type div:first-of-type {
