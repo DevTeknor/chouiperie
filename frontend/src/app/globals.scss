@@ -1,15 +1,15 @@
-@import '@/styles/variables';
+@use '@/styles/variables';
 
 * {
     margin: 0;
     padding: 0;
-    color: $text-primary;
-    font-family: $fontPrimary;
+    color: variables.$text-primary;
+    font-family: variables.$fontPrimary;
 }
 
 body {
     min-height: 100vh;
-    background-color: $white;
+    background-color: variables.$white;
 }
 
 main {
