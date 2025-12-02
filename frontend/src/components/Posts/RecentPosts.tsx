@@ -20,7 +20,7 @@ export default function RecentPosts() {
         async function loadRecent() {
             try {
                 const res = await fetch(
-                    'http://90.90.109.18:5000/api/posts/recent',
+                    'http://192.168.1.30:5000/api/posts/recent',
                     {
                         method: 'GET',
                         credentials: 'include',

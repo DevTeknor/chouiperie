@@ -25,7 +25,7 @@ export default function AddPostPage() {
 
         try {
             const res = await fetch(
-                'http://90.90.109.18:5000/api/posts/create',
+                'http://192.168.1.30:5000/api/posts/create',
                 {
                     method: 'POST',
                     credentials: 'include',

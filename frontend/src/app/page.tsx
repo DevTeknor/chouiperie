@@ -21,7 +21,7 @@ export default function HomePage() {
 
     useEffect(() => {
         async function checkAuth() {
-            const res = await fetch('http://90.90.109.18:5000/home', {
+            const res = await fetch('http://192.168.1.30:5000/home', {
                 method: 'GET',
                 credentials: 'include',
             });
@@ -39,7 +39,7 @@ export default function HomePage() {
     async function handleLogin(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        const res = await fetch('http://90.90.109.18:5000/api/auth/login', {
+        const res = await fetch('http://192.168.1.30:5000/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',
@@ -48,7 +48,7 @@ export default function HomePage() {
 
         if (res.ok) {
             setIsAuthenticated(true);
-            const data = await fetch('http://90.90.109.18:5000/home', {
+            const data = await fetch('http://192.168.1.30:5000/home', {
                 method: 'GET',
                 credentials: 'include',
             }).then((res) => res.json());

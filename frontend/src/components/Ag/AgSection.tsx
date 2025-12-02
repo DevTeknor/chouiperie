@@ -18,7 +18,7 @@ export default function AgSection() {
     useEffect(() => {
         async function loadAgReports() {
             try {
-                const res = await fetch('http://90.90.109.18:5000/api/ag/all', {
+                const res = await fetch('http://192.168.1.30:5000/api/ag/all', {
                     method: 'GET',
                     credentials: 'include',
                 });
