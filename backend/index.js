@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 5000;
 // CORS configuration
 app.use(
     cors({
-        origin: 'http://192.168.1.30:3000',
+        origin: 'http://90.90.109.18:3000',
         credentials: true,
     })
 );
@@ -28,7 +28,7 @@ app.use(cookieParser());
 app.use(
     '/uploads',
     cors({
-        origin: 'http://192.168.1.30:3000',
+        origin: 'http://90.90.109.18:3000',
         credentials: true,
     }),
     express.static('uploads')
