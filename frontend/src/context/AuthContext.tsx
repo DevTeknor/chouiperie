@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const fetchUser = async () => {
         setIsAuthenticating(true);
         try {
-            const res = await fetch('http://192.168.1.30:5000/api/users/me', {
+            const res = await fetch('http://90.90.109.18:5000/api/users/me', {
                 credentials: 'include',
             });
 
@@ -73,7 +73,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     const logout = async () => {
-        await fetch('http://192.168.1.30:5000/api/auth/logout', {
+        await fetch('http://90.90.109.18:5000/api/auth/logout', {
             method: 'POST',
             credentials: 'include',
         });

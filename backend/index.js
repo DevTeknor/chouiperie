@@ -13,11 +13,20 @@ const authenticateToken = require('./middlewares/auth');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const HOST = '0.0.0.0';
 
-// CORS configuration
+// Liste des origines autorisées (front en dev + LAN + public)
+const allowedOrigins = [
+    'http://localhost:3000',
+    'http://192.168.1.30:3000',
+    'http://90.90.109.18:3000',
+    // process.env.FRONTEND_URL, // optionnel si tu veux mettre l’URL du front en env
+].filter(Boolean);
+
+// CORS global
 app.use(
     cors({
-        origin: 'http://90.90.109.18:3000',
+        origin: allowedOrigins,
         credentials: true,
     })
 );
@@ -25,10 +34,11 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+// CORS pour les fichiers statiques (/uploads)
 app.use(
     '/uploads',
     cors({
-        origin: 'http://90.90.109.18:3000',
+        origin: allowedOrigins,
         credentials: true,
     }),
     express.static('uploads')
@@ -44,6 +54,7 @@ app.get('/home', authenticateToken, (req, res) => {
     res.json({ message: `Bienvenue utilisateur ID: ${req.user.userId}` });
 });
 
-app.listen(PORT, () => {
-    console.log(`Serveur démarré sur http://192.168.1.30:${PORT}`);
+app.listen(PORT, HOST, () => {
+    console.log(`Serveur démarré sur http://${HOST}:${PORT}`);
+    console.log('Origines CORS autorisées :', allowedOrigins);
 });
