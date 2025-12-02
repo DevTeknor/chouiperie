@@ -19,7 +19,7 @@ export default function AddImagesModal() {
         form.append('image', file);
         form.append('description', description);
 
-        await fetch('http://localhost:5000/api/images/upload', {
+        await fetch('http://90.90.109.18:5000/api/images/upload', {
             method: 'POST',
             credentials: 'include',
             body: form,

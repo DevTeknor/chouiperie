@@ -24,14 +24,17 @@ export default function AddPostPage() {
         }
 
         try {
-            const res = await fetch('http://localhost:5000/api/posts/create', {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ title, content }),
-            });
+            const res = await fetch(
+                'http://90.90.109.18:5000/api/posts/create',
+                {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ title, content }),
+                }
+            );
 
             if (!res.ok) {
                 const err = await res.json().catch(() => ({}));

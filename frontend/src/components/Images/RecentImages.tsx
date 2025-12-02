@@ -15,7 +15,7 @@ export default function RecentImages() {
         async function loadRecent() {
             try {
                 const res = await fetch(
-                    'http://localhost:5000/api/images/recent',
+                    'http://90.90.109.18:5000/api/images/recent',
                     {
                         method: 'GET',
                         credentials: 'include',

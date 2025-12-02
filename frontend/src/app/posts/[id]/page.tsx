@@ -20,7 +20,7 @@ export default async function PostPage({ params }: Props) {
         .map((c) => `${c.name}=${c.value}`)
         .join('; ');
 
-    const res = await fetch(`http://localhost:5000/api/posts/${params.id}`, {
+    const res = await fetch(`http://90.90.109.18:5000/api/posts/${params.id}`, {
         cache: 'no-store',
         headers: {
             Cookie: cookieHeader,
