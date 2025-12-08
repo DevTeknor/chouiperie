@@ -2,6 +2,7 @@
 
 import css from '@/styles/components/images/recentImages.module.scss';
 import { useEffect, useState } from 'react';
+import { apiUrl } from '@/lib/api';
 
 interface ImageData {
     image_url: string;
@@ -14,13 +15,10 @@ export default function RecentImages() {
     useEffect(() => {
         async function loadRecent() {
             try {
-                const res = await fetch(
-                    'http://192.168.1.30:5000/api/images/recent',
-                    {
-                        method: 'GET',
-                        credentials: 'include',
-                    }
-                );
+                const res = await fetch(apiUrl('/api/images/recent'), {
+                    method: 'GET',
+                    credentials: 'include',
+                });
                 if (!res.ok) {
                     throw new Error(`Back status: ${res.status}`);
                 }

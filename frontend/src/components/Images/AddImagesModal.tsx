@@ -5,6 +5,7 @@ import CustomButton from '@/components/Buttons/CustomButton';
 import router from 'next/router';
 import css from '@/styles/components/images/addImagesModal.module.scss';
 import SvgClose from '@/components/Svg/SvgClose';
+import { apiUrl } from '@/lib/api';
 
 export default function AddImagesModal() {
     const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function AddImagesModal() {
         form.append('image', file);
         form.append('description', description);
 
-        await fetch('http://192.168.1.30:5000/api/images/upload', {
+        await fetch(apiUrl('/api/images/upload'), {
             method: 'POST',
             credentials: 'include',
             body: form,

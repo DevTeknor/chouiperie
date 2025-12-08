@@ -1,7 +1,17 @@
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
-require('dotenv').config();
+const dotenv = require('dotenv');
+
+// Charge les fichiers d'env par priorité :
+// .env.<NODE_ENV>.local > .env.<NODE_ENV> > .env.local > .env
+const NODE_ENV = process.env.NODE_ENV || 'development';
+[
+    `.env.${NODE_ENV}.local`,
+    `.env.${NODE_ENV}`,
+    '.env.local',
+    '.env',
+].forEach((path) => dotenv.config({ path, override: false }));
 
 const db = require('./db');
 const authRoutes = require('./routes/auth');
@@ -15,13 +25,18 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
 
-// Liste des origines autorisées (front en dev + LAN + public)
-const allowedOrigins = [
-    'http://localhost:3000',
-    'http://192.168.1.30:3000',
-    'http://90.90.109.18:3000',
-    // process.env.FRONTEND_URL, // optionnel si tu veux mettre l’URL du front en env
-].filter(Boolean);
+// Liste des origines autorisées (front en dev + LAN + public), surchargée via env
+const envOrigins = process.env.FRONTEND_ORIGINS
+    ? process.env.FRONTEND_ORIGINS.split(',').map((o) => o.trim())
+    : [];
+const allowedOrigins =
+    envOrigins.length > 0
+        ? envOrigins
+        : [
+              'http://localhost:3000',
+              'http://192.168.1.30:3000',
+              'http://90.90.109.18:3000',
+          ];
 
 // CORS global
 app.use(

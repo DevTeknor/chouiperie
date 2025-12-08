@@ -3,6 +3,7 @@
 import css from '@/styles/components/posts/recentPosts.module.scss';
 import { useEffect, useState } from 'react';
 import AgReport from '@/components/Ag/AgReport';
+import { apiUrl } from '@/lib/api';
 
 interface AgReportData {
     report_id: number;
@@ -18,7 +19,7 @@ export default function AgSection() {
     useEffect(() => {
         async function loadAgReports() {
             try {
-                const res = await fetch('http://192.168.1.30:5000/api/ag/all', {
+                const res = await fetch(apiUrl('/api/ag/all'), {
                     method: 'GET',
                     credentials: 'include',
                 });

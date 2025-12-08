@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { cookies } from 'next/headers';
 import CustomButton from '@/components/Buttons/CustomButton';
+import { apiUrl } from '@/lib/api';
 
 export default function AddPostPage() {
     const [title, setTitle] = useState('');
@@ -24,17 +25,14 @@ export default function AddPostPage() {
         }
 
         try {
-            const res = await fetch(
-                'http://192.168.1.30:5000/api/posts/create',
-                {
-                    method: 'POST',
-                    credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ title, content }),
-                }
-            );
+            const res = await fetch(apiUrl('/api/posts/create'), {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ title, content }),
+            });
 
             if (!res.ok) {
                 const err = await res.json().catch(() => ({}));

@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { createContext, useEffect, useState, ReactNode } from 'react';
+import { apiUrl } from '@/lib/api';
 
 type Role = 'admin' | 'sci' | 'family' | 'guest' | null;
 
@@ -43,7 +44,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const fetchUser = async () => {
         setIsAuthenticating(true);
         try {
-            const res = await fetch('http://90.90.109.18:5000/api/users/me', {
+            const res = await fetch(apiUrl('/api/users/me'), {
                 credentials: 'include',
             });
 
@@ -73,7 +74,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     const logout = async () => {
-        await fetch('http://90.90.109.18:5000/api/auth/logout', {
+        await fetch(apiUrl('/api/auth/logout'), {
             method: 'POST',
             credentials: 'include',
         });

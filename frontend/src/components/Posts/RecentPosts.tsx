@@ -4,6 +4,7 @@ import css from '@/styles/components/posts/recentPosts.module.scss';
 import Post from '@/components/Posts/Post';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { apiUrl } from '@/lib/api';
 
 interface PostData {
     post_id: number;
@@ -19,13 +20,10 @@ export default function RecentPosts() {
     useEffect(() => {
         async function loadRecent() {
             try {
-                const res = await fetch(
-                    'http://192.168.1.30:5000/api/posts/recent',
-                    {
-                        method: 'GET',
-                        credentials: 'include',
-                    }
-                );
+                const res = await fetch(apiUrl('/api/posts/recent'), {
+                    method: 'GET',
+                    credentials: 'include',
+                });
                 if (!res.ok) {
                     throw new Error(`status: ${res.status}`);
                 }

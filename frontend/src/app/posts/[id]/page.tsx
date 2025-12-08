@@ -2,6 +2,7 @@ import Footer from '@/components/Assets/Footer';
 import Header from '@/components/Assets/Header';
 import css from '@/styles/pages/postPage.module.scss';
 import { cookies } from 'next/headers';
+import { apiUrl } from '@/lib/api';
 
 interface Props {
     params: { id: string };
@@ -20,7 +21,7 @@ export default async function PostPage({ params }: Props) {
         .map((c) => `${c.name}=${c.value}`)
         .join('; ');
 
-    const res = await fetch(`http://192.168.1.30:5000/api/posts/${params.id}`, {
+    const res = await fetch(apiUrl(`/api/posts/${params.id}`), {
         cache: 'no-store',
         headers: {
             Cookie: cookieHeader,
