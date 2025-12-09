@@ -23,7 +23,7 @@ export default function Header() {
     }
 
     return (
-        <header className={css.header}>
+        <header className={css.header} data-main-header>
             <h1>
                 Bienvenue {user.firstname} ({user.role})
             </h1>

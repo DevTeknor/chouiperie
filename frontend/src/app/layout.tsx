@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@/app/globals.scss';
 import { AuthProvider } from '@/context/AuthContext';
+import ScrollToTop from '@/components/Assets/ScrollToTop';
 
 export const metadata: Metadata = {
     title: 'Chouiperie',
@@ -18,7 +19,10 @@ export default function RootLayout({
     return (
         <html lang="fr">
             <body>
-                <AuthProvider>{children}</AuthProvider>
+                <AuthProvider>
+                    <ScrollToTop />
+                    {children}
+                </AuthProvider>
             </body>
         </html>
     );

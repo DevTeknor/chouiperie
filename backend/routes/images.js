@@ -7,6 +7,10 @@ const authenticateToken = require('../middlewares/auth');
 const imageController = require('../controllers/imageController');
 
 // === Multer config avec sous-dossiers ===
+const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 Mo
+const MAX_FILES = 100;
+const allowedMime = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         const now = new Date();
@@ -26,14 +30,23 @@ const storage = multer.diskStorage({
         cb(null, unique + ext);
     },
 });
-const upload = multer({ storage });
+const upload = multer({
+    storage,
+    limits: { fileSize: MAX_FILE_SIZE, files: MAX_FILES },
+    fileFilter: (req, file, cb) => {
+        if (!allowedMime.includes(file.mimetype)) {
+            return cb(new Error('Type de fichier non autorisé'));
+        }
+        cb(null, true);
+    },
+});
 
-// POST /api/images/upload
+// POST /api/images/upload (multi-fichiers)
 router.post(
     '/upload',
     authenticateToken,
-    upload.single('image'),
-    imageController.uploadImage
+    upload.array('images', MAX_FILES),
+    imageController.uploadImages
 );
 
 // GET /api/images/recent

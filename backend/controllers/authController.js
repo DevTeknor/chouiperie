@@ -7,6 +7,12 @@ const REFRESH_TOKEN_SECRET =
     process.env.REFRESH_TOKEN_SECRET || 'secret-refresh';
 const ACCESS_TOKEN_EXPIRE = '15m';
 const REFRESH_TOKEN_EXPIRE = '7d';
+const isProd = process.env.NODE_ENV === 'production';
+const cookieBaseOptions = {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: 'lax',
+};
 
 function generateAccessToken(user) {
     return jwt.sign(
@@ -48,16 +54,12 @@ exports.login = async (req, res) => {
         const refreshToken = generateRefreshToken(user);
 
         res.cookie('accessToken', accessToken, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'Strict',
+            ...cookieBaseOptions,
             maxAge: 30 * 60000, // 30 min
         });
 
         res.cookie('refreshToken', refreshToken, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'Strict',
+            ...cookieBaseOptions,
             maxAge: 24 * 60 * 60000, // 1 jour
         });
 
@@ -69,16 +71,8 @@ exports.login = async (req, res) => {
 };
 
 exports.logout = (req, res) => {
-    res.clearCookie('accessToken', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'Strict',
-    });
-    res.clearCookie('refreshToken', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'Strict',
-    });
+    res.clearCookie('accessToken', cookieBaseOptions);
+    res.clearCookie('refreshToken', cookieBaseOptions);
 
     res.json({ message: 'Déconnexion réussie' });
 };

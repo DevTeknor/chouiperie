@@ -25,6 +25,9 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
 
+// Derrière un reverse proxy (Nginx/Traefik) pour HTTPS
+app.set('trust proxy', 1);
+
 // Liste des origines autorisées (front en dev + LAN + public), surchargée via env
 const envOrigins = process.env.FRONTEND_ORIGINS
     ? process.env.FRONTEND_ORIGINS.split(',').map((o) => o.trim())

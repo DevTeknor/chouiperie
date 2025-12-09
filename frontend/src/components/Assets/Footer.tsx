@@ -12,7 +12,7 @@ export default function Footer() {
     }
 
     return (
-        <footer className={css.footer}>
+        <footer className={css.footer} data-footer>
             <div>
                 <Link href="/rgpd">Mentions légales</Link>
                 <p>© 2025 - Chouiperie</p>

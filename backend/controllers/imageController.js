@@ -1,35 +1,43 @@
 const imageService = require('../services/imageService');
 
-exports.uploadImage = async (req, res) => {
+exports.uploadImages = async (req, res) => {
     try {
-        const result = await imageService.uploadImage(
+        if (!req.files || req.files.length === 0) {
+            return res.status(400).json({ error: 'Aucun fichier envoyé' });
+        }
+        const result = await imageService.uploadImages(
             req.user.userId,
-            req.file,
+            req.files,
             req.body
         );
         res.status(201).json(result);
     } catch (err) {
-        console.error('Erreur controller uploadImage:', err);
-        res.status(500).json({ error: 'Erreur serveur' });
+        console.error('Erreur controller uploadImages:', err);
+        res.status(500).json({ error: err.message || 'Erreur serveur' });
     }
 };
 
 exports.getImageById = async (req, res) => {
     try {
-        const flux = await imageService.getImagebyId(
-            req.params.id,
-            req.user.userId
-        );
+        const flux = await imageService.getImageById(req.params.id);
         flux.pipe(res);
     } catch (err) {
         console.error('Erreur controller getImageById:', err);
+        if (err.code === 'NOT_FOUND') {
+            return res.status(404).send('Image introuvable');
+        }
         res.status(500).send('Erreur serveur');
     }
 };
 
 exports.getRecentImages = async (req, res) => {
     try {
-        const images = await imageService.getRecentImages();
+        const offset = parseInt(req.query.offset || '0', 10);
+        const limit = parseInt(req.query.limit || '12', 10);
+        const images = await imageService.getRecentImages(
+            Number.isNaN(limit) ? 12 : limit,
+            Number.isNaN(offset) ? 0 : offset
+        );
         res.status(200).json(images);
     } catch (err) {
         console.error('Erreur controller getRecentImages:', err);

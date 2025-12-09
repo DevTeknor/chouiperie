@@ -2,35 +2,40 @@
 
 import { FormEvent, useState } from 'react';
 import CustomButton from '@/components/Buttons/CustomButton';
-import router from 'next/router';
 import css from '@/styles/components/images/addImagesModal.module.scss';
 import SvgClose from '@/components/Svg/SvgClose';
 import { apiUrl } from '@/lib/api';
 
 export default function AddImagesModal() {
     const [isOpen, setIsOpen] = useState(false);
-    const [file, setFile] = useState<File | null>(null);
+    const [files, setFiles] = useState<File[]>([]);
     const [description, setDesc] = useState('');
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
-        if (!file) return;
+        if (!files.length) return;
 
         const form = new FormData();
-        form.append('image', file);
+        files.forEach((f) => form.append('images', f));
         form.append('description', description);
 
-        await fetch(apiUrl('/api/images/upload'), {
+        const res = await fetch(apiUrl('/api/images/upload'), {
             method: 'POST',
             credentials: 'include',
             body: form,
         });
+        if (!res.ok) {
+            alert('Erreur lors de l’envoi de l’image');
+            return;
+        }
 
         setIsOpen(false);
-        setFile(null);
+        setFiles([]);
         setDesc('');
         alert('Image ajoutée avec succès !');
-        router.push('/gallery');
+        if (typeof window !== 'undefined') {
+            window.location.href = '/gallery';
+        }
     }
 
     return (
@@ -54,8 +59,13 @@ export default function AddImagesModal() {
                         <input
                             type="file"
                             accept="*.png, *.jpg, *.jpeg, *.webp"
+                            multiple
                             onChange={(e) =>
-                                setFile(e.target.files?.[0] || null)
+                                setFiles(
+                                    e.target.files
+                                        ? Array.from(e.target.files)
+                                        : []
+                                )
                             }
                         />
                         <textarea

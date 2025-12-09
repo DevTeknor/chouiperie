@@ -114,23 +114,36 @@ CREATE TABLE tag(
 
 
 INSERT INTO roles (name, level) VALUES
-('admin', 100), ('sci', 75), ('family', 50), ('guest', 25);
+('admin', 100), ('sci', 75), ('family', 50), ('guest', 25), ('demo', 0);
 
 INSERT INTO users (firstname, lastname, email, password, role_id) VALUES
 ('John', 'Doe', 'john.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 2),
 ('Joanna', 'Doe', 'joanna.doe@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 3),
-('Gaël', 'Chouipe-Bréus', 'gaelchouipebreus@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1);
+('Gaël', 'Chouipe-Bréus', 'gaelchouipebreus@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 1),
+('Demo', 'User', 'demo.user@gmail.com', '$2b$10$Di0eqdvPbXdhTJEXdY41YO3bdNr/pzuaAZnZ2ZCaJC5lQRcMIXaIu', 5);
 
 INSERT INTO images (image_url, description, uploaded_at, user_id) VALUES
-('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-20 12:00:00', 1),
-('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-19 12:00:00', 2),
-('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-22 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-18 12:00:00', 1),
-('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-16 12:00:00', 2),
-('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-22 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-15 12:00:00', 1),
-('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-14 12:00:00', 2),
-('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-10 12:00:00', 3),('http://localhost:5000/uploads/images/vandieres-drone-1.jpg', 'Image 1 description', '2025-06-05 12:00:00', 1),
-('http://localhost:5000/uploads/images/vandieres-drone-2.jpg', 'Image 2 description', '2025-06-04 12:00:00', 2),
-('http://localhost:5000/uploads/images/cerisier.jpg', 'Image 3 description', '2025-06-01 12:00:00', 3);
+('http://localhost:5000/uploads/2025/12/agricolGlobalView.png', 'Vue globale agricole', '2024-12-21 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/background.png', 'Fond graphique', '2024-12-20 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/cat.jpg', 'Chat curieux', '2024-12-19 12:00:00', 3),
+('http://localhost:5000/uploads/2025/12/cerisier.jpg', 'Cerisier en fleurs', '2024-12-18 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/dashboard-bg.png', 'Fond tableau de bord', '2024-12-17 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/dog-b.jpg', 'Chien brun', '2024-12-16 12:00:00', 3),
+('http://localhost:5000/uploads/2025/12/dog.jpg', 'Chien noir et blanc', '2024-12-15 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/economicGlobalView.png', 'Vue globale économique', '2024-12-14 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/ferrite.png', 'Ferrite', '2024-12-13 12:00:00', 3),
+('http://localhost:5000/uploads/2025/12/ic.png', 'Circuit intégré', '2024-12-12 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/impala.jpg', 'Impala', '2024-12-11 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/industryBuildingView.png', 'Vue bâtiment industriel', '2024-12-10 12:00:00', 3),
+('http://localhost:5000/uploads/2025/12/industryGlobalView.png', 'Vue industrielle globale', '2024-12-09 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/italy.jpg', 'Paysage en Italie', '2024-12-08 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/luminar.png', 'Luminar', '2024-12-07 12:00:00', 3),
+('http://localhost:5000/uploads/2025/12/rhino.jpg', 'Rhinocéros', '2024-12-06 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/shipView.png', 'Navire en mer', '2024-12-05 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/technoView.png', 'Vue techno', '2024-12-04 12:00:00', 3),
+('http://localhost:5000/uploads/2025/12/vandieres-drone-1.jpg', 'Vandières drone 1', '2024-12-03 12:00:00', 1),
+('http://localhost:5000/uploads/2025/12/vandieres-drone-2.jpg', 'Vandières drone 2', '2024-12-02 12:00:00', 2),
+('http://localhost:5000/uploads/2025/12/vortan.png', 'Vortan', '2024-12-01 12:00:00', 3);
 
 INSERT INTO ag_reports (name, file_url, uploaded_at, user_id) VALUES
 ('rapport_ag_2025', 'http://localhost:5000/uploads/ag/rapport_ag_2025.pdf', '2025-06-20', 1),
