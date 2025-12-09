@@ -70,12 +70,14 @@ CREATE TABLE ag_reports(
 CREATE TABLE images(
    image_id INT AUTO_INCREMENT,
    image_url VARCHAR(1000) NOT NULL,
+   post_id INT,
    description VARCHAR(1000),
    uploaded_at DATETIME NOT NULL,
    user_id INT NOT NULL,
    PRIMARY KEY(image_id),
    -- UNIQUE(image_url),
-   FOREIGN KEY(user_id) REFERENCES users(user_id)
+   FOREIGN KEY(user_id) REFERENCES users(user_id),
+   FOREIGN KEY(post_id) REFERENCES posts(post_id)
 );
 
 

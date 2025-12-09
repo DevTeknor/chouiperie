@@ -5,10 +5,27 @@ exports.uploadImages = async (req, res) => {
         if (!req.files || req.files.length === 0) {
             return res.status(400).json({ error: 'Aucun fichier envoyé' });
         }
+        let meta = [];
+        const rawMeta = Array.isArray(req.body.meta)
+            ? req.body.meta[0]
+            : req.body.meta;
+        if (rawMeta) {
+            try {
+                meta = JSON.parse(rawMeta);
+            } catch (e) {
+                return res.status(400).json({ error: 'Meta JSON invalide' });
+            }
+        }
+        if (meta.length && meta.length !== req.files.length) {
+            return res
+                .status(400)
+                .json({ error: 'Meta et fichiers ont des tailles différentes' });
+        }
+
         const result = await imageService.uploadImages(
             req.user.userId,
             req.files,
-            req.body
+            meta
         );
         res.status(201).json(result);
     } catch (err) {

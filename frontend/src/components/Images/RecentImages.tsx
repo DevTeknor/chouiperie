@@ -3,11 +3,14 @@
 import css from '@/styles/components/images/recentImages.module.scss';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { apiUrl } from '@/lib/api';
+import ImageViewer from '@/components/Images/ImageViewer';
 
 interface ImageData {
     image_id: number;
     image_url: string;
     description: string;
+    uploaded_at?: string;
+    tags?: string[];
 }
 
 const PAGE_SIZE = 12; // nombre de photos à charger par page
@@ -19,6 +22,7 @@ export default function RecentImages() {
     const [hasMore, setHasMore] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
     const loadingRef = useRef(false);
+    const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
     const loadMore = useCallback(async () => {
         if (loadingRef.current || !hasMore) return;
@@ -88,15 +92,35 @@ export default function RecentImages() {
     return (
         <>
             <article className={css.recentImages}>
-                {images.map((img) => (
-                    <figure key={img.image_id}>
+                {images.map((img, i) => (
+                    <figure key={img.image_id} onClick={() => setViewerIndex(i)}>
                         <img src={img.image_url} alt={img.description} />
+                        <div className={css.overlay}>
+                            <strong>
+                                {img.description || 'Sans description'}
+                            </strong>
+                            {img.uploaded_at && (
+                                <span>
+                                    {new Date(img.uploaded_at).toLocaleDateString()}
+                                </span>
+                            )}
+                            {img.tags && img.tags.length > 0 && (
+                                <span>Tags : {img.tags.join(', ')}</span>
+                            )}
+                        </div>
                     </figure>
                 ))}
             </article>
             {isLoading && <p className={css.loading}>Chargement...</p>}
             {!hasMore && (
                 <p className={css.loading}>Toutes les images sont affichées.</p>
+            )}
+            {viewerIndex !== null && (
+                <ImageViewer
+                    images={images}
+                    startIndex={viewerIndex}
+                    onClose={() => setViewerIndex(null)}
+                />
             )}
         </>
     );

@@ -9,15 +9,35 @@ import { apiUrl } from '@/lib/api';
 export default function AddImagesModal() {
     const [isOpen, setIsOpen] = useState(false);
     const [files, setFiles] = useState<File[]>([]);
-    const [description, setDesc] = useState('');
+    const [meta, setMeta] = useState<
+        { description: string; tags: string }[]
+    >([]);
+    const [currentIndex, setCurrentIndex] = useState(0);
 
     async function handleSubmit(e: FormEvent) {
         e.preventDefault();
         if (!files.length) return;
 
+        // S'assurer que meta a une entrée par fichier
+        const normalizedMeta = files.map((_, idx) => ({
+            description: meta[idx]?.description || '',
+            tags: meta[idx]?.tags || '',
+        }));
+
         const form = new FormData();
         files.forEach((f) => form.append('images', f));
-        form.append('description', description);
+        form.append(
+            'meta',
+            JSON.stringify(
+                normalizedMeta.map((m) => ({
+                    description: m.description,
+                    tags: m.tags
+                        .split(',')
+                        .map((t) => t.trim())
+                        .filter(Boolean),
+                }))
+            )
+        );
 
         const res = await fetch(apiUrl('/api/images/upload'), {
             method: 'POST',
@@ -25,18 +45,53 @@ export default function AddImagesModal() {
             body: form,
         });
         if (!res.ok) {
-            alert('Erreur lors de l’envoi de l’image');
+            alert('Erreur lors de l’envoi des images');
             return;
         }
 
         setIsOpen(false);
         setFiles([]);
-        setDesc('');
-        alert('Image ajoutée avec succès !');
+        setMeta([]);
+        setCurrentIndex(0);
+        alert('Images ajoutées avec succès !');
         if (typeof window !== 'undefined') {
             window.location.href = '/gallery';
         }
     }
+
+    const handleFilesChange = (fileList: FileList | null) => {
+        const newFiles = fileList ? Array.from(fileList) : [];
+        setFiles(newFiles);
+        setMeta(
+            newFiles.map(() => ({
+                description: '',
+                tags: '',
+            }))
+        );
+        setCurrentIndex(0);
+    };
+
+    const handleMetaChange = (
+        field: 'description' | 'tags',
+        value: string
+    ) => {
+        setMeta((prev) => {
+            const next = [...prev];
+            next[currentIndex] = {
+                ...next[currentIndex],
+                [field]: value,
+            };
+            return next;
+        });
+    };
+
+    const goPrev = () => {
+        setCurrentIndex((i) => (i === 0 ? files.length - 1 : i - 1));
+    };
+
+    const goNext = () => {
+        setCurrentIndex((i) => (i + 1) % files.length);
+    };
 
     return (
         <div className={css.addImagesModal}>
@@ -45,7 +100,7 @@ export default function AddImagesModal() {
                 background="bg-dark-red"
                 onClick={() => setIsOpen(true)}
             >
-                Publier une image
+                Publier des images
             </CustomButton>
 
             {isOpen && (
@@ -60,26 +115,72 @@ export default function AddImagesModal() {
                             type="file"
                             accept="*.png, *.jpg, *.jpeg, *.webp"
                             multiple
-                            onChange={(e) =>
-                                setFiles(
-                                    e.target.files
-                                        ? Array.from(e.target.files)
-                                        : []
-                                )
-                            }
+                            onChange={(e) => handleFilesChange(e.target.files)}
                         />
-                        <textarea
-                            placeholder="Description"
-                            value={description}
-                            onChange={(e) => setDesc(e.target.value)}
-                        />
-                        <CustomButton
-                            textColor="txt-dark-red"
-                            background="bg-dark-white"
-                            type="submit"
-                        >
-                            Envoyer
-                        </CustomButton>
+
+                        {files.length > 0 && (
+                            <div className={css.carousel}>
+                                <div className={css.preview}>
+                                    <img
+                                        src={URL.createObjectURL(
+                                            files[currentIndex]
+                                        )}
+                                        alt={`preview-${currentIndex}`}
+                                    />
+                                    <div className={css.controls}>
+                                        <button
+                                            type="button"
+                                            onClick={goPrev}
+                                            aria-label="Précédent"
+                                        >
+                                            ◀
+                                        </button>
+                                        <span>
+                                            {currentIndex + 1}/{files.length}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={goNext}
+                                            aria-label="Suivant"
+                                        >
+                                            ▶
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <label>
+                                    Description
+                                    <textarea
+                                        placeholder="Description"
+                                        value={meta[currentIndex]?.description || ''}
+                                        onChange={(e) =>
+                                            handleMetaChange(
+                                                'description',
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </label>
+                                <label>
+                                    Tags (séparés par des virgules)
+                                    <input
+                                        type="text"
+                                        placeholder="ex: nature, famille"
+                                        value={meta[currentIndex]?.tags || ''}
+                                        onChange={(e) =>
+                                            handleMetaChange('tags', e.target.value)
+                                        }
+                                    />
+                                </label>
+                                <CustomButton
+                                    textColor="txt-dark-red"
+                                    background="bg-dark-white"
+                                    type="submit"
+                                >
+                                    Envoyer
+                                </CustomButton>
+                            </div>
+                        )}
                     </form>
                 </>
             )}
