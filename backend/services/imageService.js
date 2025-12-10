@@ -108,9 +108,35 @@ async function getImageById(imageId) {
     return fs.createReadStream(filepath);
 }
 
-async function getRecentImages(limit = 12, offset = 0) {
-    const [images] = await db.query(
-        `
+function sanitizeTag(tag) {
+    return String(tag).trim().toLowerCase();
+}
+
+async function getRecentImages(limit = 12, offset = 0, filters = {}) {
+    const { search, year, month } = filters;
+
+    const where = [];
+    const params = [];
+
+    if (year) {
+        where.push('YEAR(i.uploaded_at) = ?');
+        params.push(year);
+    }
+    if (month) {
+        where.push('MONTH(i.uploaded_at) = ?');
+        params.push(month);
+    }
+
+    const searchClause = search
+        ? `
+        HAVING (
+            LOWER(i.description) LIKE ?
+            OR LOWER(i.image_url) LIKE ?
+            OR SUM(CASE WHEN LOWER(it.name) LIKE ? THEN 1 ELSE 0 END) > 0
+        )`
+        : '';
+
+    const sql = `
     SELECT 
         i.image_id, 
         i.image_url, 
@@ -120,13 +146,18 @@ async function getRecentImages(limit = 12, offset = 0) {
     FROM images i
     LEFT JOIN tag t ON t.image_id = i.image_id
     LEFT JOIN images_tags it ON it.images_tag_id = t.images_tag_id
+    ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
     GROUP BY i.image_id, i.image_url, i.description, i.uploaded_at
+    ${searchClause}
     ORDER BY i.uploaded_at DESC, i.image_id DESC
-    LIMIT ? OFFSET ?`,
-        [limit, offset]
-    );
+    LIMIT ? OFFSET ?`;
 
-    // Nettoyage des tags (string concat -> array ou vide)
+    const finalParams = search
+        ? [...params, `%${search.toLowerCase()}%`, `%${search.toLowerCase()}%`, `%${search.toLowerCase()}%`, limit, offset]
+        : [...params, limit, offset];
+
+    const [images] = await db.query(sql, finalParams);
+
     return images.map((img) => ({
         ...img,
         tags: img.tags
@@ -137,5 +168,4 @@ async function getRecentImages(limit = 12, offset = 0) {
             : [],
     }));
 }
-
 module.exports = { uploadImage, uploadImages, getImageById, getRecentImages };

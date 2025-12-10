@@ -51,9 +51,19 @@ exports.getRecentImages = async (req, res) => {
     try {
         const offset = parseInt(req.query.offset || '0', 10);
         const limit = parseInt(req.query.limit || '12', 10);
+        const year = req.query.year ? parseInt(req.query.year, 10) : null;
+        const month = req.query.month ? parseInt(req.query.month, 10) : null;
+        const search = req.query.search
+            ? String(req.query.search).trim().toLowerCase()
+            : '';
         const images = await imageService.getRecentImages(
             Number.isNaN(limit) ? 12 : limit,
-            Number.isNaN(offset) ? 0 : offset
+            Number.isNaN(offset) ? 0 : offset,
+            {
+                search,
+                year: Number.isNaN(year) ? null : year,
+                month: Number.isNaN(month) ? null : month,
+            }
         );
         res.status(200).json(images);
     } catch (err) {
