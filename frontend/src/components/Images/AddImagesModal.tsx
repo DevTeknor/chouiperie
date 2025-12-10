@@ -6,7 +6,24 @@ import css from '@/styles/components/images/addImagesModal.module.scss';
 import SvgClose from '@/components/Svg/SvgClose';
 import { apiUrl } from '@/lib/api';
 
-export default function AddImagesModal() {
+interface UploadedItem {
+    imageId: number;
+    imageUrl: string;
+    description: string;
+    tags: string[];
+}
+
+interface Props {
+    onUpload?: (items: UploadedItem[]) => void;
+    buttonLabel?: string;
+    redirectOnSuccess?: boolean;
+}
+
+export default function AddImagesModal({
+    onUpload,
+    buttonLabel = 'Publier des images',
+    redirectOnSuccess = true,
+}: Props) {
     const [isOpen, setIsOpen] = useState(false);
     const [files, setFiles] = useState<File[]>([]);
     const [meta, setMeta] = useState<
@@ -49,12 +66,17 @@ export default function AddImagesModal() {
             return;
         }
 
+        const payload = await res.json().catch(() => null);
+        if (payload?.items && onUpload) {
+            onUpload(payload.items);
+        }
+
         setIsOpen(false);
         setFiles([]);
         setMeta([]);
         setCurrentIndex(0);
         alert('Images ajoutées avec succès !');
-        if (typeof window !== 'undefined') {
+        if (redirectOnSuccess && typeof window !== 'undefined') {
             window.location.href = '/gallery';
         }
     }
@@ -96,12 +118,12 @@ export default function AddImagesModal() {
     return (
         <div className={css.addImagesModal}>
             <CustomButton
-                textColor="txt-dark-white"
-                background="bg-dark-red"
-                onClick={() => setIsOpen(true)}
-            >
-                Publier des images
-            </CustomButton>
+            textColor="txt-dark-white"
+            background="bg-dark-red"
+            onClick={() => setIsOpen(true)}
+        >
+            {buttonLabel}
+        </CustomButton>
 
             {isOpen && (
                 <>

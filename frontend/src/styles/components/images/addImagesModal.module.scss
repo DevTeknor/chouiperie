@@ -4,9 +4,6 @@
 .addImagesModal {
     display: flex;
     flex-direction: column;
-    position: relative;
-    width: 30%;
-    max-height: 80vh;
     button {
         margin-left: auto;
     }
@@ -23,11 +20,15 @@
         display: flex;
         flex-direction: column;
         position: fixed;
-        top: 10vh;
-        left: 30%;
-        width: 40%;
-        min-height: 50vh;
-        padding: 5vh 2vw;
+        top: 5vh;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        max-width: 780px;
+        max-height: 90vh;
+        overflow-y: auto;
+        min-height: 60vh;
+        padding: 3vh 2vw 4vh;
         border-radius: 15px;
         background-color: variables.$dark-red;
         z-index: 2;
@@ -42,7 +43,7 @@
             width: 100%;
             min-height: 20vh;
             padding: 1vh 0.5vw;
-            margin: 3vh 0;
+            margin: 2vh 0;
             border-radius: 10px;
         }
         .carousel {
@@ -57,9 +58,9 @@
                 gap: 0.5rem;
 
                 img {
-                    max-width: 100%;
-                    max-height: 300px;
-                    object-fit: contain;
+                    width: 260px;
+                    height: 200px;
+                    object-fit: cover;
                     border-radius: 8px;
                     background: variables.$white;
                 }
@@ -103,13 +104,18 @@
     }
 
     @include mixin.respond-to(mobile) {
-        width: 90%;
         form {
-            left: 5%;
-            width: 86vw;
+            width: 90%;
+            max-width: 90vw;
+            left: 50%;
+            transform: translateX(-50%);
             min-height: 60vh;
             textarea {
-                min-height: 30vh;
+                min-height: 20vh;
+            }
+            .carousel .preview img {
+                width: 220px;
+                height: 180px;
             }
         }
     }

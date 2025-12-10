@@ -5,14 +5,19 @@ import Header from '@/components/Assets/Header';
 import css from '@/styles/pages/addpostPage.module.scss';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
-import { cookies } from 'next/headers';
 import CustomButton from '@/components/Buttons/CustomButton';
 import { apiUrl } from '@/lib/api';
+import AddImagesModal from '@/components/Images/AddImagesModal';
+import ImageViewer from '@/components/Images/ImageViewer';
 
 export default function AddPostPage() {
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [error, setError] = useState('');
+    const [attachments, setAttachments] = useState<
+        { imageId: number; imageUrl: string; description: string; tags: string[] }[]
+    >([]);
+    const [viewerIndex, setViewerIndex] = useState<number | null>(null);
     const router = useRouter();
 
     async function handleSubmit(e: FormEvent) {
@@ -80,7 +85,44 @@ export default function AddPostPage() {
                         Publier
                     </CustomButton>
                 </form>
+                <div className={css.attachments}>
+                    <AddImagesModal
+                        buttonLabel="Joindre des images"
+                        redirectOnSuccess={false}
+                        onUpload={(items) =>
+                            setAttachments((prev) => [...prev, ...items])
+                        }
+                    />
+                    {attachments.length > 0 && (
+                        <div className={css.previewGrid}>
+                            {attachments.map((att, idx) => (
+                                <figure
+                                    key={att.imageId}
+                                    onClick={() => setViewerIndex(idx)}
+                                >
+                                    <img src={att.imageUrl} alt={att.description} />
+                                    <figcaption>
+                                        {att.description || 'Sans description'}
+                                    </figcaption>
+                                </figure>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </main>
+            {viewerIndex !== null && (
+                <ImageViewer
+                    images={attachments.map((a) => ({
+                        image_id: a.imageId,
+                        image_url: a.imageUrl,
+                        description: a.description,
+                        tags: a.tags,
+                        uploaded_at: '',
+                    }))}
+                    startIndex={viewerIndex}
+                    onClose={() => setViewerIndex(null)}
+                />
+            )}
             <Footer />
         </>
     );

@@ -2,11 +2,11 @@ import Footer from '@/components/Assets/Footer';
 import Header from '@/components/Assets/Header';
 import css from '@/styles/pages/postPage.module.scss';
 import { cookies } from 'next/headers';
-import { apiUrl } from '@/lib/api';
 
-interface Props {
-    params: { id: string };
-}
+type ParamsPromise =
+    | { params: { id: string } }
+    | { params: Promise<{ id: string }> };
+
 interface PostData {
     post_id: number;
     title: string;
@@ -15,13 +15,24 @@ interface PostData {
     firstname: string;
 }
 
-export default async function PostPage({ params }: Props) {
+export default async function PostPage(props: ParamsPromise) {
+    // Compatibilité: params peut être un Promise selon Turbopack
+    const params =
+        'then' in props.params ? await props.params : props.params;
+
     const cookieHeader = (await cookies())
         .getAll()
         .map((c) => `${c.name}=${c.value}`)
         .join('; ');
 
-    const res = await fetch(apiUrl(`/api/posts/${params.id}`), {
+    const base =
+        process.env.API_BASE_URL ||
+        process.env.NEXT_PUBLIC_API_BASE_URL ||
+        'http://localhost:5000';
+    const cleanedBase = base.endsWith('/') ? base.slice(0, -1) : base;
+    const url = `${cleanedBase}/api/posts/${params.id}`;
+
+    const res = await fetch(url, {
         cache: 'no-store',
         headers: {
             Cookie: cookieHeader,
