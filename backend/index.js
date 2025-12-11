@@ -6,12 +6,9 @@ const dotenv = require('dotenv');
 // Charge les fichiers d'env par priorité :
 // .env.<NODE_ENV>.local > .env.<NODE_ENV> > .env.local > .env
 const NODE_ENV = process.env.NODE_ENV || 'development';
-[
-    `.env.${NODE_ENV}.local`,
-    `.env.${NODE_ENV}`,
-    '.env.local',
-    '.env',
-].forEach((path) => dotenv.config({ path, override: false }));
+[`.env.${NODE_ENV}.local`, `.env.${NODE_ENV}`, '.env.local', '.env'].forEach(
+    (path) => dotenv.config({ path, override: false })
+);
 
 const db = require('./db');
 const authRoutes = require('./routes/auth');
@@ -39,6 +36,7 @@ const allowedOrigins =
               'http://localhost:3000',
               'http://192.168.1.30:3000',
               'http://90.90.109.18:3000',
+              'https://90.90.109.18',
           ];
 
 // CORS global
