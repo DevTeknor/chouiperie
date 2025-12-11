@@ -30,7 +30,7 @@ export default function Header() {
             {/* <h1>Bienvenue sur la Chouiperie !</h1> */}
             <div>
                 {user.level >= 100 && <Link href="/">Admin panel</Link>}
-                <Link href="/">Home</Link>
+                <Link href="/home">Home</Link>
                 <Link href="/forum">Forum</Link>
                 <Link href="/gallery">Galerie</Link>
                 <Link href="/">Evènements</Link>

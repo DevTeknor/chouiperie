@@ -79,8 +79,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             credentials: 'include',
         });
         setUser(null);
-        router.push('/');
-        window.location.reload();
+        router.replace('/');
     };
 
     return (
