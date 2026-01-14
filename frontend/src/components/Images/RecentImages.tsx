@@ -1,9 +1,10 @@
 'use client';
 
-import css from '@/styles/components/images/recentImages.module.scss';
 import { useEffect, useRef, useState } from 'react';
 import { apiUrl } from '@/lib/api';
 import ImageViewer from '@/components/Images/ImageViewer';
+import GalleryFilters from '@/components/Gallery/GalleryFilters';
+import GalleryGrid from '@/components/Gallery/GalleryGrid';
 
 interface ImageData {
     image_id: number;
@@ -14,7 +15,7 @@ interface ImageData {
 }
 
 const PAGE_SIZE = 12;
-const BOTTOM_THRESHOLD = 80;
+const BOTTOM_THRESHOLD = 200;
 
 export default function RecentImages() {
     const [images, setImages] = useState<ImageData[]>([]);
@@ -93,127 +94,71 @@ export default function RecentImages() {
             filtersRef.current = filters;
             return;
         }
-        filtersRef.current = filters;
-        setImages([]);
-        setHasMore(true);
-        fetchPage(0, false);
+        const timeoutId = setTimeout(() => {
+            filtersRef.current = filters;
+            setImages([]);
+            setHasMore(true);
+            loadingRef.current = false;
+            fetchPage(0, false);
+        }, 300);
+        return () => clearTimeout(timeoutId);
     }, [filters]);
 
-    // Infinite scroll
+    // Infinite scroll with throttle
     useEffect(() => {
+        let ticking = false;
+
         const onScroll = () => {
             if (!hasMore || loadingRef.current) return;
-            const scrollPos =
-                window.innerHeight + window.scrollY + BOTTOM_THRESHOLD;
-            const docHeight =
-                document.documentElement.scrollHeight ||
-                document.body.scrollHeight;
-            if (scrollPos >= docHeight) {
-                fetchPage(images.length, true);
+            
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrollPos = window.innerHeight + window.scrollY + BOTTOM_THRESHOLD;
+                    const docHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+                    
+                    if (scrollPos >= docHeight) {
+                        fetchPage(images.length, true);
+                    }
+                    ticking = false;
+                });
+                ticking = true;
             }
         };
+
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, [images.length, hasMore]);
 
     return (
-        <>
-            <form
-                className={css.filters}
-                onSubmit={(e) => {
-                    e.preventDefault();
-                }}
-            >
-                <div>
-                    <label>
-                        Recherche (description, fichier, tags)
-                        <input
-                            type="text"
-                            value={filters.search}
-                            onChange={(e) =>
-                                setFilters((prev) => ({
-                                    ...prev,
-                                    search: e.target.value,
-                                }))
-                            }
-                            placeholder="Mot-clé..."
-                        />
-                    </label>
-                </div>
-                <div>
-                    <label>
-                        Année
-                        <select
-                            value={filters.year}
-                            onChange={(e) =>
-                                setFilters((prev) => ({
-                                    ...prev,
-                                    year: e.target.value,
-                                }))
-                            }
-                        >
-                            <option value="">Toutes</option>
-                            {Array.from({ length: 6 }).map((_, idx) => {
-                                const y = new Date().getFullYear() - idx;
-                                return (
-                                    <option key={y} value={y}>
-                                        {y}
-                                    </option>
-                                );
-                            })}
-                        </select>
-                    </label>
-                </div>
-                <div>
-                    <label>
-                        Mois
-                        <select
-                            value={filters.month}
-                            onChange={(e) =>
-                                setFilters((prev) => ({
-                                    ...prev,
-                                    month: e.target.value,
-                                }))
-                            }
-                        >
-                            <option value="">Tous</option>
-                            {Array.from({ length: 12 }).map((_, idx) => {
-                                const m = idx + 1;
-                                return (
-                                    <option key={m} value={m}>
-                                        {m.toString().padStart(2, '0')}
-                                    </option>
-                                );
-                            })}
-                        </select>
-                    </label>
-                </div>
-            </form>
+        <section style={{ width: '100%', marginBottom: '4rem' }}>
+            <GalleryFilters 
+                filters={filters} 
+                onChange={setFilters} 
+            />
 
-            <article className={css.recentImages}>
-                {images.map((img, i) => (
-                    <figure key={img.image_id} onClick={() => setViewerIndex(i)}>
-                        <img src={img.image_url} alt={img.description} />
-                        <div className={css.overlay}>
-                            <strong>
-                                {img.description || 'Sans description'}
-                            </strong>
-                            {img.uploaded_at && (
-                                <span>
-                                    {new Date(img.uploaded_at).toLocaleDateString()}
-                                </span>
-                            )}
-                            {img.tags && img.tags.length > 0 && (
-                                <span>Tags : {img.tags.join(', ')}</span>
-                            )}
-                        </div>
-                    </figure>
-                ))}
-            </article>
-            {isLoading && <p className={css.loading}>Chargement...</p>}
-            {!hasMore && images.length > 0 && (
-                <p className={css.loading}>Toutes les images sont affichées.</p>
+            <GalleryGrid 
+                images={images} 
+                onImageClick={setViewerIndex} 
+            />
+
+            {isLoading && (
+                <div style={{ textAlign: 'center', padding: '2rem', color: '#666' }}>
+                    Chargement...
+                </div>
             )}
+            
+            {!hasMore && images.length > 0 && (
+                <div style={{ textAlign: 'center', padding: '2rem', color: '#999', fontSize: '0.9rem' }}>
+                    Fin de la galerie
+                </div>
+            )}
+
+            {!isLoading && images.length === 0 && (
+                <div style={{ textAlign: 'center', padding: '4rem', color: '#666' }}>
+                    Aucune image trouvée.
+                </div>
+            )}
+
             {viewerIndex !== null && (
                 <ImageViewer
                     images={images}
@@ -221,6 +166,6 @@ export default function RecentImages() {
                     onClose={() => setViewerIndex(null)}
                 />
             )}
-        </>
+        </section>
     );
 }

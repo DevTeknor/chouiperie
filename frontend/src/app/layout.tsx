@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     },
 };
 
+import { ThemeProvider } from '@/context/ThemeContext';
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -19,10 +21,12 @@ export default function RootLayout({
     return (
         <html lang="fr">
             <body>
-                <AuthProvider>
-                    <ScrollToTop />
-                    {children}
-                </AuthProvider>
+                <ThemeProvider>
+                    <AuthProvider>
+                        <ScrollToTop />
+                        {children}
+                    </AuthProvider>
+                </ThemeProvider>
             </body>
         </html>
     );

@@ -4,81 +4,163 @@
 .addImagesModal {
     display: flex;
     flex-direction: column;
-    button {
+    
+    .triggerButton {
         margin-left: auto;
+        
+        // Styles layout/typo depuis l'inspecteur
+        backdrop-filter: blur(10px);
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-family: variables.$fontPrimary;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        // Note: Couleur/Border/Bg hérités de .customButton (Peach)
     }
+
     .background {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.825);
-        z-index: 1;
+        background-color: rgba(0, 0, 0, 0.6); // Plus léger pour modernité
+        backdrop-filter: blur(5px); // Effet flou arrière plan
+        z-index: 3000;
     }
+
     form {
         display: flex;
         flex-direction: column;
         position: fixed;
-        top: 5vh;
+        top: 50%;
         left: 50%;
-        transform: translateX(-50%);
-        width: 60%;
-        max-width: 780px;
-        max-height: 90vh;
+        transform: translate(-50%, -50%); // Centrage parfait
+        width: 90%;
+        max-width: 600px; // Plus contenu
+        max-height: 85vh;
         overflow-y: auto;
-        min-height: 60vh;
-        padding: 3vh 2vw 4vh;
-        border-radius: 15px;
-        background-color: variables.$dark-red;
-        z-index: 2;
-        gap: 1rem;
+        
+        padding: 2rem;
+        border-radius: 20px;
+        
+        // Thème & Glassmorphism
+        background-color: var(--card-bg); 
+        border: 1px solid rgba(variables.$peach, 0.3);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        
+        z-index: 3001;
+        gap: 1.5rem;
+        
+        // Scrollbar
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: variables.$peach;
+            border-radius: 4px;
+        }
+        &::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+        }
+
+        // Close Icon
         svg {
-            position: absolute;
-            top: 1vh;
-            right: 0.5vw;
             cursor: pointer;
+            transition: color 0.3s;
+            &:hover {
+                color: variables.$peach;
+            }
         }
-        textarea {
-            width: 100%;
-            min-height: 20vh;
-            padding: 1vh 0.5vw;
-            margin: 2vh 0;
-            border-radius: 10px;
-        }
+
         .carousel {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 1.5rem;
 
             .preview {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                gap: 0.5rem;
+                gap: 1rem;
+                width: 100%;
+                position: relative; // Pour positionnement absolu du btn delete
 
                 img {
-                    width: 260px;
-                    height: 200px;
-                    object-fit: cover;
-                    border-radius: 8px;
-                    background: variables.$white;
+                    width: 100%;
+                    max-height: 250px;
+                    object-fit: contain;
+                    border-radius: 12px;
+                    background: rgba(0,0,0,0.03);
+                    border: 1px solid rgba(variables.$peach, 0.2);
+                    transition: filter 0.3s;
+                }
+
+                .deleteBtn {
+                    position: absolute;
+                    top: 35%;
+                    width: min-content;
+                    height: min-content;
+                    background: transparent;
+                    border: none;
+                    opacity: 0;
+                    cursor: pointer;
+                    z-index: 10;
+                    padding: 0;
+                    display: flex;
+                    color: variables.$peach; // Default (hidden) color
+                    transition: all 0.3s ease;
+
+                    svg {
+                        filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+                    }
+                    
+                    // Quand on survole le bouton lui-même
+                    &:hover {
+                        color: variables.$peach !important; 
+                        transform: scale(1.2) !important;
+                    }
+                }
+                
+                // Quand on survole le bloc preview
+                &:hover {
+                    img {
+                        filter: brightness(0.7) blur(2px);
+                    }
+                    .deleteBtn {
+                        color: variables.$dark-red;
+                        opacity: 1;
+                        transform: scale(1.1);
+                    }
                 }
 
                 .controls {
                     display: flex;
                     align-items: center;
-                    gap: 0.75rem;
+                    gap: 1rem;
+                    color: var(--text-primary);
+                    font-family: variables.$fontPrimary;
 
                     button {
-                        width: 36px;
-                        height: 36px;
+                        width: 40px;
+                        height: 40px;
                         border-radius: 50%;
-                        border: none;
-                        background: variables.$white;
-                        color: variables.$dark-red;
+                        border: 1px solid variables.$peach;
+                        background: transparent;
+                        color: variables.$peach;
                         cursor: pointer;
-                        font-weight: bold;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.3s;
+
+                        &:hover {
+                            background: variables.$peach;
+                            color: variables.$white;
+                        }
                     }
                 }
             }
@@ -87,17 +169,31 @@
                 display: flex;
                 flex-direction: column;
                 gap: 0.5rem;
-                color: variables.$white;
+                color: var(--text-primary);
+                font-weight: 600;
+                font-size: 0.9rem;
 
                 textarea,
                 input {
                     width: 100%;
-                    padding: 0.75rem;
+                    padding: 12px;
                     border-radius: 10px;
-                    border: none;
+                    border: 1px solid rgba(variables.$peach, 0.3);
+                    background: rgba(variables.$white, 0.05); // Légèrement visible sur fond sombre
+                    color: var(--text-primary);
+                    font-family: inherit;
+                    transition: all 0.3s;
+                    box-sizing: border-box; 
+
+                    &:focus {
+                        outline: none;
+                        border-color: variables.$peach;
+                        background: rgba(variables.$peach, 0.05);
+                    }
                 }
                 textarea {
-                    min-height: 140px;
+                    min-height: 100px;
+                    resize: vertical;
                 }
             }
         }
@@ -105,18 +201,9 @@
 
     @include mixin.respond-to(mobile) {
         form {
-            width: 90%;
-            max-width: 90vw;
-            left: 50%;
-            transform: translateX(-50%);
-            min-height: 60vh;
-            textarea {
-                min-height: 20vh;
-            }
-            .carousel .preview img {
-                width: 220px;
-                height: 180px;
-            }
+            width: 95%;
+            padding: 1.5rem;
+            max-height: 90vh;
         }
     }
 }

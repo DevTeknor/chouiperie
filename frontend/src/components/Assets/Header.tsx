@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import CustomButton from '@/components/Buttons/CustomButton';
+import ThemeToggle from '@/components/Assets/ThemeToggle';
 
 export default function Header() {
     const router = useRouter();
@@ -27,8 +28,8 @@ export default function Header() {
             <h1>
                 Bienvenue {user.firstname} ({user.role})
             </h1>
-            {/* <h1>Bienvenue sur la Chouiperie !</h1> */}
             <div>
+                <ThemeToggle />
                 {user.level >= 100 && <Link href="/">Admin panel</Link>}
                 <Link href="/home">Home</Link>
                 <Link href="/forum">Forum</Link>

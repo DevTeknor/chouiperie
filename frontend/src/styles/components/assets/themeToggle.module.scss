@@ -1,0 +1,80 @@
+@use '../../variables';
+@use '../../mixin';
+
+.switch {
+    width: 60px;
+    height: 30px;
+    background: transparent;
+    border: 2px solid variables.$peach;
+    border-radius: 30px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    user-select: none;
+
+    // Track icons
+    .track {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 6px;
+        pointer-events: none;
+
+        span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            color: variables.$peach;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    // Knob
+    .knob {
+        width: 22px;
+        height: 22px;
+        background: variables.$peach;
+        border-radius: 50%;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        z-index: 2;
+        // Position initiale (Gauche/Light)
+        transform: translateX(0);
+    }
+
+    &:hover {
+        border-color: lighten(variables.$peach, 10%);
+        .knob {
+            background: lighten(variables.$peach, 10%);
+        }
+    }
+
+    // Dark Mode (Droite)
+    &.dark {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: variables.$peach;
+        
+        .knob {
+            transform: translateX(30px); // 60px width - 2px*2 border - 2px*2 padding - 22px knob = ~30px move
+        }
+
+        .track {
+            .iconSun { opacity: 0.3; }
+            .iconMoon { opacity: 1; }
+        }
+    }
+}
