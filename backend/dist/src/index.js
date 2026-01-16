@@ -1,0 +1,73 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const cors_1 = __importDefault(require("cors"));
+const cookie_parser_1 = __importDefault(require("cookie-parser"));
+const dotenv_1 = __importDefault(require("dotenv"));
+const path_1 = __importDefault(require("path"));
+// Charge les fichiers d'env par priorité :
+// .env.<NODE_ENV>.local > .env.<NODE_ENV> > .env.local > .env
+const NODE_ENV = process.env.NODE_ENV || 'development';
+[`.env.${NODE_ENV}.local`, `.env.${NODE_ENV}`, '.env.local', '.env'].forEach((envPath) => dotenv_1.default.config({ path: path_1.default.resolve(__dirname, '..', envPath), override: false })
+// Note: .env files are at root. __dirname is src. So ..
+);
+const auth_1 = __importDefault(require("./routes/auth"));
+const users_1 = __importDefault(require("./routes/users"));
+const images_1 = __importDefault(require("./routes/images"));
+const posts_1 = __importDefault(require("./routes/posts"));
+const ag_1 = __importDefault(require("./routes/ag"));
+const auth_2 = __importDefault(require("./middlewares/auth"));
+const app = (0, express_1.default)();
+const PORT = process.env.PORT || 5000;
+const HOST = '0.0.0.0';
+// Derrière un reverse proxy (Nginx/Traefik) pour HTTPS
+app.set('trust proxy', 1);
+// Liste des origines autorisées (front en dev + LAN + public), surchargée via env
+const envOrigins = process.env.FRONTEND_ORIGINS
+    ? process.env.FRONTEND_ORIGINS.split(',').map((o) => o.trim())
+    : [];
+const allowedOrigins = envOrigins.length > 0
+    ? envOrigins
+    : [
+        'http://localhost:3000',
+        'http://192.168.1.30:3000',
+        'http://90.90.109.18:3000',
+        'https://90.90.109.18',
+    ];
+// CORS global
+app.use((0, cors_1.default)({
+    origin: allowedOrigins,
+    credentials: true,
+}));
+app.use(express_1.default.json());
+app.use((0, cookie_parser_1.default)());
+app.use((req, res, next) => {
+    console.log(`[Request] ${req.method} ${req.url}`);
+    next();
+});
+// CORS pour les fichiers statiques (/uploads)
+app.use('/uploads', (0, cors_1.default)({
+    origin: allowedOrigins,
+    credentials: true,
+}), express_1.default.static(path_1.default.join(__dirname, '..', 'uploads'))
+// Explicit path joining is safer than relative 'uploads' 
+// because CWD might vary.
+// 'src' -> '..' -> 'backend' -> 'uploads'
+);
+app.use('/api/auth', auth_1.default);
+app.use('/api/users', users_1.default);
+app.use('/api/images', images_1.default);
+app.use('/api/posts', posts_1.default);
+app.use('/api/ag', ag_1.default);
+app.get('/home', auth_2.default, (req, res) => {
+    // authenticateToken adds user to req
+    const user = req.user;
+    res.json({ message: `Bienvenue utilisateur ID: ${user?.userId}` });
+});
+app.listen(Number(PORT), HOST, () => {
+    console.log(`Serveur démarré sur http://${HOST}:${PORT}`);
+    console.log('Origines CORS autorisées :', allowedOrigins);
+});

@@ -2,44 +2,166 @@
 @use '../../mixin';
 
 .footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    width: 70%;
-    min-height: 10vh;
-    margin-top: 10vh;
-    padding: 6vh 15%;
-    background-color: variables.$dark-red;
-    div {
+    width: 100%; // Avoid horizontal scroll using 100% instead of 100vw
+    background: variables.$bg-dark-standard; // Use standard dark theme color
+    color: rgba(255, 255, 255, 0.5);
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8rem; // Separation from page content
+    border-top: 1px solid rgba(255, 255, 255, 0.08); // Subtle top separator
+
+    // Subtle dark texture/gradient overlay - REMOVED to show base color
+    // &::before { ... }
+
+    // Main Content
+    .mainContent {
+        position: relative;
+        z-index: 2;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 6rem 4rem 4rem;
         display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        p,
-        a {
-            width: 100%;
-            margin-top: 2vh;
-            color: variables.$dark-white;
-        }
-        a {
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-            cursor: pointer;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 4rem;
+
+        @include mixin.respond-to(mobile) {
+            flex-direction: column;
+            padding: 4rem 2rem;
+            gap: 3rem;
         }
     }
+}
+
+// Left Brand Section
+.brandSection {
+    flex: 1;
+    max-width: 450px;
+
+    .brandHeader {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .logoCircle {
+        width: 50px;
+        height: 50px;
+        border: 1px solid rgba(230, 126, 81, 0.6); // Copper
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #E67E51;
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.5rem;
+        background: rgba(230, 126, 81, 0.05);
+    }
+
+    .brandTitle {
+        color: #ffffff;
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 400;
+        font-style: italic;
+    }
+
+    .brandDesc {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        opacity: 0.7;
+    }
+}
+
+// Right Links Section
+.linksSection {
+    display: flex;
+    gap: 5rem;
+    
+    @include mixin.respond-to(mobile) {
+        flex-wrap: wrap;
+        gap: 3rem;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .col {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        h4 {
+            color: #E67E51; // Copper
+            font-size: 0.75rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        a, span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+
+            &:hover {
+                color: #ffffff;
+            }
+        }
+        
+        .technicalText {
+            font-size: 0.7rem;
+            opacity: 0.4;
+            font-family: monospace;
+        }
+    }
+}
+
+// Bottom Bar
+.separator {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 2;
+}
+
+.bottomBar {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15rem;
+    color: rgba(255, 255, 255, 0.3);
 
     @include mixin.respond-to(mobile) {
         flex-direction: column;
         align-items: center;
-        width: 100%;
-        padding: 4vh 0;
-        div {
-            align-items: center;
-            p,
-            a {
-                text-align: center;
-            }
+        gap: 1.5rem;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .bottomLinks {
+        display: flex;
+        gap: 3rem;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+            &:hover { color: #ffffff; }
         }
     }
 }

@@ -1,59 +1,33 @@
 'use client';
 
-import css from '@/styles/components/posts/recentPosts.module.scss';
-import Post from '@/components/Posts/Post';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { apiUrl } from '@/lib/api';
-
-interface PostData {
-    post_id: number;
-    title: string;
-    content: string;
-    uploaded_at: string;
-    firstname: string;
-}
+import { postApi, PostWithUser } from '@/api/post.api';
+import SocialPostCard from './SocialPostCard';
+import css from '@/styles/components/posts/recentPosts.module.scss'; // Reuse or create new
 
 export default function RecentPosts() {
-    const [posts, setPosts] = useState<PostData[]>([]);
+    const [posts, setPosts] = useState<PostWithUser[]>([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        async function loadRecent() {
-            try {
-                const res = await fetch(apiUrl('/api/posts/recent'), {
-                    method: 'GET',
-                    credentials: 'include',
-                });
-                if (!res.ok) {
-                    throw new Error(`status: ${res.status}`);
-                }
-                const data: PostData[] = await res.json();
+        postApi.getAllPosts() // Changed from getRecentPosts to getAllPosts for a full feed
+            .then(data => {
                 setPosts(data);
-            } catch (err) {
-                console.error('Impossible de charger les posts :', err);
-                setPosts([]);
-            }
-        }
-        loadRecent();
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+                setLoading(false);
+            });
     }, []);
 
-    if (posts.length === 0) {
-        return <p>Aucune publication n'est disponible pour le moment.</p>;
-    }
+    if (loading) return <div>Chargement...</div>;
 
     return (
-        <article className={css.recentPosts}>
-            {posts.map((post) => (
-                <Link key={post.post_id} href={`/posts/${post.post_id}`}>
-                    <Post
-                        key={post.post_id}
-                        title={post.title}
-                        content={post.content}
-                        date={new Date(post.uploaded_at).toLocaleDateString()}
-                        user={post.firstname}
-                    />
-                </Link>
+        <section className={css.recentPosts}>
+            {posts.map(post => (
+                <SocialPostCard key={post.post_id} post={post} />
             ))}
-        </article>
+        </section>
     );
 }

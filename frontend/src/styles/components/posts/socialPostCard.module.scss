@@ -1,0 +1,159 @@
+@use '../../variables';
+@use '../../mixin';
+
+.socialCard {
+    background: white;
+    border: 1px solid #eee;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: #fafafa;
+    }
+
+    .header {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0.5rem;
+        
+        .title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: variables.$text-primary;
+            margin: 0 0 0.2rem 0;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: variables.$text-secondary;
+            gap: 0.3rem;
+
+            .author {
+                font-weight: 600;
+                color: variables.$text-secondary; // Make author less prominent than title
+            }
+            
+            .separator {
+                opacity: 0.6;
+            }
+        }
+    }
+
+    .content {
+        color: variables.$text-primary;
+        white-space: pre-wrap;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+    }
+
+    .actions {
+        display: flex;
+        gap: 1.5rem;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 0.5rem;
+
+        .actionBtn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: variables.$text-secondary;
+            font-size: 0.9rem;
+            transition: color 0.2s, transform 0.1s;
+
+            .icon {
+                width: 20px;
+                height: 20px;
+                transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            &:hover {
+                color: variables.$dark-red;
+                .icon {
+                    transform: scale(1.1);
+                }
+            }
+
+            &:active {
+                transform: scale(0.95);
+            }
+
+            &.likeBtn {
+                &:hover {
+                    color: #e0245e;
+                }
+                
+                &.liked {
+                    color: #e0245e;
+                    .icon {
+                        animation: heartPulse 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                    }
+                }
+            }
+
+            &.commentBtn {
+                &:hover {
+                    color: #1da1f2;
+                }
+            }
+            
+            &.replyBtn {
+                &:hover {
+                    color: #17bf63;
+                }
+            }
+        }
+    }
+
+    @keyframes heartPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+    .replySection {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #eee;
+        animation: fadeIn 0.3s ease;
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .replyForm {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+
+            .replyInput {
+                flex: 1;
+                padding: 0.5rem;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                resize: vertical;
+                min-height: 40px;
+                font-family: inherit;
+
+                &:focus {
+                    outline: 2px solid variables.$red;
+                }
+            }
+        }
+
+        .repliesList {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid #f0f0f0;
+        }
+    }
+}

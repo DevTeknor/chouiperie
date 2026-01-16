@@ -3,16 +3,10 @@
 import { useEffect, useState } from 'react';
 import css from '@/styles/components/images/imageViewer.module.scss';
 
-interface ImageData {
-    image_id: number;
-    image_url: string;
-    description: string;
-    uploaded_at?: string;
-    tags?: string[];
-}
+import { ImageWithTags } from '@/api/image.api';
 
 interface Props {
-    images: ImageData[];
+    images: ImageWithTags[];
     startIndex: number;
     onClose: () => void;
 }
@@ -91,7 +85,7 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
 
                     <img 
                         src={current.image_url} 
-                        alt={current.description} 
+                        alt={current.description || ''} 
                         key={current.image_url} 
                         onClick={(e) => { e.stopPropagation(); }}
                     />

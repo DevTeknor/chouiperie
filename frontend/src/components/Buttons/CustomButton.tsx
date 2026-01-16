@@ -26,6 +26,7 @@ interface CustomButtonProps {
     border?: 'bd-black' | 'bd-white' | 'bd-pink' | 'bd-red';
     type?: 'submit';
     link?: string;
+    disabled?: boolean;
 }
 
 export default function CustomButton({
@@ -36,6 +37,7 @@ export default function CustomButton({
     background,
     type,
     link,
+    disabled,
 }: CustomButtonProps) {
     if (link) {
         return (
@@ -57,6 +59,8 @@ export default function CustomButton({
             } ${background ? css[background] : ''}`}
             onClick={onClick}
             type={type ? type : undefined}
+            disabled={disabled}
+            style={disabled ? { opacity: 0.5, cursor: 'not-allowed' } : {}}
         >
             {children}
         </button>

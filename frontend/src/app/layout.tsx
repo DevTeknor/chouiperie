@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import '@/app/globals.scss';
 import { AuthProvider } from '@/context/AuthContext';
 import ScrollToTop from '@/components/Assets/ScrollToTop';
+import { ThemeProvider } from '@/context/ThemeContext';
+import ProtectedLayout from '@/components/ProtectedLayout';
 
 export const metadata: Metadata = {
     title: 'Chouiperie',
@@ -10,8 +12,6 @@ export const metadata: Metadata = {
         icon: '/chouiperie-home.png',
     },
 };
-
-import { ThemeProvider } from '@/context/ThemeContext';
 
 export default function RootLayout({
     children,
@@ -23,8 +23,10 @@ export default function RootLayout({
             <body>
                 <ThemeProvider>
                     <AuthProvider>
-                        <ScrollToTop />
-                        {children}
+                        <ProtectedLayout>
+                            <ScrollToTop />
+                            {children}
+                        </ProtectedLayout>
                     </AuthProvider>
                 </ThemeProvider>
             </body>

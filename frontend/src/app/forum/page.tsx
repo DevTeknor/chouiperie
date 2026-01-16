@@ -1,25 +1,28 @@
+'use client';
+
 import css from '@/styles/pages/forumPage.module.scss';
 import Header from '@/components/Assets/Header';
 import Footer from '@/components/Assets/Footer';
-import CustomButton from '@/components/Buttons/CustomButton';
 import RecentPosts from '@/components/Posts/RecentPosts';
+import AddPostModal from '@/components/Posts/AddPostModal';
+import { useState } from 'react';
 
 export default function ForumPage() {
+    const [refreshKey, setRefreshKey] = useState(0);
+
+    const handlePostCreated = () => {
+        setRefreshKey(prev => prev + 1);
+    };
+
     return (
         <>
             <Header />
             <main className={css.forumPage}>
-                <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
                     <h2>Qui dit quoi ?</h2>
-                    <CustomButton
-                        textColor="txt-dark-white"
-                        background="bg-dark-red"
-                        link="/posts/add"
-                    >
-                        Ajouter un post
-                    </CustomButton>
+                    <AddPostModal onPostCreated={handlePostCreated} />
                 </div>
-                <RecentPosts />
+                <RecentPosts key={refreshKey} />
             </main>
             <Footer />
         </>

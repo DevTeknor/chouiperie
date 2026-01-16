@@ -1,24 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { apiUrl } from '@/lib/api';
 import ImageViewer from '@/components/Images/ImageViewer';
 import GalleryFilters from '@/components/Gallery/GalleryFilters';
 import GalleryGrid from '@/components/Gallery/GalleryGrid';
-
-interface ImageData {
-    image_id: number;
-    image_url: string;
-    description: string;
-    uploaded_at?: string;
-    tags?: string[];
-}
+import { ImageWithTags, imageApi } from '@/api/image.api';
 
 const PAGE_SIZE = 12;
 const BOTTOM_THRESHOLD = 200;
 
 export default function RecentImages() {
-    const [images, setImages] = useState<ImageData[]>([]);
+    // Utilize shared type
+    const [images, setImages] = useState<ImageWithTags[]>([]);
     const [hasMore, setHasMore] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
     const loadingRef = useRef(false);
@@ -36,31 +29,15 @@ export default function RecentImages() {
         loadingRef.current = true;
         setIsLoading(true);
         try {
-            const params = new URLSearchParams();
-            params.set('offset', String(offset));
-            params.set('limit', String(PAGE_SIZE));
-            if (filtersRef.current.search.trim()) {
-                params.set('search', filtersRef.current.search.trim());
-            }
-            if (filtersRef.current.year) {
-                params.set('year', filtersRef.current.year);
-            }
-            if (filtersRef.current.month) {
-                params.set('month', filtersRef.current.month);
-            }
-
-            const res = await fetch(
-                `${apiUrl('/api/images/recent')}?${params.toString()}`,
+            const data = await imageApi.getRecentImages(
+                PAGE_SIZE,
+                offset,
                 {
-                    method: 'GET',
-                    credentials: 'include',
-                    cache: 'no-store',
+                    search: filtersRef.current.search.trim(),
+                    year: filtersRef.current.year ? parseInt(filtersRef.current.year) : undefined,
+                    month: filtersRef.current.month ? parseInt(filtersRef.current.month) : undefined,
                 }
             );
-            if (!res.ok) {
-                throw new Error(`Back status: ${res.status}`);
-            }
-            const data: ImageData[] = await res.json();
 
             setImages((prev) => {
                 const base = append ? prev : [];

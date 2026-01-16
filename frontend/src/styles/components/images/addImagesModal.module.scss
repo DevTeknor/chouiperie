@@ -7,8 +7,6 @@
     
     .triggerButton {
         margin-left: auto;
-        
-        // Styles layout/typo depuis l'inspecteur
         backdrop-filter: blur(10px);
         padding: 12px 24px;
         border-radius: 12px;
@@ -18,7 +16,6 @@
         letter-spacing: 0.5px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.05);
         transition: all 0.3s ease;
-        // Note: Couleur/Border/Bg hérités de .customButton (Peach)
     }
 
     .background {
@@ -27,8 +24,8 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.6); // Plus léger pour modernité
-        backdrop-filter: blur(5px); // Effet flou arrière plan
+        background-color: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
         z-index: 3000;
     }
 
@@ -38,48 +35,110 @@
         position: fixed;
         top: 50%;
         left: 50%;
-        transform: translate(-50%, -50%); // Centrage parfait
+        transform: translate(-50%, -50%);
         width: 90%;
-        max-width: 600px; // Plus contenu
-        max-height: 85vh;
+        max-width: 650px;
+        max-height: 90vh;
         overflow-y: auto;
         
         padding: 2rem;
         border-radius: 20px;
-        
-        // Thème & Glassmorphism
         background-color: var(--card-bg); 
         border: 1px solid rgba(variables.$peach, 0.3);
         box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        
         z-index: 3001;
         gap: 1.5rem;
         
-        // Scrollbar
-        &::-webkit-scrollbar {
-            width: 8px;
-        }
-        &::-webkit-scrollbar-thumb {
-            background: variables.$peach;
-            border-radius: 4px;
-        }
-        &::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.05);
-        }
+        &::-webkit-scrollbar { width: 8px; }
+        &::-webkit-scrollbar-thumb { background: variables.$peach; border-radius: 4px; }
+        &::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
 
         // Close Icon
-        svg {
+         > svg {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
             cursor: pointer;
+            color: var(--text-primary);
             transition: color 0.3s;
-            &:hover {
+            &:hover { color: variables.$peach; }
+        }
+
+        .contentWrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem; // espace pour le titre/close
+        }
+
+        .stripContainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+
+            .navArrow {
+                background: transparent;
+                border: none;
                 color: variables.$peach;
+                font-size: 1.2rem;
+                cursor: pointer;
+                padding: 0.5rem;
+                transition: transform 0.2s;
+                &:hover { transform: scale(1.2); }
+            }
+
+            .strip {
+                display: flex;
+                gap: 0.5rem;
+                
+                .stripItem {
+                    width: 70px;
+                    height: 70px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    cursor: pointer;
+                    border: 2px solid transparent;
+                    transition: all 0.2s;
+                    position: relative;
+
+                    &.selected {
+                        border-color: variables.$peach;
+                        transform: scale(1.05);
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    .addBtnPlaceholder {
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background: rgba(variables.$peach, 0.1);
+                        border: 2px dashed variables.$peach;
+                        border-radius: 8px;
+                        color: variables.$peach;
+                        font-size: 2rem;
+                        font-weight: bold;
+                        transition: background 0.2s;
+
+                        &:hover {
+                            background: rgba(variables.$peach, 0.2);
+                        }
+                    }
+                }
             }
         }
 
         .carousel {
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 1rem;
 
             .preview {
                 display: flex;
@@ -87,7 +146,7 @@
                 align-items: center;
                 gap: 1rem;
                 width: 100%;
-                position: relative; // Pour positionnement absolu du btn delete
+                position: relative; 
 
                 img {
                     width: 100%;
@@ -145,8 +204,8 @@
                     font-family: variables.$fontPrimary;
 
                     button {
-                        width: 40px;
-                        height: 40px;
+                        width: 32px;
+                        height: 32px;
                         border-radius: 50%;
                         border: 1px solid variables.$peach;
                         background: transparent;
@@ -156,6 +215,7 @@
                         align-items: center;
                         justify-content: center;
                         transition: all 0.3s;
+                        font-size: 0.8rem;
 
                         &:hover {
                             background: variables.$peach;
@@ -165,36 +225,65 @@
                 }
             }
 
-            label {
+            .editor {
                 display: flex;
                 flex-direction: column;
-                gap: 0.5rem;
-                color: var(--text-primary);
-                font-weight: 600;
-                font-size: 0.9rem;
+                gap: 1rem;
 
-                textarea,
-                input {
-                    width: 100%;
-                    padding: 12px;
-                    border-radius: 10px;
-                    border: 1px solid rgba(variables.$peach, 0.3);
-                    background: rgba(variables.$white, 0.05); // Légèrement visible sur fond sombre
+                label {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.5rem;
                     color: var(--text-primary);
-                    font-family: inherit;
-                    transition: all 0.3s;
-                    box-sizing: border-box; 
+                    font-weight: 600;
+                    font-size: 0.9rem;
 
-                    &:focus {
-                        outline: none;
-                        border-color: variables.$peach;
-                        background: rgba(variables.$peach, 0.05);
+                    textarea, input {
+                        width: 100%;
+                        padding: 12px;
+                        border-radius: 10px;
+                        border: 1px solid rgba(variables.$peach, 0.3);
+                        background: rgba(variables.$white, 0.05);
+                        color: var(--text-primary);
+                        font-family: inherit;
+                        transition: all 0.3s;
+                        box-sizing: border-box; 
+
+                        &:focus {
+                            outline: none;
+                            border-color: variables.$peach;
+                            background: rgba(variables.$peach, 0.05);
+                        }
+                    }
+                    textarea {
+                        min-height: 80px;
+                        resize: vertical;
                     }
                 }
-                textarea {
-                    min-height: 100px;
-                    resize: vertical;
-                }
+            }
+            
+            .footer {
+                display: flex;
+                justify-content: flex-end;
+            }
+        }
+
+        .emptyState {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(variables.$peach, 0.5);
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: all 0.3s;
+            background: rgba(variables.$peach, 0.02);
+
+            &:hover {
+                background: rgba(variables.$peach, 0.05);
+                border-color: variables.$peach;
             }
         }
     }
@@ -203,7 +292,7 @@
         form {
             width: 95%;
             padding: 1.5rem;
-            max-height: 90vh;
+            max-height: 95vh; // More space on mobile
         }
     }
 }

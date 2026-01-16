@@ -3,30 +3,15 @@
 import css from '@/styles/components/posts/recentPosts.module.scss';
 import { useEffect, useState } from 'react';
 import AgReport from '@/components/Ag/AgReport';
-import { apiUrl } from '@/lib/api';
-
-interface AgReportData {
-    report_id: number;
-    name: string;
-    file_url: string;
-    uploaded_at: string;
-    firstname: string;
-}
+import { agApi, AgReportWithUser } from '@/api/ag.api';
 
 export default function AgSection() {
-    const [reports, setReports] = useState<AgReportData[]>([]);
+    const [reports, setReports] = useState<AgReportWithUser[]>([]);
 
     useEffect(() => {
         async function loadAgReports() {
             try {
-                const res = await fetch(apiUrl('/api/ag/all'), {
-                    method: 'GET',
-                    credentials: 'include',
-                });
-                if (!res.ok) {
-                    throw new Error(`status: ${res.status}`);
-                }
-                const data: AgReportData[] = await res.json();
+                const data = await agApi.getAllAg();
                 setReports(data);
             } catch (err) {
                 console.error('Impossible de charger les rapports :', err);

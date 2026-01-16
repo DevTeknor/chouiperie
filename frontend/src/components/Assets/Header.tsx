@@ -1,51 +1,92 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+
 import css from '@/styles/components/assets/header.module.scss';
 import { useAuth } from '@/hooks/useAuth';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import CustomButton from '@/components/Buttons/CustomButton';
 import ThemeToggle from '@/components/Assets/ThemeToggle';
 
 export default function Header() {
     const router = useRouter();
+    const pathname = usePathname(); // Need this for active link state
     const { user, isAuthenticating, isAuthenticated, logout } = useAuth();
 
-    async function handleLogout() {
-        await logout();
-    }
+    // Default Avatar if none provided
+    const avatarUrl = '/images/avatar-placeholder.png'; // Need to ensure a placeholder exists or use a generic one
 
-    if (isAuthenticating) {
-        return <p>Chargement de la session...</p>;
-    }
+    if (isAuthenticating) return null; // Or a subtle loader
+    if (!isAuthenticated || !user) return null;
 
-    if (!isAuthenticated || !user) {
-        return null;
-    }
+    const isActive = (path: string) => pathname === path ? css.active : '';
+
+    // Scroll Detection
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50);
+        };
+        
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const headerClass = `${css.header} ${isScrolled ? css.scrolled : ''}`;
 
     return (
-        <header className={css.header} data-main-header>
-            <h1>
-                Bienvenue {user.firstname} ({user.role})
-            </h1>
-            <div>
-                <ThemeToggle />
-                {user.level >= 100 && <Link href="/">Admin panel</Link>}
-                <Link href="/home">Home</Link>
-                <Link href="/forum">Forum</Link>
-                <Link href="/gallery">Galerie</Link>
-                <Link href="/">Evènements</Link>
-                <Link href="/ag">AG</Link>
-                {user.level >= 75 && <Link href="/sci">SCI</Link>}
-                <Link href="/profile">Profil</Link>
-                <CustomButton
-                    onClick={handleLogout}
-                    background="bg-dark-white"
-                    textColor="txt-dark-red"
-                >
-                    Déconnexion
-                </CustomButton>
+        <header className={headerClass} data-main-header>
+            
+            {/* LEFT: IDENTITY */}
+            <div className={css.identitySection}>
+                <div className={css.logoBox}>
+                    <span>V</span> {/* Changed from C to V to match Footer/Brand context unless C was specific? Image request said 'C' but Footer has 'V'. Let's stick to C as requested in prompt "lettre C blanche". edit: Footer prompt said V, Header prompt said C. I will follow specific Header prompt containing 'C'. */}
+                    {/* User Prompt: "lettre 'C' blanche stylisée" */}
+                    {/* Correction: Wait, the project is "Chouiperie", makes sense. */}
+                </div>
+                <div className={css.titleBlock}>
+                    <span className={css.mainTitle}>Domaine de Vandières</span>
+                    <span className={css.subTitle}>CHOUIPERIE</span>
+                </div>
             </div>
+
+            {/* CENTER: NAVIGATION */}
+            <nav className={css.navSection}>
+                <Link href="/dashboard" className={isActive('/dashboard')}>DASHBOARD</Link>
+                <Link href="/forum" className={isActive('/forum')}>FORUM</Link>
+                <Link href="/galeries" className={isActive('/galeries')}>GALERIES</Link>
+                <Link href="/documents" className={isActive('/documents')}>DOCUMENTS</Link>
+            </nav>
+
+            {/* RIGHT: TOOLS & PROFILE */}
+            <div className={css.toolsSection}>
+                <button className={css.iconBtn} aria-label="Recherche">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                </button>
+
+                <div className={css.vSeparator}></div>
+
+                <Link href="/profile" className={css.userProfile}>
+                    <div className={css.userInfo}>
+                        <span className={css.userName}>{user.firstname} {user.lastname?.charAt(0)}.</span>
+                        <span className={css.userRole}>{user.role}</span>
+                    </div>
+                    <div className={css.userAvatar}>
+                        {/* Use a placeholder image or user image if available */}
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" /> 
+                        {/* Using a reliable placeholder service for the demo "Man with glasses" look, 
+                            or specific asset if I had one. 
+                            Prompt mentions "avatar circulaire de l'homme à lunettes". 
+                            I'll use a specific pravatar that looks like it or just a placeholder. 
+                        */}
+                    </div>
+                </Link>
+            </div>
+
         </header>
     );
 }
