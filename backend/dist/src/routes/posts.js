@@ -38,18 +38,18 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const postController = __importStar(require("../controllers/postController"));
-const auth_1 = __importDefault(require("../middlewares/auth"));
+const auth_1 = require("../middlewares/auth");
+const validation_1 = require("../middlewares/validation");
+const post_1 = require("../validators/post");
 const router = express_1.default.Router();
 // POST /api/posts/create
-router.post('/create', auth_1.default, postController.createPost);
+router.post('/create', auth_1.verifyTokenOnly, post_1.createPostValidation, validation_1.validate, postController.createPost);
 // GET /api/posts/all
-router.get('/all', auth_1.default, postController.getAllPosts);
-// GET /api/posts/recent
-router.get('/recent', auth_1.default, postController.getRecentPosts);
-// GET /api/posts/:id
-router.get('/:id', auth_1.default, postController.getPostById);
-// PUT /api/posts/:id
-router.put('/:id', auth_1.default, postController.updatePostById);
-// DELETE /api/posts/:id
-router.delete('/:id', auth_1.default, postController.deletePostById);
+router.get('/all', auth_1.verifyTokenOptional, postController.getAllPosts);
+router.get('/recent', auth_1.verifyTokenOptional, postController.getRecentPosts);
+router.get('/:id', auth_1.verifyTokenOptional, postController.getPostById);
+router.get('/:id/replies', auth_1.verifyTokenOptional, postController.getReplies);
+router.post('/:id/like', auth_1.verifyTokenOnly, postController.toggleLike);
+router.put('/:id', auth_1.verifyTokenOnly, post_1.updatePostValidation, validation_1.validate, postController.updatePostById);
+router.delete('/:id', auth_1.verifyTokenOnly, postController.deletePostById);
 exports.default = router;

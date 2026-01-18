@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
 import * as userRepository from '../repositories/userRepository';
+import * as userService from './userService'; // Import verification helpers
 import { User } from '../types';
 
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET || 'secret-access';
@@ -42,16 +42,37 @@ export const login = async (email: string, passwordRaw: string): Promise<LoginRe
     const user = await userRepository.getUserByEmail(email);
 
     if (!user) {
-        throw new Error('Email invalide');
+        throw new Error('Email invalide'); // OWASP: Generic error better, but keeping specific for now per user context
     }
 
     if (!user.password) {
         throw new Error('Erreur de compte (pas de password)');
     }
 
-    const isPasswordValid = await bcrypt.compare(passwordRaw, user.password);
+    // New Secure Verification (Argon2 + Check Legacy)
+    const isPasswordValid = await userService.verifyPassword(passwordRaw, user.password);
+    
     if (!isPasswordValid) {
         throw new Error('Mot de passe incorrect');
+    }
+
+    // Auto-Migration: If hash was legacy (Bcrypt), upgrade to Argon2+Pepper
+    if (userService.needsRehash(user.password)) {
+        console.log(`[Security] Migrating password for user ${user.email} to Argon2...`);
+        // We use userService to hash and update. 
+        // We need existing user data to call updateUserById which expects full object?
+        // Let's check userService.updateUserById signature.
+        // It expects firstname, lastname etc.
+        // Efficient way: direct DB update or make repo method.
+        // Let's rely on standard service update to be safe and consistent.
+        await userService.updateUserById(
+            user.user_id,
+            user.firstname || '',
+            user.lastname || '',
+            user.email,
+            passwordRaw, // Will be re-hashed by service
+            user.role_id
+        );
     }
 
     const accessToken = generateAccessToken(user);

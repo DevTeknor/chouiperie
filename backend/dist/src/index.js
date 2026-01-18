@@ -8,6 +8,9 @@ const cors_1 = __importDefault(require("cors"));
 const cookie_parser_1 = __importDefault(require("cookie-parser"));
 const dotenv_1 = __importDefault(require("dotenv"));
 const path_1 = __importDefault(require("path"));
+const helmet_1 = __importDefault(require("helmet"));
+const express_rate_limit_1 = __importDefault(require("express-rate-limit"));
+const logger_1 = __importDefault(require("./services/logger"));
 // Charge les fichiers d'env par priorité :
 // .env.<NODE_ENV>.local > .env.<NODE_ENV> > .env.local > .env
 const NODE_ENV = process.env.NODE_ENV || 'development';
@@ -20,11 +23,24 @@ const images_1 = __importDefault(require("./routes/images"));
 const posts_1 = __importDefault(require("./routes/posts"));
 const ag_1 = __importDefault(require("./routes/ag"));
 const auth_2 = __importDefault(require("./middlewares/auth"));
+const errorHandler_1 = require("./middlewares/errorHandler");
 const app = (0, express_1.default)();
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
-// Derrière un reverse proxy (Nginx/Traefik) pour HTTPS
+// Derrière un reverse proxy (Nginx/Traefik/Caddy) pour HTTPS
 app.set('trust proxy', 1);
+// Sécurité HTTP (Helmet)
+app.use((0, helmet_1.default)({
+    crossOriginResourcePolicy: { policy: "cross-origin" }, // Autoriser le chargement des images
+}));
+// Rate Limiting (100 requêtes / 15min par IP)
+const limiter = (0, express_rate_limit_1.default)({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+app.use('/api', limiter);
 // Liste des origines autorisées (front en dev + LAN + public), surchargée via env
 const envOrigins = process.env.FRONTEND_ORIGINS
     ? process.env.FRONTEND_ORIGINS.split(',').map((o) => o.trim())
@@ -44,19 +60,16 @@ app.use((0, cors_1.default)({
 }));
 app.use(express_1.default.json());
 app.use((0, cookie_parser_1.default)());
+// Logging Middleware
 app.use((req, res, next) => {
-    console.log(`[Request] ${req.method} ${req.url}`);
+    logger_1.default.info(`[Request] ${req.method} ${req.url}`, { ip: req.ip });
     next();
 });
 // CORS pour les fichiers statiques (/uploads)
 app.use('/uploads', (0, cors_1.default)({
     origin: allowedOrigins,
     credentials: true,
-}), express_1.default.static(path_1.default.join(__dirname, '..', 'uploads'))
-// Explicit path joining is safer than relative 'uploads' 
-// because CWD might vary.
-// 'src' -> '..' -> 'backend' -> 'uploads'
-);
+}), express_1.default.static(path_1.default.join(__dirname, '..', 'uploads')));
 app.use('/api/auth', auth_1.default);
 app.use('/api/users', users_1.default);
 app.use('/api/images', images_1.default);
@@ -67,7 +80,9 @@ app.get('/home', auth_2.default, (req, res) => {
     const user = req.user;
     res.json({ message: `Bienvenue utilisateur ID: ${user?.userId}` });
 });
+// Middleware de gestion d'erreur (DOIT être à la fin)
+app.use(errorHandler_1.errorHandler);
 app.listen(Number(PORT), HOST, () => {
-    console.log(`Serveur démarré sur http://${HOST}:${PORT}`);
-    console.log('Origines CORS autorisées :', allowedOrigins);
+    logger_1.default.info(`Serveur démarré sur http://${HOST}:${PORT}`);
+    logger_1.default.info('Origines CORS autorisées :', allowedOrigins);
 });

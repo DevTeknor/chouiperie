@@ -1,6 +1,8 @@
 import express from 'express';
 import * as usersController from '../controllers/userController';
 import authenticateToken from '../middlewares/auth';
+import { validate } from '../middlewares/validation';
+import { updateUserValidation } from '../validators/user';
 
 const router = express.Router();
 
@@ -17,7 +19,7 @@ router.get('/:id', authenticateToken, usersController.getUserById);
 router.post('/create', authenticateToken, usersController.createUser);
 
 // PUT /api/users/:id
-router.put('/:id', authenticateToken, usersController.updateUserById);
+router.put('/:id', authenticateToken, updateUserValidation, validate, usersController.updateUserById);
 
 // DELETE /api/users/:id
 router.delete('/:id', authenticateToken, usersController.deleteUserById);

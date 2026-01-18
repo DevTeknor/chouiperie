@@ -1,0 +1,17 @@
+:80 {
+    # Backend API and Uploads
+    # Directs all /api/ and /uploads/ requests to the backend server
+    handle /api/* {
+        reverse_proxy localhost:5000
+    }
+
+    handle /uploads/* {
+        reverse_proxy localhost:5000
+    }
+
+    # Frontend
+    # All other requests are handled by the frontend
+    handle /* {
+        reverse_proxy localhost:3000
+    }
+}

@@ -28,7 +28,10 @@ export const getUserById = async (req: Request, res: Response): Promise<any> => 
             return res.status(404).json({ error: 'Utilisateur non trouvé' });
         }
 
-        res.json(user);
+        // SECURITY: Remove password from response
+        const { password, ...safeUser } = user;
+
+        res.json(safeUser);
     } catch (error) {
         console.error('Erreur lors de la récupération du user:', error);
         res.status(500).json({ error: 'Erreur serveur' });
@@ -38,7 +41,12 @@ export const getUserById = async (req: Request, res: Response): Promise<any> => 
 export const getAllUsers = async (req: Request, res: Response) => {
     try {
         const users = await userService.getAllUsers();
-        res.json(users);
+        // getAllUsers repository already excludes password, but let's be safe
+        const safeUsers = users.map(u => {
+            const { password, ...safe } = u;
+            return safe;
+        });
+        res.json(safeUsers);
     } catch (error) {
         console.error(
             'Erreur lors de la récupération des utilisateurs:',
@@ -80,9 +88,21 @@ export const createUser = async (req: Request, res: Response): Promise<any> => {
 export const updateUserById = async (req: Request, res: Response): Promise<any> => {
     const userId = Number(req.params.id || req.params.userId);
     const { firstname, lastname, email, password, roleId } = req.body;
-
+    
+    // Auth User from Token
+    const authUser = req.user as any; // Using any to avoid type hassle if User type incomplete here
+    
     if (!userId) {
         return res.status(404).json({ error: 'Utilisateur non trouvé' });
+    }
+
+    // SECURITY: IDOR Check
+    // Allow if: Own Profile OR Admin
+    const isOwner = authUser && authUser.user_id === userId;
+    const isAdmin = authUser && authUser.role === 'admin'; 
+
+    if (!isOwner && !isAdmin) {
+        return res.status(403).json({ error: 'Accès interdit (IDOR)' });
     }
 
     try {
@@ -109,8 +129,19 @@ export const updateUserById = async (req: Request, res: Response): Promise<any> 
 export const deleteUserById = async (req: Request, res: Response): Promise<any> => {
     const userId = Number(req.params.id || req.params.userId);
 
+    // Auth User from Token
+    const authUser = req.user as any;
+
     if (!userId) {
         return res.status(400).json({ error: 'ID utilisateur manquant' });
+    }
+
+    // SECURITY: IDOR Check
+    const isOwner = authUser && authUser.user_id === userId;
+    const isAdmin = authUser && authUser.role === 'admin'; 
+
+    if (!isOwner && !isAdmin) {
+        return res.status(403).json({ error: 'Accès interdit (IDOR)' });
     }
 
     try {

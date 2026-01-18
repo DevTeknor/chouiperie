@@ -1,6 +1,55 @@
 import * as userRepository from '../repositories/userRepository';
 import bcrypt from 'bcryptjs';
+import * as argon2 from 'argon2';
+import crypto from 'crypto';
 import { User } from '../types';
+
+// PEPPER: Retrieve from env or use default (WARNING in logs)
+const PEPPER = process.env.PASSWORD_PEPPER || 'CHANGE_ME_IN_PROD_PEPPER_SECRET';
+
+if (process.env.NODE_ENV === 'production' && PEPPER === 'CHANGE_ME_IN_PROD_PEPPER_SECRET') {
+    console.warn('WARNING: Using default PEPPER in production! Set PASSWORD_PEPPER env var.');
+}
+
+// HELPER: Pepper + Hash
+export const hashPassword = async (password: string): Promise<string> => {
+    const pepperedPassword = crypto.createHmac('sha256', PEPPER).update(password).digest('hex');
+    return await argon2.hash(pepperedPassword, {
+        type: argon2.argon2id,
+        memoryCost: 2 ** 16, // 64MB
+        timeCost: 3,
+        parallelism: 1,
+    });
+};
+
+// HELPER: Compare (Legacy Bcrypt support handled in authService usually, but helpful here)
+// Actually userService mostly does CRUD. Auth logic is in authService.
+// I will export `verifyPassword` to be used by authService.
+export const verifyPassword = async (password: string, hash: string): Promise<boolean> => {
+    // 1. Try Argon2 (Current standard)
+    // We need to pepper the input first
+    const pepperedPassword = crypto.createHmac('sha256', PEPPER).update(password).digest('hex');
+    try {
+        if (await argon2.verify(hash, pepperedPassword)) {
+            return true;
+        }
+    } catch (e) {
+        // Not an argon2 hash, proceed to legacy check
+    }
+
+    // 2. Try Bcrypt (Legacy migration)
+    // Old bcrypt hashes were NOT peppered. So we compare raw password.
+    if (await bcrypt.compare(password, hash)) {
+        return true; // Match found with legacy hash
+    }
+
+    return false;
+};
+
+// Helper to check if hash needs migration (is it bcrypt?)
+export const needsRehash = (hash: string): boolean => {
+    return !hash.startsWith('$argon2');
+};
 
 export const getUserByEmail = async (email: string): Promise<User | null> => {
     return await userRepository.getUserByEmail(email);
@@ -21,14 +70,14 @@ export const createUser = async (
     passwordRaw: string,
     roleId: number
 ): Promise<number> => {
-    // 1. Check existence (moved from controller)
+    // 1. Check existence
     const existingUser = await userRepository.getUserByEmail(email);
     if (existingUser) {
-        throw new Error('Email déjà utilisé'); // Service throws error, controller catches
+        throw new Error('Email déjà utilisé');
     }
 
-    // 2. Hash password
-    const hashedPassword = await bcrypt.hash(passwordRaw, 10);
+    // 2. Hash password with Argon2 + Pepper
+    const hashedPassword = await hashPassword(passwordRaw);
 
     // 3. Create
     return await userRepository.createUser(
@@ -50,20 +99,11 @@ export const updateUserById = async (
 ): Promise<number | null> => {
     let finalPassword = '';
     
-    // Logic: if password provided, hash it. If not, we need to KNOW the old password or handle it.
-    // The repository `updateUserById` as currently defined overwrites password.
-    // If we pass empty string, it corrupts the password.
-    // We should fetch the user first to keep old password if keeping it constant?
-    // OR we modify repository to dynamically set fields.
-    // Since we are not rewriting repository logic completely (just moving files),
-    // I will fetch the user here to preserve password if not provided.
-    
     if (passwordRaw) {
-        finalPassword = await bcrypt.hash(passwordRaw, 10);
+        finalPassword = await hashPassword(passwordRaw);
     } else {
         const currentUser = await userRepository.getUserById(userId);
         if (!currentUser) return null;
-        // currentUser.password contains the hash
         finalPassword = currentUser.password || ''; 
     }
 

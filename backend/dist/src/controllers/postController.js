@@ -33,22 +33,28 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.deletePostById = exports.updatePostById = exports.getRecentPosts = exports.getPostById = exports.getAllPosts = exports.createPost = void 0;
+exports.deletePostById = exports.updatePostById = exports.getRecentPosts = exports.toggleLike = exports.getReplies = exports.getPostById = exports.getAllPosts = exports.createPost = void 0;
 const postService = __importStar(require("../services/postService"));
 const createPost = async (req, res) => {
-    const { title, content, imageIds } = req.body;
-    // Assuming type augmentation or cast
+    let { title, content, imageIds, parentId } = req.body;
     const user = req.user;
     if (!user || !user.user_id) {
         return res.status(401).json({ error: 'Unauthorized' });
     }
     const userId = user.user_id;
-    if (!title || !content) {
-        return res.status(400).json({ error: 'Titre et contenu sont requis' });
+    if (!content) {
+        return res.status(400).json({ error: 'Contenu est requis' });
+    }
+    // For replies, if title is missing, default it (as DB requires NOT NULL)
+    if (parentId && !title) {
+        title = 'Réponse';
+    }
+    if (!title) {
+        return res.status(400).json({ error: 'Titre est requis pour un nouveau sujet' });
     }
     try {
-        const postId = await postService.createPost(title, content, userId, imageIds || []);
-        res.status(201).json({ message: 'Post créé OK, id :', postId });
+        const postId = await postService.createPost(title, content, userId, imageIds || [], parentId || null);
+        res.status(201).json({ message: 'Post créé OK', postId });
     }
     catch (error) {
         console.error('Erreur createPost:', error);
@@ -58,7 +64,9 @@ const createPost = async (req, res) => {
 exports.createPost = createPost;
 const getAllPosts = async (req, res) => {
     try {
-        const posts = await postService.getAllPosts();
+        const user = req.user;
+        const currentUserId = user?.user_id || 0;
+        const posts = await postService.getAllPosts(currentUserId);
         res.json(posts);
     }
     catch (error) {
@@ -69,9 +77,13 @@ const getAllPosts = async (req, res) => {
 exports.getAllPosts = getAllPosts;
 const getPostById = async (req, res) => {
     const postId = Number(req.params.id);
+    const user = req.user;
+    const currentUserId = user?.user_id || 0;
+    console.log(`[getPostById] Request for id: ${postId}, currentUserId: ${currentUserId}`);
     try {
-        const post = await postService.getPostById(postId);
+        const post = await postService.getPostById(postId, currentUserId);
         if (!post) {
+            console.log(`[getPostById] Post ${postId} not found`);
             return res.status(404).json({ error: 'Post non trouvé' });
         }
         res.json(post);
@@ -82,6 +94,35 @@ const getPostById = async (req, res) => {
     }
 };
 exports.getPostById = getPostById;
+const getReplies = async (req, res) => {
+    const postId = Number(req.params.id);
+    const user = req.user;
+    const currentUserId = user?.user_id || 0;
+    try {
+        const replies = await postService.getReplies(postId, currentUserId);
+        res.json(replies);
+    }
+    catch (error) {
+        console.error('Erreur getReplies:', error);
+        res.status(500).json({ error: 'Erreur Serveur' });
+    }
+};
+exports.getReplies = getReplies;
+const toggleLike = async (req, res) => {
+    const postId = Number(req.params.id);
+    const user = req.user;
+    if (!user || !user.user_id)
+        return res.status(401).json({ error: 'Unauthorized' });
+    try {
+        const isLiked = await postService.toggleLike(postId, user.user_id);
+        res.json({ isLiked });
+    }
+    catch (error) {
+        console.error('Erreur toggleLike:', error);
+        res.status(500).json({ error: 'Erreur Serveur' });
+    }
+};
+exports.toggleLike = toggleLike;
 const getRecentPosts = async (req, res) => {
     try {
         const posts = await postService.getRecentPosts();
@@ -96,13 +137,24 @@ exports.getRecentPosts = getRecentPosts;
 const updatePostById = async (req, res) => {
     const postId = Number(req.params.id);
     const { title, content } = req.body;
+    const user = req.user; // Cast to access user_id and role
     if (!title || !content) {
         return res.status(400).json({ error: 'Titre et contenu sont requis' });
     }
     try {
+        // SECURITY: Check ownership
+        const existingPost = await postService.getPostById(postId, user.user_id);
+        if (!existingPost) {
+            return res.status(404).json({ error: 'Post non trouvé' });
+        }
+        const isOwner = existingPost.user_id === user.user_id;
+        const isAdmin = user.role === 'admin';
+        if (!isOwner && !isAdmin) {
+            return res.status(403).json({ error: 'Accès interdit: Modifications réservées à l\'auteur' });
+        }
         const affectedRows = await postService.updatePostById(postId, title, content);
         if (affectedRows === 0) {
-            return res.status(404).json({ error: 'Post non trouvé' });
+            return res.status(404).json({ error: 'Post non trouvé ou pas de changement' });
         }
         res.json({ message: 'Post mis à jour avec succès' });
     }
@@ -114,7 +166,19 @@ const updatePostById = async (req, res) => {
 exports.updatePostById = updatePostById;
 const deletePostById = async (req, res) => {
     const postId = Number(req.params.id);
+    const user = req.user;
     try {
+        // SECURITY: Check ownership
+        // Note: passing user.user_id to getPostById is for 'is_liked_by_me', irrelevant here but required
+        const existingPost = await postService.getPostById(postId, user.user_id);
+        if (!existingPost) {
+            return res.status(404).json({ error: 'Post non trouvé' });
+        }
+        const isOwner = existingPost.user_id === user.user_id;
+        const isAdmin = user.role === 'admin';
+        if (!isOwner && !isAdmin) {
+            return res.status(403).json({ error: 'Accès interdit: Suppression réservée à l\'auteur' });
+        }
         const result = await postService.deletePostById(postId);
         if (!result) {
             return res.status(404).json({ error: 'Post non trouvé' });

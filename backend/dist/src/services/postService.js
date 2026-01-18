@@ -37,25 +37,33 @@ exports.createPost = createPost;
 exports.getAllPosts = getAllPosts;
 exports.getRecentPosts = getRecentPosts;
 exports.getPostById = getPostById;
+exports.getReplies = getReplies;
+exports.toggleLike = toggleLike;
 exports.updatePostById = updatePostById;
 exports.deletePostById = deletePostById;
 const postRepository = __importStar(require("../repositories/postRepository"));
 const imageRepository = __importStar(require("../repositories/imageRepository"));
-async function createPost(title, content, userId, imageIds = []) {
-    const postId = await postRepository.createPost(title, content, userId);
+async function createPost(title, content, userId, imageIds = [], parentId = null) {
+    const postId = await postRepository.createPost(title, content, userId, parentId);
     if (imageIds.length > 0) {
         await imageRepository.linkImagesToPost(imageIds, postId);
     }
     return postId;
 }
-async function getAllPosts() {
-    return await postRepository.getAllPosts();
+async function getAllPosts(currentUserId = 0) {
+    return await postRepository.getAllPosts(currentUserId);
 }
 async function getRecentPosts() {
     return await postRepository.getRecentPosts();
 }
-async function getPostById(postId) {
-    return await postRepository.getPostById(postId);
+async function getPostById(postId, currentUserId = 0) {
+    return await postRepository.getPostById(postId, currentUserId);
+}
+async function getReplies(postId, currentUserId = 0) {
+    return await postRepository.getReplies(postId, currentUserId);
+}
+async function toggleLike(postId, userId) {
+    return await postRepository.toggleLike(postId, userId);
 }
 async function updatePostById(postId, title, content) {
     return await postRepository.updatePostById(postId, title, content);

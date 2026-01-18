@@ -1,7 +1,7 @@
 import { apiClient } from './client';
 // We don't have Shared Types setup for the Login Request/Response yet maybe?
 // Let's assume we can import User from shared types.
-import { User } from '@shared-types/index';
+import { User } from '@shared-types/shared';
 
 export interface LoginResponse {
     message: string;

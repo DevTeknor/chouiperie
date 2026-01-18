@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import { ImageEntity } from '@shared-types/index';
+import { ImageEntity } from '@shared-types/shared';
 
 export interface ImageWithTags extends ImageEntity {
     tags: string[];

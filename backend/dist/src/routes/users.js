@@ -39,6 +39,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const usersController = __importStar(require("../controllers/userController"));
 const auth_1 = __importDefault(require("../middlewares/auth"));
+const validation_1 = require("../middlewares/validation");
+const user_1 = require("../validators/user");
 const router = express_1.default.Router();
 // GET /api/users/me
 router.get('/me', auth_1.default, usersController.getCurrentUser);
@@ -49,7 +51,7 @@ router.get('/:id', auth_1.default, usersController.getUserById);
 // POST /api/users/create
 router.post('/create', auth_1.default, usersController.createUser);
 // PUT /api/users/:id
-router.put('/:id', auth_1.default, usersController.updateUserById);
+router.put('/:id', auth_1.default, user_1.updateUserValidation, validation_1.validate, usersController.updateUserById);
 // DELETE /api/users/:id
 router.delete('/:id', auth_1.default, usersController.deleteUserById);
 exports.default = router;

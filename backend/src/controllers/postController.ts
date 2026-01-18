@@ -106,15 +106,29 @@ export const getRecentPosts = async (req: Request, res: Response) => {
 export const updatePostById = async (req: Request, res: Response): Promise<any> => {
     const postId = Number(req.params.id);
     const { title, content } = req.body;
+    const user = req.user as any; // Cast to access user_id and role
 
     if (!title || !content) {
         return res.status(400).json({ error: 'Titre et contenu sont requis' });
     }
 
     try {
+        // SECURITY: Check ownership
+        const existingPost = await postService.getPostById(postId, user.user_id);
+        if (!existingPost) {
+             return res.status(404).json({ error: 'Post non trouvé' });
+        }
+
+        const isOwner = existingPost.user_id === user.user_id;
+        const isAdmin = user.role === 'admin';
+
+        if (!isOwner && !isAdmin) {
+            return res.status(403).json({ error: 'Accès interdit: Modifications réservées à l\'auteur' });
+        }
+
         const affectedRows = await postService.updatePostById(postId, title, content);
         if (affectedRows === 0) {
-             return res.status(404).json({ error: 'Post non trouvé' });
+             return res.status(404).json({ error: 'Post non trouvé ou pas de changement' });
         }
         res.json({ message: 'Post mis à jour avec succès' });
     } catch (error: any) {
@@ -125,8 +139,24 @@ export const updatePostById = async (req: Request, res: Response): Promise<any> 
 
 export const deletePostById = async (req: Request, res: Response): Promise<any> => {
     const postId = Number(req.params.id);
+    const user = req.user as any;
 
     try {
+        // SECURITY: Check ownership
+        // Note: passing user.user_id to getPostById is for 'is_liked_by_me', irrelevant here but required
+        const existingPost = await postService.getPostById(postId, user.user_id);
+        
+        if (!existingPost) {
+             return res.status(404).json({ error: 'Post non trouvé' });
+        }
+
+        const isOwner = existingPost.user_id === user.user_id;
+        const isAdmin = user.role === 'admin';
+
+        if (!isOwner && !isAdmin) {
+             return res.status(403).json({ error: 'Accès interdit: Suppression réservée à l\'auteur' });
+        }
+
         const result = await postService.deletePostById(postId);
         if (!result) {
             return res.status(404).json({ error: 'Post non trouvé' });

@@ -38,9 +38,12 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const authController = __importStar(require("../controllers/authController"));
+const validation_1 = require("../middlewares/validation");
+const auth_1 = require("../validators/auth");
 const router = express_1.default.Router();
 // POST /api/auth/login
-router.post('/login', authController.login);
+router.post('/login', auth_1.loginValidation, validation_1.validate, authController.login);
 // POST /api/auth/logout
 router.post('/logout', authController.logout);
+router.post('/forgot-password', auth_1.passwordResetValidation, validation_1.validate, authController.forgotPassword);
 exports.default = router;

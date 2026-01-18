@@ -3,6 +3,9 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import path from 'path';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import logger from './services/logger';
 
 // Charge les fichiers d'env par priorité :
 // .env.<NODE_ENV>.local > .env.<NODE_ENV> > .env.local > .env
@@ -18,14 +21,29 @@ import imageRoutes from './routes/images';
 import postRoutes from './routes/posts';
 import agRoutes from './routes/ag';
 import authenticateToken from './middlewares/auth';
+import { errorHandler } from './middlewares/errorHandler';
 import { User } from './types';
 
 const app: Express = express();
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
 
-// Derrière un reverse proxy (Nginx/Traefik) pour HTTPS
+// Derrière un reverse proxy (Nginx/Traefik/Caddy) pour HTTPS
 app.set('trust proxy', 1);
+
+// Sécurité HTTP (Helmet)
+app.use(helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" }, // Autoriser le chargement des images
+}));
+
+// Rate Limiting (100 requêtes / 15min par IP)
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, 
+    max: 100,
+    standardHeaders: true, 
+    legacyHeaders: false,
+});
+app.use('/api', limiter); 
 
 // Liste des origines autorisées (front en dev + LAN + public), surchargée via env
 const envOrigins = process.env.FRONTEND_ORIGINS
@@ -51,8 +69,10 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+// Logging Middleware
 app.use((req, res, next) => {
-    console.log(`[Request] ${req.method} ${req.url}`);
+    logger.info(`[Request] ${req.method} ${req.url}`, { ip: req.ip });
     next();
 });
 
@@ -64,9 +84,6 @@ app.use(
         credentials: true,
     }),
     express.static(path.join(__dirname, '..', 'uploads')) 
-    // Explicit path joining is safer than relative 'uploads' 
-    // because CWD might vary.
-    // 'src' -> '..' -> 'backend' -> 'uploads'
 );
 
 app.use('/api/auth', authRoutes);
@@ -81,7 +98,10 @@ app.get('/home', authenticateToken, (req: Request, res: Response) => {
     res.json({ message: `Bienvenue utilisateur ID: ${user?.userId}` });
 });
 
+// Middleware de gestion d'erreur (DOIT être à la fin)
+app.use(errorHandler);
+
 app.listen(Number(PORT), HOST, () => {
-    console.log(`Serveur démarré sur http://${HOST}:${PORT}`);
-    console.log('Origines CORS autorisées :', allowedOrigins);
+    logger.info(`Serveur démarré sur http://${HOST}:${PORT}`);
+    logger.info('Origines CORS autorisées :', allowedOrigins);
 });

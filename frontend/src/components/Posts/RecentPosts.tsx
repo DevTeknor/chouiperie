@@ -3,14 +3,20 @@
 import { useEffect, useState } from 'react';
 import { postApi, PostWithUser } from '@/api/post.api';
 import SocialPostCard from './SocialPostCard';
-import css from '@/styles/components/posts/recentPosts.module.scss'; // Reuse or create new
+import css from '@/styles/components/posts/recentPosts.module.scss';
 
-export default function RecentPosts() {
-    const [posts, setPosts] = useState<PostWithUser[]>([]);
-    const [loading, setLoading] = useState(true);
+interface RecentPostsProps {
+    initialPosts?: PostWithUser[];
+}
+
+export default function RecentPosts({ initialPosts = [] }: RecentPostsProps) {
+    const [posts, setPosts] = useState<PostWithUser[]>(initialPosts);
+    const [loading, setLoading] = useState(initialPosts.length === 0);
 
     useEffect(() => {
-        postApi.getAllPosts() // Changed from getRecentPosts to getAllPosts for a full feed
+        if (initialPosts.length > 0) return;
+
+        postApi.getAllPosts()
             .then(data => {
                 setPosts(data);
                 setLoading(false);
@@ -19,7 +25,7 @@ export default function RecentPosts() {
                 console.error(err);
                 setLoading(false);
             });
-    }, []);
+    }, [initialPosts]);
 
     if (loading) return <div>Chargement...</div>;
 

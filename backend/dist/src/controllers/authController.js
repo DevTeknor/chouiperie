@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.logout = exports.login = void 0;
+exports.logout = exports.forgotPassword = exports.login = void 0;
 const authService = __importStar(require("../services/authService"));
 const isProd = process.env.NODE_ENV === 'production';
 const cookieBaseOptions = {
@@ -64,6 +64,19 @@ const login = async (req, res) => {
     }
 };
 exports.login = login;
+const forgotPassword = async (req, res) => {
+    const { email } = req.body;
+    try {
+        await authService.requestPasswordReset(email);
+        // Always return success even if email doesn't exist for security
+        return res.json({ message: 'Si l\'email existe, un lien a été envoyé.' });
+    }
+    catch (err) {
+        console.error('Erreur forgotPassword :', err);
+        return res.status(500).json({ error: 'Erreur serveur' });
+    }
+};
+exports.forgotPassword = forgotPassword;
 const logout = (req, res) => {
     res.clearCookie('accessToken', cookieBaseOptions);
     res.clearCookie('refreshToken', cookieBaseOptions);

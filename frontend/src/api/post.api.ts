@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import { Post } from '@shared-types/index';
+import { Post } from '@shared-types/shared';
 
 export interface PostWithUser extends Post {
     firstname: string;

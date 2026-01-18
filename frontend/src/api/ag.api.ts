@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import { AgReport } from '@shared-types/index';
+import { AgReport } from '@shared-types/shared';
 
 export interface AgReportWithUser extends AgReport {
     firstname: string;

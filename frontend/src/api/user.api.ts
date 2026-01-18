@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import { User } from '@shared-types/index';
+import { User } from '@shared-types/shared';
 
 export const userApi = {
     getAllUsers: async (): Promise<User[]> => {
