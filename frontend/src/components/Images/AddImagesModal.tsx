@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react';
 import React from 'react';
 import CustomButton from '@/components/Buttons/CustomButton';
 import css from '@/styles/components/images/addImagesModal.module.scss';
-import SvgClose from '@/components/Svg/SvgClose';
+import SvgClose from '@/components/Icons/SvgClose';
 import { apiUrl } from '@/lib/api';
 
 interface UploadedItem {

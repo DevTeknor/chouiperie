@@ -2,18 +2,18 @@
 @use '../mixin';
 
 .rgpdPage {
-    display: flex;
+    padding: 2rem 10%;
     flex-direction: column;
     width: 88%;
     margin: 5vh auto 10vh;
     h2 {
         margin: 5vh 0 5vh;
-        color: variables.$dark-red;
+        color: variables.$peach;
         font-family: variables.$fontSecondary;
         font-size: 2.5rem;
     }
     h3 {
-        color: variables.$dark-red;
+        color: variables.$peach;
         font-family: variables.$fontSecondary;
         font-size: 1.5rem;
         margin: 2vh 0 2vh;

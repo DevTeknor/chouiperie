@@ -3,6 +3,8 @@
 import { ReactNode, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useRouter, usePathname } from 'next/navigation';
+import Header from './Layout/Header';
+import Footer from './Layout/Footer';
 
 export default function ProtectedLayout({ children }: { children: ReactNode }) {
     const { isAuthenticating, isAuthenticated } = useAuth();
@@ -21,8 +23,9 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
         return <>{children}</>;
     }
 
-    if (isAuthenticating) {
-        // You can replace this with a nice spinner or full-screen loader
+    // If authenticating OR (not authenticated AND protected route), show loader
+    // This prevents the "blank page" (null return) while waiting for the redirect to /login
+    if (isAuthenticating || (!isAuthenticated && !isPublicRoute)) {
         return (
             <div style={{ 
                 height: '100vh', 
@@ -38,9 +41,13 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
         );
     }
 
-    if (!isAuthenticated) {
-        return null;
-    }
-
-    return <>{children}</>;
+    return (
+        <>
+            <Header />
+            <div style={{ paddingTop: '90px', minHeight: 'calc(100vh - 80px)' }}>
+                {children}
+            </div>
+            <Footer />
+        </>
+    );
 }

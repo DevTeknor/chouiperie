@@ -1,16 +1,44 @@
 @use '../variables';
-@use '../mixin';
 
 .forumPage {
-    > div {
+    max-width: 700px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    min-height: 80vh;
+
+    .archiveLink {
         display: flex;
-        justify-content: space-between;
-        margin: 6vh auto 3vh;
-        width: 88%;
-        h2 {
-            color: variables.$dark-red;
-            font-family: variables.$fontSecondary;
-            font-size: 2.5rem;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        text-align: center;
+        color: var(--text-secondary);
+        font-family: variables.$fontSecondary; // Or italic variant
+        font-style: italic; // "variante italique" requested or implies style
+        font-size: 1rem;
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+        text-decoration: none;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        gap: 1.5rem;
+        transition: color 0.3s;
+
+        &::before, &::after {
+            content: "";
+            display: block;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            flex: 1; // Take up remaining space
+             // Or fixed width as per image? Image has long lines.
+        }
+        
+        &:hover {
+            color: variables.$peach;
+             &::before, &::after {
+                background-color: rgba(variables.$peach, 0.5);
+             }
         }
     }
 }

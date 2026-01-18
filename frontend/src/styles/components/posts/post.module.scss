@@ -19,7 +19,7 @@
         height: 100%;
         width: 84%;
         h3 {
-            color: variables.$dark-red;
+            color: variables.$peach;
         }
         p {
             margin: 2vh 0;
@@ -48,7 +48,7 @@
     }
 
     &:hover {
-        border: 2px solid variables.$dark-red;
+        border: 2px solid variables.$peach;
     }
 
     @include mixin.respond-to(mobile) {

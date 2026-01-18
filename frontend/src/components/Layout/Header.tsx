@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react';
 
-import css from '@/styles/components/assets/header.module.scss';
+import css from '@/styles/components/layout/header.module.scss';
 import { useAuth } from '@/hooks/useAuth';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import CustomButton from '@/components/Buttons/CustomButton';
-import ThemeToggle from '@/components/Assets/ThemeToggle';
+import ThemeToggle from '@/components/Layout/ThemeToggle';
 
 export default function Header() {
     const router = useRouter();
@@ -40,33 +40,35 @@ export default function Header() {
         <header className={headerClass} data-main-header>
             
             {/* LEFT: IDENTITY */}
-            <div className={css.identitySection}>
+            <Link href="/" className={css.identitySection}>
                 <div className={css.logoBox}>
                     <span>V</span> {/* Changed from C to V to match Footer/Brand context unless C was specific? Image request said 'C' but Footer has 'V'. Let's stick to C as requested in prompt "lettre C blanche". edit: Footer prompt said V, Header prompt said C. I will follow specific Header prompt containing 'C'. */}
                     {/* User Prompt: "lettre 'C' blanche stylisée" */}
                     {/* Correction: Wait, the project is "Chouiperie", makes sense. */}
                 </div>
                 <div className={css.titleBlock}>
-                    <span className={css.mainTitle}>Domaine de Vandières</span>
-                    <span className={css.subTitle}>CHOUIPERIE</span>
+                    <span className={css.mainTitle}>Chouiperie</span>
+                    <span className={css.subTitle}>Domaine de Vandières</span>
                 </div>
-            </div>
+            </Link>
 
             {/* CENTER: NAVIGATION */}
             <nav className={css.navSection}>
                 <Link href="/dashboard" className={isActive('/dashboard')}>DASHBOARD</Link>
                 <Link href="/forum" className={isActive('/forum')}>FORUM</Link>
-                <Link href="/galeries" className={isActive('/galeries')}>GALERIES</Link>
-                <Link href="/documents" className={isActive('/documents')}>DOCUMENTS</Link>
+                <Link href="/gallery" className={isActive('/gallery')}>GALERIES</Link>
+                <Link href="/sci" className={isActive('/sci')}>DOCUMENTS</Link>
             </nav>
 
             {/* RIGHT: TOOLS & PROFILE */}
             <div className={css.toolsSection}>
-                <button className={css.iconBtn} aria-label="Recherche">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+
+
+                <div className={css.logoutBtn} onClick={() => logout()} aria-label="Déconnexion">
+                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
                     </svg>
-                </button>
+                </div>
 
                 <div className={css.vSeparator}></div>
 

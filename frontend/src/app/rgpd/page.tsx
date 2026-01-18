@@ -1,13 +1,9 @@
-import Footer from '@/components/Assets/Footer';
-import Header from '@/components/Assets/Header';
 import css from '@/styles/pages/rgpdPage.module.scss';
 
 export default function RgpdPage() {
     return (
-        <>
-            <Header />
-            <main className={css.rgpdPage}>
-                <h2>Politique de confidentialité</h2>
+        <main className={css.polConf}>
+            <h1>Politique de confidentialité</h1>
                 <p>
                     Cette politique de confidentialité décrit comment nous
                     collectons, utilisons et protégeons vos données personnelles
@@ -203,8 +199,6 @@ export default function RgpdPage() {
                     Politique de confidentialité disponible dans la section
                     supérieure.
                 </p>
-            </main>
-            <Footer />
-        </>
+        </main>
     );
 }

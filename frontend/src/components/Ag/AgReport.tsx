@@ -1,7 +1,7 @@
 import css from '@/styles/components/ag/agReport.module.scss';
 import Image from 'next/image';
-import SvgUpload from '@/components/Svg/SvgUpload';
-import SvgDownload from '@/components/Svg/SvgDownload';
+import SvgUpload from '@/components/Icons/SvgUpload';
+import SvgDownload from '@/components/Icons/SvgDownload';
 
 interface AgReportProps {
     name: string;

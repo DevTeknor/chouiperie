@@ -70,7 +70,7 @@
                 margin-bottom: 1rem;
                 span {
                     font-weight: bold;
-                    color: variables.$text-secondary;
+                    color: var(--text-secondary);
                 }
             }
 
@@ -90,7 +90,7 @@
                     }
                     figcaption {
                         font-size: 0.9rem;
-                        color: variables.$text-secondary;
+                        color: var(--text-secondary);
                     }
                 }
             }

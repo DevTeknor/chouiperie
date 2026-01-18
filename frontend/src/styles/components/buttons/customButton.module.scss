@@ -31,7 +31,7 @@
     background-color: transparent;
 }
 .bg-dark-red {
-    background-color: variables.$dark-red;
+    background-color: variables.$peach;
 }
 .bg-white {
     background-color: variables.$white;
@@ -40,21 +40,18 @@
     background-color: variables.$black;
 }
 .bg-pink {
-    background-color: variables.$pink;
+    background-color: variables.$peach;
 }
 .bg-red {
-    background-color: variables.$red;
-}
-.bg-dark-white {
-    background-color: variables.$dark-white;
+    background-color: variables.$peach;
 }
 .bg-gradient {
-    background: linear-gradient(to right, variables.$pink, variables.$red);
+    background: linear-gradient(to right, variables.$peach, lighten(variables.$peach, 10%));
     color: variables.$white;
 }
 .bg-gradient:hover {
     transition: all 0.5s ease-in-out;
-    background: linear-gradient(to right, variables.$red, variables.$pink);
+    background: linear-gradient(to right, lighten(variables.$peach, 10%), variables.$peach);
 }
 .txt-white {
     color: variables.$white;
@@ -63,22 +60,22 @@
     color: variables.$black;
 }
 .txt-primary {
-    color: variables.$text-primary;
+    color: var(--text-primary);
 }
 .txt-secondary {
-    color: variables.$text-secondary;
+    color: var(--text-secondary);
 }
 .txt-pink {
-    color: variables.$pink;
+    color: variables.$peach;
 }
 .txt-red {
-    color: variables.$red;
+    color: variables.$peach;
 }
 .txt-dark-white {
     color: variables.$dark-white;
 }
 .txt-dark-red {
-    color: variables.$dark-red;
+    color: variables.$peach;
 }
 .bd-white {
     border: 1px solid variables.$white;
@@ -87,8 +84,8 @@
     border: 1px solid variables.$black;
 }
 .bd-pink {
-    border: 1px solid variables.$pink;
+    border: 1px solid variables.$peach;
 }
 .bd-red {
-    border: 1px solid variables.$red;
+    border: 1px solid variables.$peach;
 }

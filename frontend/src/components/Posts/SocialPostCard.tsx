@@ -6,9 +6,9 @@ import css from '@/styles/components/posts/socialPostCard.module.scss';
 import { useRouter } from 'next/navigation';
 import { postApi } from '@/api/post.api';
 import Link from 'next/link';
-import HeartIcon from '../Svg/HeartIcon';
-import CommentIcon from '../Svg/CommentIcon';
-import ReplyIcon from '../Svg/ReplyIcon';
+import HeartIcon from '../Icons/HeartIcon';
+import CommentIcon from '../Icons/CommentIcon';
+import ReplyIcon from '../Icons/ReplyIcon';
 
 interface SocialPostCardProps {
     post: PostWithUser;

@@ -3,7 +3,7 @@
 import { FormEvent, useRef, useState } from 'react';
 import CustomButton from '@/components/Buttons/CustomButton';
 import css from '@/styles/components/posts/addPostModal.module.scss';
-import SvgClose from '@/components/Svg/SvgClose';
+import SvgClose from '@/components/Icons/SvgClose';
 import { postApi } from '@/api/post.api';
 import { apiUrl } from '@/lib/api';
 

@@ -1,0 +1,129 @@
+@use '../../../styles/variables';
+
+.documentCard {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        border-color: rgba(variables.$peach, 0.3);
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+
+        .typeIcon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: default; // Non-clickable
+            
+            // Default grey if no type match, though types should match
+            background-color: rgba(255, 255, 255, 0.05);
+
+            svg {
+                width: 24px;
+                height: 24px;
+                transition: color 0.3s ease;
+            }
+
+            // Specific Types
+            &.pdf {
+                background-color: rgba(231, 76, 60, 0.1); // Red tint
+                svg { color: #e74c3c; }
+            }
+            &.image {
+                background-color: rgba(52, 152, 219, 0.1); // Blue tint
+                svg { color: #3498db; }
+            }
+            &.doc {
+                background-color: rgba(46, 204, 113, 0.1); // Green tint
+                svg { color: #2ecc71; }
+            }
+        }
+
+
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+
+            button {
+                background: none;
+                border: none;
+                cursor: pointer;
+                padding: 5px;
+                color: var(--text-secondary);
+                transition: color 0.2s;
+
+                &:hover {
+                    color: variables.$peach;
+                }
+                
+                svg {
+                    transition: color 0.2s;
+                }
+            }
+        }
+    }
+
+    .title {
+        font-family: variables.$fontPrimary;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--text-primary);
+        margin-bottom: auto;
+        word-break: break-word;
+    }
+
+    .divider {
+        height: 1px;
+        background-color: rgba(255, 255, 255, 0.1);
+        margin: 1.5rem 0 1rem;
+        width: 100%;
+    }
+
+    .footer {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        row-gap: 0.5rem;
+        font-family: variables.$fontPrimary;
+        font-size: 0.75rem;
+
+        .label {
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .value {
+            text-align: right;
+            
+            &.author {
+                color: variables.$peach;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            &.date {
+                color: var(--text-primary);
+            }
+        }
+    }
+}

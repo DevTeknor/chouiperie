@@ -4,16 +4,15 @@
 .homePage {
     display: flex;
     flex-direction: column;
-    padding-top: 90px; // Account for fixed header
     > img {
         width: 100%;
         height: 50vh;
         object-fit: cover;
-        border-bottom: 3px solid variables.$dark-red;
+        border-bottom: 3px solid variables.$peach;
     }
     h2 {
         margin: 6vh 0 3vh 6%;
-        color: variables.$dark-red;
+        color: variables.$peach;
         // font-family: variables.$fontSecondary;
         font-size: 2.5rem;
     }

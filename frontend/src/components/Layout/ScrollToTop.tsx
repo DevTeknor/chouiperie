@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import css from '@/styles/components/assets/scrollToTop.module.scss';
-import SvgMoveToTop from '@/components/Svg/SvgMoveToTop';
+import css from '@/styles/components/layout/scrollToTop.module.scss';
+import SvgMoveToTop from '../Icons/SvgMoveToTop';
 
 export default function ScrollToTop() {
     const [isVisible, setIsVisible] = useState(false);

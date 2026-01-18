@@ -1,7 +1,10 @@
+
 import type { Metadata } from 'next';
 import '@/app/globals.scss';
 import { AuthProvider } from '@/context/AuthContext';
-import ScrollToTop from '@/components/Assets/ScrollToTop';
+import Header from '@/components/Layout/Header';
+import Footer from '@/components/Layout/Footer';
+import ScrollToTop from '@/components/Layout/ScrollToTop';
 import { ThemeProvider } from '@/context/ThemeContext';
 import ProtectedLayout from '@/components/ProtectedLayout';
 

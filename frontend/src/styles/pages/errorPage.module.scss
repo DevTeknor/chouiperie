@@ -3,18 +3,55 @@
 
 .errorPage {
     display: flex;
-    height: 100vh;
-    background-color: variables.$dark-red;
+    align-items: flex-start; // Start from top instead of center
+    justify-content: center;
+    min-height: 60vh; // Ensure decent height but relies on layout
+    padding-top: 8rem; // Moved down slightly
+    box-sizing: border-box;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    text-align: center;
+    font-family: variables.$fontPrimary;
+
     div {
         display: flex;
         flex-direction: column;
-        margin: 35vh auto;
+        gap: 1.5rem;
     }
-    h1,
-    p,
+
+    h1 {
+        font-size: 4rem; // Reduced from 8rem
+        margin: 0;
+        color: variables.$peach;
+        line-height: 1;
+        font-family: variables.$fontSecondary;
+    }
+
+    p {
+        font-size: 1.25rem;
+        margin: 0;
+        opacity: 0.8;
+    }
+
     a {
-        text-align: center;
-        margin: 2vh 0;
-        color: variables.$dark-white;
+        color: variables.$peach;
+        text-decoration: none;
+        font-weight: bold;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+
+        &:hover {
+            border-bottom-color: variables.$peach;
+            opacity: 0.8;
+        }
+    }
+
+    @include mixin.respond-to(mobile) {
+        h1 {
+            font-size: 3rem; // Reduced from 5rem
+        }
+        p {
+            font-size: 1rem;
+        }
     }
 }

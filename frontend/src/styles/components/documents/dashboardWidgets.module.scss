@@ -1,0 +1,162 @@
+@use '../../../styles/variables';
+@use '../../../styles/mixin';
+
+.widgetsContainer {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    width: 100%;
+
+    @include mixin.respond-to(mobile) {
+        flex-direction: column;
+    }
+}
+
+.uploadWidget {
+    flex: 2;
+    background-color: rgba(variables.$peach, 0.05); // Slight peach tint as per image? No, image is dark.
+    background-color: var(--card-bg);
+    border: 2px dashed rgba(variables.$peach, 0.5);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 250px;
+
+    &:hover {
+        background-color: rgba(variables.$peach, 0.05);
+        border-color: variables.$peach;
+    }
+
+    .iconCircle {
+        width: 64px;
+        height: 64px;
+        background-color: rgba(variables.$peach, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2rem;
+
+        svg {
+            width: 32px;
+            height: 32px;
+            color: variables.$peach;
+        }
+    }
+
+    h3 {
+        font-family: variables.$fontSecondary;
+        font-size: 1.5rem;
+        color: variables.$white;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        font-family: variables.$fontPrimary;
+    }
+
+    .formats {
+        color: variables.$peach;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        opacity: 0.8;
+    }
+}
+
+.searchWidget {
+    flex: 1;
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    h3 {
+        color: variables.$peach;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+        font-family: variables.$fontPrimary;
+        font-weight: 700;
+    }
+
+    .searchBox {
+        position: relative;
+        margin-bottom: auto; // Push stats to bottom
+
+        svg {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            width: 18px;
+            height: 18px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box; // Fix width overflow
+            background-color: #0f0f0f; // Matching the stats card bg
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px; // More rounded
+            padding: 16px 16px 16px 45px; // Slightly more padding
+            color: var(--text-primary);
+            font-family: variables.$fontPrimary;
+            font-size: 0.95rem;
+            
+            &::placeholder {
+                color: rgba(variables.$text-secondary-light, 0.5); 
+            }
+
+            &:focus {
+                outline: none;
+                border-color: variables.$peach;
+            }
+        }
+    }
+
+    .stats {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+
+        .statItem {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background-color: #0f0f0f; // Very dark bg for inner cards
+            padding: 1.5rem;
+            border-radius: 16px;
+            justify-content: center;
+
+            .number {
+                font-family: variables.$fontSecondary;
+                font-size: 1.8rem;
+                color: variables.$peach;
+                font-weight: 700;
+                line-height: 1;
+            }
+
+            .label {
+                font-size: 0.7rem;
+                color: var(--text-secondary);
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+        }
+    }
+}

@@ -3,12 +3,12 @@
 
 .footer {
     width: 100%; // Avoid horizontal scroll using 100% instead of 100vw
-    background: variables.$bg-dark-standard; // Use standard dark theme color
+    background: var(--bg-primary); // Use standard dark theme color
     color: rgba(255, 255, 255, 0.5);
     font-family: 'Nunito', sans-serif;
     position: relative;
     overflow: hidden;
-    margin-top: 8rem; // Separation from page content
+    margin-top: 0; // Removed large gap
     border-top: 1px solid rgba(255, 255, 255, 0.08); // Subtle top separator
 
     // Subtle dark texture/gradient overlay - REMOVED to show base color

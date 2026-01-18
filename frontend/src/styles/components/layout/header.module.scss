@@ -5,7 +5,8 @@
     width: 100%;
     height: 90px;
     padding: 0 3rem;
-    background: variables.$bg-dark-standard;
+    box-sizing: border-box; // Fix width overflow
+    background: var(--bg-primary);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -20,7 +21,7 @@
     transition: all 0.4s ease; // Smooth transition for opacity/background
 
     &.scrolled {
-        background: rgba(26, 26, 26, 0.85); // Lower opacity background
+        background: color-mix(in srgb, var(--bg-primary), transparent 50%); // More transparent
         backdrop-filter: blur(10px); // Glass effect
         height: 80px; // Optional: slightly smaller on scroll for elegance
         box-shadow: 0 4px 20px rgba(0,0,0,0.3); // Shadow for depth
@@ -43,6 +44,14 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
+    text-decoration: none; // Ensure no underline from Link
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        transform: scale(1.02); // Subtle zoom
+        opacity: 0.9;
+    }
 }
 
 .logoBox {
@@ -68,7 +77,7 @@
     justify-content: center;
 
     .mainTitle {
-        color: #ffffff;
+        color: var(--text-primary);
         font-family: 'Playfair Display', serif;
         font-size: 1.1rem;
         font-style: italic;
@@ -100,7 +109,8 @@
 
     a {
         text-decoration: none;
-        color: rgba(255, 255, 255, 0.6); // Grey
+        color: var(--text-primary); // Using text-primary
+        opacity: 0.6;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.12rem;
@@ -110,12 +120,13 @@
         transition: all 0.3s ease;
 
         &:hover {
-            color: #ffffff;
+            opacity: 1;
+            color: var(--text-primary);
         }
 
         &.active, &:hover {
            border-bottom-color: #E67E51;
-           color: #ffffff;
+           color: var(--text-primary);
         }
     }
 }
@@ -137,14 +148,16 @@
         background: none;
         border: none;
         cursor: pointer;
-        color: rgba(255, 255, 255, 0.6);
+        color: var(--text-primary);
+        opacity: 0.6;
         display: flex;
         align-items: center;
         justify-content: center;
         transition: color 0.3s;
 
         &:hover {
-            color: #ffffff;
+            opacity: 1;
+            color: var(--text-primary);
         }
         
         svg {
@@ -157,7 +170,35 @@
     .vSeparator {
         width: 1px;
         height: 40px;
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--text-primary);
+        opacity: 0.1;
+    }
+
+    .logoutBtn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-primary); // Warning/Error color for logout? Or standard text? User asked for "icone". Let's use text primary but maybe hover red?
+        opacity: 0.6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+
+        svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        &:hover {
+            opacity: 1;
+            color: variables.$peach; // Peach color
+
+            svg {
+                transform: translateX(4px); // Slide "out"
+            }
+        }
     }
 
     // User Profile Block
@@ -173,7 +214,7 @@
             flex-direction: column;
 
             .userName {
-                color: #ffffff;
+                color: var(--text-primary);
                 font-size: 0.8rem;
                 font-weight: 800; // Bold
                 text-transform: uppercase;
@@ -195,7 +236,8 @@
             width: 45px;
             height: 45px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.1); // Subtle circle border
+            border: 2px solid var(--text-primary); // Subtle circle border
+            opacity: 0.8;
             overflow: hidden; // For the image
             
             img {
@@ -214,7 +256,7 @@
                 height: 10px;
                 background-color: #7ec850; // Green status
                 border-radius: 50%;
-                border: 2px solid variables.$bg-dark-standard; // Cutout effect
+                border: 2px solid var(--bg-primary); // Cutout effect
             }
         }
     }

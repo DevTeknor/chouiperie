@@ -35,7 +35,7 @@
 .arrow {
     transition: transform 0.3s ease;
     font-size: 0.7rem;
-    color: variables.$text-secondary;
+    color: var(--text-secondary);
 }
 
 .open .arrow {
@@ -66,11 +66,11 @@
     padding: 12px 20px;
     cursor: pointer;
     transition: background 0.2s;
-    color: variables.$text-primary;
+    color: var(--text-primary);
 
     &:hover {
         background-color: rgba(variables.$peach, 0.1); // Hover couleur pêche très clair
-        color: variables.$dark-red;
+        color: variables.$peach;
         font-weight: 600;
     }
 

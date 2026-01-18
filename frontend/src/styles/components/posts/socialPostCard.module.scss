@@ -1,61 +1,67 @@
-@use '../../variables';
-@use '../../mixin';
+@use '../../../styles/variables';
 
 .socialCard {
-    background: white;
-    border: 1px solid #eee;
-    padding: 1rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
     cursor: pointer;
-    transition: background-color 0.2s;
 
     &:hover {
-        background-color: #fafafa;
+        transform: translateY(-2px);
     }
 
     .header {
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 0.5rem;
-        
+        margin-bottom: 1.5rem;
+
         .title {
-            font-size: 1.1rem;
+            font-family: variables.$fontSecondary;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
             font-weight: 700;
-            color: variables.$text-primary;
-            margin: 0 0 0.2rem 0;
         }
 
         .meta {
             display: flex;
             align-items: center;
-            font-size: 0.85rem;
-            color: variables.$text-secondary;
-            gap: 0.3rem;
+            font-family: variables.$fontPrimary;
+            font-size: 0.9rem;
+            gap: 0.5rem;
 
             .author {
-                font-weight: 600;
-                color: variables.$text-secondary; // Make author less prominent than title
+                color: variables.$peach;
+                font-weight: 700;
             }
-            
+
             .separator {
-                opacity: 0.6;
+                color: var(--text-secondary);
+                font-size: 0.5rem;
+            }
+
+            .date {
+                color: var(--text-secondary);
             }
         }
     }
 
     .content {
-        color: variables.$text-primary;
+        font-family: variables.$fontPrimary;
+        color: var(--text-primary);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        font-size: 1rem;
         white-space: pre-wrap;
-        margin-bottom: 1rem;
-        line-height: 1.5;
     }
 
     .actions {
         display: flex;
-        gap: 1.5rem;
-        border-top: 1px solid #f0f0f0;
-        padding-top: 0.5rem;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1rem;
+        gap: 2rem;
 
         .actionBtn {
             background: none;
@@ -64,86 +70,65 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: variables.$text-secondary;
+            font-family: variables.$fontPrimary;
             font-size: 0.9rem;
-            transition: color 0.2s, transform 0.1s;
+            color: var(--text-secondary);
+            transition: color 0.2s;
 
             .icon {
                 width: 20px;
                 height: 20px;
-                transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             }
 
             &:hover {
-                color: variables.$dark-red;
+                color: variables.$peach;
+            }
+
+            &.liked {
                 .icon {
-                    transform: scale(1.1);
+                    color: variables.$peach;
+                    fill: variables.$peach;
                 }
+                color: variables.$peach;
             }
+        }
 
-            &:active {
-                transform: scale(0.95);
-            }
+        .commentBtn {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
 
-            &.likeBtn {
-                &:hover {
-                    color: #e0245e;
-                }
-                
-                &.liked {
-                    color: #e0245e;
-                    .icon {
-                        animation: heartPulse 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                    }
-                }
-            }
-
-            &.commentBtn {
-                &:hover {
-                    color: #1da1f2;
-                }
-            }
-            
-            &.replyBtn {
-                &:hover {
-                    color: #17bf63;
-                }
-            }
+        .replyBtn {
+            margin-left: auto;
         }
     }
 
-    @keyframes heartPulse {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.3); }
-        100% { transform: scale(1); }
-    }
     .replySection {
-        margin-top: 1rem;
+        margin-top: 1.5rem;
         padding-top: 1rem;
-        border-top: 1px dashed #eee;
-        animation: fadeIn 0.3s ease;
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: default;
 
         .replyForm {
             display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
 
             .replyInput {
                 flex: 1;
-                padding: 0.5rem;
-                border: 1px solid #ddd;
+                background: rgba(0, 0, 0, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 8px;
+                padding: 0.8rem;
+                color: var(--text-primary);
+                font-family: variables.$fontPrimary;
                 resize: vertical;
                 min-height: 40px;
-                font-family: inherit;
 
                 &:focus {
-                    outline: 2px solid variables.$red;
+                    outline: none;
+                    border-color: variables.$peach;
                 }
             }
         }
@@ -151,9 +136,7 @@
         .repliesList {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            padding-left: 1rem;
-            border-left: 2px solid #f0f0f0;
+            gap: 1rem;
         }
     }
 }

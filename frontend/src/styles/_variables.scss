@@ -6,21 +6,15 @@ $grey: #c9c9c9;
 $black: #000000;
 
 $peach: #ff7e5f;
-$light-peach: #feb47b;
-$green: #7ec850;
-$beige: #ffecd1;
-$yellow: #ffd166;
+$text-primary-light: #333333; // Light mode text
+$text-secondary-light: #666666; // Light mode secondary
 
-$pink: #ff4386;
-$red: #ff4a54;
+$text-primary-dark: #f5f5f5; // Dark mode text (custom)
+$text-secondary-dark: #a0a0a0; // Dark mode secondary (custom)
 
-$dark-red: #7c012f;
-
-$text-primary: #333333;
-$text-secondary: #666666;
-
-// Global Dark Theme
-$bg-dark-standard: #1a1a1a; // Standard dark theme background (Dark Grey)
+// Backward compatibility (defaults to light mode)
+$text-primary: $text-primary-light;
+$text-secondary: $text-secondary-light;
 
 $fontPrimary: 'Nunito', sans-serif;
 $fontSecondary: 'Overlock', sans-serif;

@@ -52,7 +52,7 @@
 .loader, .endMessage {
     text-align: center;
     padding: 2rem;
-    color: variables.$text-secondary;
+    color: var(--text-secondary);
     font-family: variables.$fontSecondary;
     font-size: 1.2rem;
     width: 100%;

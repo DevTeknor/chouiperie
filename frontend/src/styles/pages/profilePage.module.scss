@@ -5,8 +5,8 @@
     display: flex;
     flex-direction: column;
     h2 {
-        margin: 10vh auto 3vh auto;
-        color: variables.$dark-red;
+        margin: 2rem auto 3vh auto;
+        color: variables.$peach;
         font-family: variables.$fontSecondary;
         font-size: 2.5rem;
     }
@@ -35,7 +35,7 @@
                 width: 30vh;
                 object-fit: cover;
                 border-radius: 50%;
-                border: 2px solid variables.$dark-red;
+                border: 2px solid variables.$peach;
             }
         }
         section:last-of-type div:first-of-type {

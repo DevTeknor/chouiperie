@@ -1,6 +1,6 @@
 'use client';
 
-import css from '@/styles/components/assets/footer.module.scss';
+import css from '@/styles/components/layout/footer.module.scss';
 import Link from 'next/link';
 
 export default function Footer() {

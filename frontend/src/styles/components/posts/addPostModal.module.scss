@@ -41,7 +41,7 @@
                 margin: 0;
                 font-family: variables.$fontSecondary;
                 font-size: 1.5rem;
-                color: variables.$text-primary;
+                color: var(--text-primary);
             }
 
             .closeBtn {
@@ -53,7 +53,7 @@
                 svg {
                     width: 24px;
                     height: 24px;
-                    fill: variables.$text-secondary;
+                    fill: var(--text-secondary);
                 }
             }
         }
@@ -70,7 +70,7 @@
 
                 label {
                     font-weight: bold;
-                    color: variables.$text-primary;
+                    color: var(--text-primary);
                     font-size: 0.9rem;
                 }
 
@@ -82,7 +82,7 @@
                     resize: vertical;
 
                     &:focus {
-                        outline: 2px solid variables.$red;
+                        outline: 2px solid var(--peach);
                     }
                 }
             }
@@ -95,12 +95,12 @@
                     width: 100%;
                     border-radius: 8px;
                     cursor: pointer;
-                    color: variables.$text-secondary;
+                    color: var(--text-secondary);
                     transition: all 0.2s;
 
                     &:hover {
                         background: #eee;
-                        border-color: variables.$text-secondary;
+                        border-color: var(--text-secondary);
                     }
                 }
 

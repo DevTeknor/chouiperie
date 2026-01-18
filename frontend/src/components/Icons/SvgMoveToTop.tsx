@@ -5,7 +5,7 @@ export default function SvgMoveToTop() {
             height="24px"
             viewBox="0 -960 960 960"
             width="24px"
-            fill="#7c012f"
+            fill="#ff7e5f"
         >
             <path d="m256-424-56-56 280-280 280 280-56 56-224-223-224 223Z" />
         </svg>

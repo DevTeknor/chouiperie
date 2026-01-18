@@ -1,14 +1,14 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import homeCss from '@/styles/pages/homePage.module.scss';
+import RecentPosts from '@/components/Posts/RecentPosts';
 
-export default function LandingPage() {
-    const router = useRouter();
-
-    useEffect(() => {
-        router.replace('/home');
-    }, [router]);
-
-    return null;
+export default function RootPage() {
+    return (
+        <main className={homeCss.homePage}>
+            <img src="/famille-view.jpg" alt="photo de famille" />
+            <h2>Dernierement...</h2>
+            <RecentPosts />
+        </main>
+    );
 }

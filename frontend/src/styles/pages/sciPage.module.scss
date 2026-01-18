@@ -1,16 +1,93 @@
 @use '../variables';
 @use '../mixin';
 
-.sciPage {
-    > div {
-        display: flex;
-        justify-content: space-between;
-        margin: 6vh auto 3vh;
-        width: 88%;
-        h2 {
-            color: variables.$dark-red;
-            font-family: variables.$fontSecondary;
-            font-size: 2.5rem;
+.sciPage { // Keeping same class name for compatibility with existing import if we don't change component name
+    background-color: #0f0f0f; // Deep black body bg override specifically for this page if needed, or rely on global .dark
+    min-height: 100vh;
+    padding-bottom: 5rem;
+    font-family: variables.$fontPrimary;
+    
+    // Fix layout gap
+    margin-top: -90px;
+    padding-top: 130px; // Doubled visible gap (20px -> 40px)
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+
+        @include mixin.respond-to(mobile) {
+            padding: 0 1rem;
+        }
+    }
+
+    .header {
+        text-align: center;
+        padding: 0 0 3rem;
+      
+        .logoIdentity {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+
+            .logoCircle {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                border: 1px solid rgba(variables.$peach, 0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                
+                span {
+                    font-family: variables.$fontSecondary;
+                    font-size: 1.8rem;
+                    color: variables.$peach;
+                    font-style: italic;
+                }
+            }
+
+            h1 {
+                font-family: variables.$fontSecondary; // Or specific "Vandières" font if different
+                font-size: 2.5rem;
+                color: var(--text-primary);
+                font-style: italic;
+                margin: 0;
+            }
+        }
+
+        .pageTitle {
+            font-family: variables.$fontPrimary;
+            color: variables.$peach;
+            font-size: 1.2rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+    }
+
+    .documentsGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); // 3 columns
+        gap: 2rem;
+
+        @include mixin.respond-to(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include mixin.respond-to(mobile) {
+            grid-template-columns: 1fr;
         }
     }
 }

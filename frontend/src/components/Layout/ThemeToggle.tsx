@@ -1,14 +1,14 @@
 'use client';
 
 import { useTheme } from '@/context/ThemeContext';
-import styles from '@/styles/components/assets/themeToggle.module.scss';
+import css from '@/styles/components/layout/themeToggle.module.scss';
 
 export default function ThemeToggle() {
     const { theme, toggleTheme } = useTheme();
 
     return (
         <div 
-            className={`${styles.switch} ${theme === 'dark' ? styles.dark : ''}`} 
+            className={`${css.switch} ${theme === 'dark' ? css.dark : ''}`} 
             onClick={toggleTheme}
             role="button"
             tabIndex={0}
@@ -21,8 +21,8 @@ export default function ThemeToggle() {
                 }
             }}
         >
-            <div className={styles.track}>
-                <span className={styles.iconSun}>
+            <div className={css.track}>
+                <span className={css.iconSun}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -35,13 +35,13 @@ export default function ThemeToggle() {
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
                 </span>
-                <span className={styles.iconMoon}>
+                <span className={css.iconMoon}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </span>
             </div>
-            <div className={styles.knob} />
+            <div className={css.knob} />
         </div>
     );
 }
