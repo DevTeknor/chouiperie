@@ -19,7 +19,10 @@ services:
     depends_on:
       - db
     volumes:
+      - ./backend:/app
+      - /app/node_modules
       - ./backend/uploads:/app/uploads
+    command: npm run dev
     networks:
       - chouiperie-network
 
@@ -31,6 +34,11 @@ services:
     restart: unless-stopped
     ports:
       - "3000:3000"
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+      - ./backend/src/types:/app/backend/src/types
+    command: npm run dev
     environment:
       - NEXT_PUBLIC_API_BASE_URL=http://localhost
     depends_on:

@@ -1,26 +1,37 @@
 @use '../../variables';
 
 .filterBar {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    // Search augmente de 10% (45 -> 55)
+    // Selects diminuent de 5% chacun (27.5 -> 22.5)
+    grid-template-columns: 55fr 22.5fr 22.5fr;
     gap: 1.5rem;
     align-items: flex-end; 
-    background: rgba(variables.$white, 0.8);
-    backdrop-filter: blur(10px);
+    
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+    
+    // Harmonisation avec SocialPostCard / Theme global
+    background-color: var(--card-bg);
+    border-radius: 12px; 
     padding: 1.5rem;
-    border-radius: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    margin-bottom: 2rem;
-    border: 1px solid rgba(variables.$grey, 0.2);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 4rem; // Espacement augmenté
+    border: none; // Retrait de la bordure spécifique
     
     // Correction Z-Index : Crée un contexte d'empilement supérieur à la grille d'images
     position: relative;
     z-index: 50; 
 
+    // Helper pour custom button alignement si besoin
+    transition: transform 0.2s;
+
     .searchGroup, .selectGroup {
         display: flex;
         flex-direction: column;
         gap: 8px;
+        min-width: 0; // Important pour grid : empêche l'overflow
         
         label {
             font-size: 0.85rem;
@@ -29,53 +40,32 @@
             margin-left: 5px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-family: variables.$fontPrimary;
         }
     }
 
     .searchGroup {
-        flex: 45; 
-        min-width: 250px;
-        
-        // Ajout d'une séparation visuelle claire pour "dissocier"
-        border-right: 1px solid rgba(variables.$grey, 0.3);
-        padding-right: 1.5rem;
-        margin-right: 0.5rem; // Petit espacement supplémentaire avec la bordure
-
-        @media (max-width: 768px) {
-             border-right: none;
-             padding-right: 0;
-             margin-right: 0;
-             border-bottom: 1px solid rgba(variables.$grey, 0.3);
-             padding-bottom: 1.5rem;
-        }
-        
         input {
-            width: 100%;
+            width: 92%;
             padding: 12px 20px;
-            border-radius: 12px; 
-            border: 1px solid variables.$grey;
+            border-radius: 12px; // Harmonisé avec CustomSelect (12px)
+            border: 1px solid rgba(255, 255, 255, 0.1); // Bordure subtile style SocialPostCard
             font-family: variables.$fontPrimary;
             font-size: 1rem;
-            transition: all 0.3s ease;
-            background-color: variables.$white; 
+            transition: all 0.2s ease;
+            background-color: rgba(0, 0, 0, 0.2); // Fond sombre spécifié
+            color: var(--text-primary);
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
 
             &:focus {
                 outline: none;
                 border-color: variables.$peach;
-                box-shadow: 0 0 0 4px rgba(variables.$peach, 0.1);
+                box-shadow: 0 0 0 3px rgba(variables.$peach, 0.1);
             }
 
             &::placeholder {
                 color: rgba(variables.$text-secondary, 0.5);
             }
         }
-    }
-
-    .selectGroup {
-        flex: 25; // Ratio 25
-        min-width: 150px;
-        // label style is handled above by shared block
-        // Le reste est géré par CustomSelect
     }
 }

@@ -70,7 +70,7 @@ export default function AddPostModal({ onPostCreated }: Props) {
 
                 if (!res.ok) throw new Error('Failed to upload images');
                 const data = await res.json();
-                imageIds = data.items.map((item: any) => item.image_id);
+                imageIds = data.items.map((item: any) => Number(item.imageId));
             }
 
             // 2. Create Post

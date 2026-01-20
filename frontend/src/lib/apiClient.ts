@@ -21,10 +21,14 @@ function addRefreshSubscriber(cb: (success: boolean) => void) {
  */
 export const fetchWithAuth = async (url: string, options: FetchOptions = {}): Promise<Response> => {
     // Ensure credentials are included (for cookies)
+    // Check if body is FormData to avoid overwriting Content-Type
+    const isFormData = options.body instanceof FormData;
+
     const defaultOptions: FetchOptions = {
         credentials: 'include',
         headers: {
-            'Content-Type': 'application/json',
+            // Only set Content-Type to JSON if NOT FormData
+            ...(!isFormData && { 'Content-Type': 'application/json' }),
             ...options.headers,
         },
     };
