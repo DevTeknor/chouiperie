@@ -6,6 +6,7 @@ import css from '@/styles/components/posts/addPostModal.module.scss';
 import SvgClose from '@/components/Icons/SvgClose';
 import { postApi } from '@/api/post.api';
 import { apiUrl } from '@/lib/api';
+import { fetchWithAuth } from '@/lib/apiClient';
 
 interface Props {
     onPostCreated?: () => void;
@@ -62,9 +63,8 @@ export default function AddPostModal({ onPostCreated }: Props) {
                 const meta = files.map(() => ({ description: '', tags: [] }));
                 form.append('meta', JSON.stringify(meta));
 
-                const res = await fetch(apiUrl('/api/images/upload'), {
+                const res = await fetchWithAuth(apiUrl('/api/images/upload'), {
                     method: 'POST',
-                    credentials: 'include',
                     body: form,
                 });
 

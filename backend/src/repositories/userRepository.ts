@@ -41,6 +41,27 @@ export async function getUserById(userId: number): Promise<User | null> {
     }
 }
 
+export async function getPublicProfileById(userId: number): Promise<Omit<User, 'password'> | null> {
+    const query = `
+    SELECT u.user_id, u.firstname, u.lastname, u.email, r.name AS role, r.role_id, r.level
+    FROM users u
+    JOIN roles r ON u.role_id = r.role_id
+    WHERE u.user_id = ?
+  `;
+
+    try {
+        const [result] = await db.query<User[]>(query, [userId]);
+        if (result.length === 0) {
+            return null;
+        }
+        const { password, ...userWithoutPassword } = result[0];
+        return userWithoutPassword;
+    } catch (error) {
+        console.error('Erreur getPublicProfileById:', error);
+        throw error;
+    }
+}
+
 export async function getAllUsers(): Promise<User[]> {
     const query = `
     SELECT u.user_id, u.firstname, u.lastname, u.email, r.name AS role, r.role_id, r.level

@@ -1,0 +1,32 @@
+services:
+  backend:
+    # Overwrite the command to run in dev mode
+    command: npm run dev
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    # Mount the local directory to the container for hot-reloading
+    volumes:
+      - ./backend:/app
+      - ./backend/uploads:/app/uploads
+      # Keep node_modules from the container, don't overwrite with local (empty) node_modules if they differ
+      - /app/node_modules
+
+  frontend:
+    # Overwrite the command to run in dev mode
+    command: npm run dev
+    environment:
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - NODE_OPTIONS=--max-old-space-size=4096
+      - TURBOPACK=0
+    # Mount the local directory
+    volumes:
+      - ./frontend:/app/frontend
+      # Keep node_modules
+      - /app/frontend/node_modules
+      # Keep .next build folder ? specific for nextjs
+      - /app/frontend/.next
+      # Mount shared types so frontend sees backend changes
+      - ./backend/src/types:/app/backend/src/types
+
+  # DB and Caddy remain as defined in the main docker-compose.yml

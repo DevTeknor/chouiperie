@@ -32,6 +32,7 @@ export default function RootLayout({
                         </ProtectedLayout>
                     </AuthProvider>
                 </ThemeProvider>
+                <div id="modal-root" />
             </body>
         </html>
     );

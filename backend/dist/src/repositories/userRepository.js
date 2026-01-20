@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getUserByEmail = getUserByEmail;
 exports.getUserById = getUserById;
+exports.getPublicProfileById = getPublicProfileById;
 exports.getAllUsers = getAllUsers;
 exports.createUser = createUser;
 exports.updateUserById = updateUserById;
@@ -45,6 +46,26 @@ async function getUserById(userId) {
     }
     catch (error) {
         console.error('Erreur getUserById:', error);
+        throw error;
+    }
+}
+async function getPublicProfileById(userId) {
+    const query = `
+    SELECT u.user_id, u.firstname, u.lastname, u.email, r.name AS role, r.role_id, r.level
+    FROM users u
+    JOIN roles r ON u.role_id = r.role_id
+    WHERE u.user_id = ?
+  `;
+    try {
+        const [result] = await db_1.default.query(query, [userId]);
+        if (result.length === 0) {
+            return null;
+        }
+        const { password, ...userWithoutPassword } = result[0];
+        return userWithoutPassword;
+    }
+    catch (error) {
+        console.error('Erreur getPublicProfileById:', error);
         throw error;
     }
 }

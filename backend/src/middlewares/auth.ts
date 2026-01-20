@@ -29,7 +29,9 @@ export function authenticateToken(
 
     jwt.verify(token, ACCESS_TOKEN_SECRET, (err: any, user: any) => {
         if (err) {
-            res.sendStatus(403);
+            console.error('[Auth] JWT Verify Error:', err.message);
+            // Return 401 so client can try to refresh token
+            res.status(401).json({ error: 'Token invalide ou expiré' });
             return;
         }
         req.user = user;

@@ -60,11 +60,17 @@ export const getRecentImages = async (req: Request, res: Response) => {
     try {
         const offset = parseInt(req.query.offset as string || '0', 10);
         const limit = parseInt(req.query.limit as string || '12', 10);
-        const year = req.query.year ? parseInt(req.query.year as string, 10) : null;
-        const month = req.query.month ? parseInt(req.query.month as string, 10) : null;
-        const search = req.query.search
-            ? String(req.query.search).trim().toLowerCase()
-            : '';
+        const safeSearch = req.query.search;
+        const search = typeof safeSearch === 'string' ? safeSearch.trim().toLowerCase() : '';
+
+        const safeYear = req.query.year;
+        const year = typeof safeYear === 'string' ? parseInt(safeYear, 10) : null;
+
+        const safeMonth = req.query.month;
+        const month = typeof safeMonth === 'string' ? parseInt(safeMonth, 10) : null;
+        const user = req.user as User;
+        const currentUserId = user ? user.user_id : 0;
+
         const images = await imageService.getRecentImages(
             Number.isNaN(limit) ? 12 : limit,
             Number.isNaN(offset) ? 0 : offset,
@@ -72,11 +78,29 @@ export const getRecentImages = async (req: Request, res: Response) => {
                 search,
                 year: Number.isNaN(year) ? null : year,
                 month: Number.isNaN(month) ? null : month,
-            }
+            },
+            currentUserId
         );
         res.status(200).json(images);
-    } catch (err) {
+    } catch (err: any) {
         console.error('Erreur controller getRecentImages:', err);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+};
+
+export const toggleReaction = async (req: Request, res: Response) => {
+    try {
+        const imageId = parseInt(String(req.params.id), 10);
+        const { reaction } = req.body;
+        const user = req.user as User;
+
+        if (!reaction) return res.status(400).json({ error: 'Reaction manquante' });
+        if (!user || !user.user_id) return res.status(401).json({ error: 'Unauthorized' });
+
+        await imageService.toggleReaction(user.user_id, imageId, reaction);
+        res.status(200).json({ success: true });
+    } catch (err: any) {
+        console.error('Erreur controller toggleReaction:', err);
         res.status(500).json({ error: 'Erreur serveur' });
     }
 };

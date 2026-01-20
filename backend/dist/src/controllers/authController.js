@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.logout = exports.forgotPassword = exports.login = void 0;
+exports.logout = exports.refresh = exports.resetPassword = exports.forgotPassword = exports.login = void 0;
 const authService = __importStar(require("../services/authService"));
 const isProd = process.env.NODE_ENV === 'production';
 const cookieBaseOptions = {
@@ -42,16 +42,16 @@ const cookieBaseOptions = {
     sameSite: 'lax',
 };
 const login = async (req, res) => {
-    const { email, password } = req.body;
+    const { email, password, rememberMe } = req.body;
     try {
-        const { accessToken, refreshToken } = await authService.login(email, password);
+        const { accessToken, refreshToken, refreshTokenMaxAge } = await authService.login(email, password, rememberMe);
         res.cookie('accessToken', accessToken, {
             ...cookieBaseOptions,
             maxAge: 30 * 60000, // 30 min
         });
         res.cookie('refreshToken', refreshToken, {
             ...cookieBaseOptions,
-            maxAge: 24 * 60 * 60 * 1000, // 1 jour
+            maxAge: refreshTokenMaxAge,
         });
         return res.json({ message: 'Connexion réussie' });
     }
@@ -77,6 +77,42 @@ const forgotPassword = async (req, res) => {
     }
 };
 exports.forgotPassword = forgotPassword;
+const resetPassword = async (req, res) => {
+    const { token, password } = req.body;
+    if (!token || !password) {
+        return res.status(400).json({ error: 'Token et mot de passe requis' });
+    }
+    try {
+        await authService.resetPassword(token, password);
+        return res.json({ message: 'Mot de passe réinitialisé avec succès' });
+    }
+    catch (err) {
+        console.error('Erreur resetPassword :', err);
+        return res.status(400).json({ error: err.message });
+    }
+};
+exports.resetPassword = resetPassword;
+const refresh = async (req, res) => {
+    const refreshToken = req.cookies.refreshToken;
+    if (!refreshToken) {
+        return res.status(401).json({ error: 'Refresh token manquant' });
+    }
+    try {
+        const { accessToken } = await authService.refreshAccessToken(refreshToken);
+        res.cookie('accessToken', accessToken, {
+            ...cookieBaseOptions,
+            maxAge: 30 * 60000, // 30 min
+        });
+        return res.json({ message: 'Token rafraîchi' });
+    }
+    catch (err) {
+        // Clear cookies if refresh fails (security)
+        res.clearCookie('accessToken', cookieBaseOptions);
+        res.clearCookie('refreshToken', cookieBaseOptions);
+        return res.status(403).json({ error: 'Session expirée, veuillez vous reconnecter' });
+    }
+};
+exports.refresh = refresh;
 const logout = (req, res) => {
     res.clearCookie('accessToken', cookieBaseOptions);
     res.clearCookie('refreshToken', cookieBaseOptions);

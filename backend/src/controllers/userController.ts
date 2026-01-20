@@ -157,3 +157,30 @@ export const deleteUserById = async (req: Request, res: Response): Promise<any> 
         res.status(500).json({ error: 'Erreur serveur' });
     }
 };
+
+export const getProfile = async (req: Request, res: Response): Promise<any> => {
+    const userId = Number(req.params.id);
+    const currentUser = req.user as any;
+    const currentUserId = currentUser?.user_id || 0;
+
+    if (!userId) {
+        return res.status(400).json({ error: 'ID utilisateur invalide' });
+    }
+
+    try {
+        const userProfile = await userService.getPublicProfileById(userId);
+        if (!userProfile) {
+            return res.status(404).json({ error: 'Utilisateur non trouvé' });
+        }
+
+        const posts = await import('../services/postService').then(s => s.getPostsByUserId(userId, currentUserId));
+
+        res.json({
+            user: userProfile,
+            posts
+        });
+    } catch (error) {
+        console.error('Erreur getProfile:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+};

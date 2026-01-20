@@ -36,7 +36,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.deleteUserById = exports.updateUserById = exports.createUser = exports.getAllUsers = exports.getUserById = exports.getUserByEmail = exports.needsRehash = exports.verifyPassword = exports.hashPassword = void 0;
+exports.deleteUserById = exports.updateUserById = exports.createUser = exports.getAllUsers = exports.getPublicProfileById = exports.getUserById = exports.getUserByEmail = exports.needsRehash = exports.verifyPassword = exports.hashPassword = void 0;
 const userRepository = __importStar(require("../repositories/userRepository"));
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const argon2 = __importStar(require("argon2"));
@@ -93,6 +93,10 @@ const getUserById = async (userId) => {
     return await userRepository.getUserById(userId);
 };
 exports.getUserById = getUserById;
+const getPublicProfileById = async (userId) => {
+    return await userRepository.getPublicProfileById(userId);
+};
+exports.getPublicProfileById = getPublicProfileById;
 const getAllUsers = async () => {
     return await userRepository.getAllUsers();
 };

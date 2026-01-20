@@ -14,5 +14,5 @@ export default function ProfileLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    return <ProtectedLayout>{children}</ProtectedLayout>;
+    return <>{children}</>;
 }

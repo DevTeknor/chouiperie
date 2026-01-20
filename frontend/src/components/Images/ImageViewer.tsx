@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import css from '@/styles/components/images/imageViewer.module.scss';
 
-import { ImageWithTags } from '@/api/image.api';
+import { imageApi, ImageWithTags } from '@/api/image.api';
 
 interface Props {
     images: ImageWithTags[];
@@ -13,31 +14,29 @@ interface Props {
 
 export default function ImageViewer({ images, startIndex, onClose }: Props) {
     const [index, setIndex] = useState(startIndex);
-
+    const [mounted, setMounted] = useState(false);
+    
     useEffect(() => {
+        setMounted(true);
         const handleKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') onClose();
             if (e.key === 'ArrowRight') goNext();
             if (e.key === 'ArrowLeft') goPrev();
         };
 
-        // Disable body scroll
         document.body.style.overflow = 'hidden';
-        
         window.addEventListener('keydown', handleKey);
         
         return () => {
             window.removeEventListener('keydown', handleKey);
-            // Re-enable body scroll
             document.body.style.overflow = '';
         };
     }, [index]);
 
+    const current = images[index];
+
     const [showInfo, setShowInfo] = useState(true);
 
-    // Reset l'expansion quand on change d'image (ou pas ? l'état du panneau est peut être persistant ?)
-    // On va laisser persistent pour confort utilisateur
-    
     const goPrev = () => {
         setIndex((i) => (i === 0 ? images.length - 1 : i - 1));
     };
@@ -46,8 +45,8 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
         setIndex((i) => (i + 1) % images.length);
     };
 
-    const current = images[index];
     if (!current) return null;
+    if (!mounted) return null;
 
     const dateStr = current.uploaded_at
         ? new Date(current.uploaded_at).toLocaleDateString('fr-FR', {
@@ -56,18 +55,21 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
               day: 'numeric',
           })
         : '';
-
-    // TEMPLATE POUR TEST
-    const longDescTemplate = "Voici une description longue pour tester l'affichage : Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.\n\nSuspendisse potenti. Cras mollis, sem id tincidunt vehicula, diam odio fermentum felis, eu tempor purus ligula eget lacus.";
     
-    const descriptionContent = longDescTemplate;
+    const getFilename = (url: string) => {
+        if (!url) return 'Image';
+        return url.split('/').pop() || 'Image';
+    };
 
-    return (
+    const displayTitle = current.title || getFilename(current.image_url);
+    const descriptionContent = current.description || '';
+
+    const modalContent = (
         <div className={css.overlay}>
              <div className={css.backdrop} onClick={onClose} />
             
-             <div className={css.mainContainer}>
-                <div className={css.imageZone} onClick={onClose}>
+            <div className={css.mainContainer}>
+                <div className={css.imageZone} onClick={() => { onClose(); }}>
                     <button className={css.closeBtn} onClick={onClose} aria-label="Fermer">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18" />
@@ -85,7 +87,7 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
 
                     <img 
                         src={current.image_url} 
-                        alt={current.description || ''} 
+                        alt={current.title || current.description || ''} 
                         key={current.image_url} 
                         onClick={(e) => { e.stopPropagation(); }}
                     />
@@ -115,12 +117,37 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
 
                 <div className={`${css.sidePanel} ${showInfo ? css.open : ''}`}>
                     <div className={css.panelContent}>
-                        <h3>{current.description || 'Sans titre'}</h3>
+                        <h3>{displayTitle}</h3>
 
-                        <div className={css.desc}>
-                            {descriptionContent}
-                        </div>
+                        {current.tags && current.tags.length > 0 && (
+                            <div className={css.tagsContainer}>
+                                {(() => {
+                                    const months = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+                                    const getPriority = (tag: string) => {
+                                        if (/^\d{4}$/.test(tag)) return 0; // Année
+                                        if (months.includes(tag)) return 1; // Mois
+                                        return 2; // Autre
+                                    };
 
+                                    const sortedTags = [...current.tags].sort((a, b) => {
+                                        const pa = getPriority(a);
+                                        const pb = getPriority(b);
+                                        return pa - pb;
+                                    });
+
+                                    return sortedTags.map(tag => (
+                                        <span key={tag} className={css.tagChip}>{tag}</span>
+                                    ));
+                                })()}
+                            </div>
+                        )}
+
+                        {descriptionContent && (
+                            <div className={css.desc}>
+                                {descriptionContent}
+                            </div>
+                        )}
+                        
                         <div className={css.panelFooter}>
                             <button 
                                 className={css.hideInfoBtn}
@@ -130,9 +157,7 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
                             </button>
 
                             <p className={css.meta}>
-                                {dateStr}
-                                {dateStr && current.tags && current.tags.length > 0 && ' • '}
-                                {current.tags?.map(t => `#${t}`).join(' ')}
+                                {dateStr ? `Publiée le ${dateStr}` : ''}
                             </p>
                         </div>
                     </div>
@@ -151,4 +176,7 @@ export default function ImageViewer({ images, startIndex, onClose }: Props) {
         </div>
     </div>
     );
+
+    const container = document.getElementById('modal-root') || document.body;
+    return createPortal(modalContent, container);
 }

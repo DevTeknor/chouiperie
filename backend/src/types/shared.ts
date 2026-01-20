@@ -52,11 +52,14 @@ export interface Event {
 
 export interface ImageEntity {
     image_id: number;
+    title: string | null;
     image_url: string;
     post_id: number | null;
     description: string | null;
     uploaded_at: string | Date;
     user_id: number;
+    reactions?: { [key: string]: number };
+    my_reaction?: string | null;
 }
 
 export interface Poll {

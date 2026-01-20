@@ -16,10 +16,11 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 );
 
 import authRoutes from './routes/auth';
-import userRoutes from './routes/users';
-import imageRoutes from './routes/images';
 import postRoutes from './routes/posts';
+import imageRoutes from './routes/images';
+import userRoutes from './routes/users';
 import agRoutes from './routes/ag';
+import notificationRoutes from './routes/notifications';
 import authenticateToken from './middlewares/auth';
 import { errorHandler } from './middlewares/errorHandler';
 import { User } from './types';
@@ -27,23 +28,6 @@ import { User } from './types';
 const app: Express = express();
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
-
-// Derrière un reverse proxy (Nginx/Traefik/Caddy) pour HTTPS
-app.set('trust proxy', 1);
-
-// Sécurité HTTP (Helmet)
-app.use(helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" }, // Autoriser le chargement des images
-}));
-
-// Rate Limiting (100 requêtes / 15min par IP)
-const limiter = rateLimit({
-    windowMs: 15 * 60 * 1000, 
-    max: 100,
-    standardHeaders: true, 
-    legacyHeaders: false,
-});
-app.use('/api', limiter); 
 
 // Liste des origines autorisées (front en dev + LAN + public), surchargée via env
 const envOrigins = process.env.FRONTEND_ORIGINS
@@ -59,7 +43,7 @@ const allowedOrigins =
               'https://90.90.109.18',
           ];
 
-// CORS global
+// CORS global - Must be first!
 app.use(
     cors({
         origin: allowedOrigins,
@@ -67,7 +51,25 @@ app.use(
     })
 );
 
-app.use(express.json());
+// Derrière un reverse proxy (Nginx/Traefik/Caddy) pour HTTPS
+app.set('trust proxy', 1);
+
+// Sécurité HTTP (Helmet)
+app.use(helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" }, // Autoriser le chargement des images
+}));
+
+// Rate Limiting (100 requêtes / 15min par IP -> Passé à 5000 pour dev)
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, 
+    max: 5000,
+    standardHeaders: true, 
+    legacyHeaders: false,
+});
+app.use('/api', limiter); 
+
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(cookieParser());
 
 // Logging Middleware
@@ -90,7 +92,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/images', imageRoutes);
 app.use('/api/posts', postRoutes);
+import statsRoutes from './routes/statsRoutes';
+// ...
 app.use('/api/ag', agRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/stats', statsRoutes);
 
 app.get('/home', authenticateToken, (req: Request, res: Response) => {
      // authenticateToken adds user to req

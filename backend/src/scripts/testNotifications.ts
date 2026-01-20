@@ -1,0 +1,34 @@
+
+import db from '../db';
+
+async function test() {
+    console.log('Testing Notification Query...');
+    const userId = 1; // Assuming user 1 exists
+
+    const query = `
+        SELECT 
+            n.*,
+            u.firstname as actor_firstname,
+            u.lastname as actor_lastname,
+            p.title as post_title
+        FROM notifications n
+        JOIN users u ON n.actor_id = u.user_id
+        LEFT JOIN posts p ON n.reference_id = p.post_id
+        WHERE n.user_id = ?
+        ORDER BY n.created_at DESC
+        LIMIT 50
+    `;
+
+    try {
+        const [rows] = await db.query<any[]>(query, [userId]);
+        console.log('Query Success!');
+        console.log('Result count:', rows.length);
+        console.log('First row:', rows[0]);
+        process.exit(0);
+    } catch (error) {
+        console.error('Query Failed:', error);
+        process.exit(1);
+    }
+}
+
+test();

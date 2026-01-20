@@ -39,5 +39,11 @@ export const imageApi = {
         
         // Actually, let's create a specialized call or update client.
         // If body is FormData, don't set Content-Type.
+    },
+    toggleReaction: async (imageId: number, reaction: string): Promise<void> => {
+        return apiClient(`/api/images/${imageId}/react`, {
+            method: 'POST',
+            json: { reaction },
+        });
     }
 };

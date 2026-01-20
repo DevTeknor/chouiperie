@@ -54,8 +54,8 @@ export async function getImageById(imageId: number): Promise<ImageEntity | null>
 export async function getRecentImages(limit = 12, offset = 0, filters: any = {}): Promise<any[]> {
     const { search, year, month } = filters;
 
-    const where = [];
-    const params = [];
+    const where: string[] = [];
+    const params: any[] = [];
 
     if (year) {
         where.push('YEAR(i.uploaded_at) = ?');
@@ -78,16 +78,19 @@ export async function getRecentImages(limit = 12, offset = 0, filters: any = {})
     const sql = `
     SELECT 
         i.image_id, 
+        i.title,
         i.image_url, 
         i.description, 
         i.uploaded_at,
         i.user_id,
-        GROUP_CONCAT(DISTINCT it.name) AS tags
+        GROUP_CONCAT(DISTINCT it.name) AS tags,
+        GROUP_CONCAT(DISTINCT CONCAT(ir.reaction, ':', ir.user_id)) AS all_reactions
     FROM images i
     LEFT JOIN image_tags t ON t.image_id = i.image_id
     LEFT JOIN tags it ON it.tag_id = t.tag_id
+    LEFT JOIN image_reactions ir ON ir.image_id = i.image_id
     ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
-    GROUP BY i.image_id, i.image_url, i.description, i.uploaded_at, i.user_id
+    GROUP BY i.image_id, i.title, i.image_url, i.description, i.uploaded_at, i.user_id
     ${searchClause}
     ORDER BY i.uploaded_at DESC, i.image_id DESC
     LIMIT ? OFFSET ?`;
@@ -110,4 +113,35 @@ export async function linkImagesToPost(imageIds: number[], postId: number): Prom
         `UPDATE images SET post_id = ? WHERE image_id IN (${placeholders})`,
         [postId, ...imageIds]
     );
+}
+
+export async function toggleReaction(userId: number, imageId: number, reaction: string): Promise<void> {
+    // Check existing
+    const [existing] = await db.query<any[]>(
+        'SELECT reaction FROM image_reactions WHERE user_id = ? AND image_id = ?',
+        [userId, imageId]
+    );
+
+    if (existing.length > 0) {
+        const current = existing[0].reaction;
+        if (current === reaction) {
+            // Toggle off (remove)
+            await db.query(
+                'DELETE FROM image_reactions WHERE user_id = ? AND image_id = ?',
+                [userId, imageId]
+            );
+        } else {
+            // Update to new reaction
+            await db.query(
+                'UPDATE image_reactions SET reaction = ? WHERE user_id = ? AND image_id = ?',
+                [reaction, userId, imageId]
+            );
+        }
+    } else {
+        // Insert new
+        await db.query(
+            'INSERT INTO image_reactions (user_id, image_id, reaction) VALUES (?, ?, ?)',
+            [userId, imageId, reaction]
+        );
+    }
 }

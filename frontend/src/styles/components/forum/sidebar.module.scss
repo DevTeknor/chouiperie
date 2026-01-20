@@ -1,0 +1,99 @@
+@use '../../../styles/variables';
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+.widget {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    .title {
+        font-family: variables.$fontSecondary;
+        font-size: 1.2rem;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 0.5rem;
+    }
+
+    .content {
+        font-family: variables.$fontPrimary;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+}
+
+.searchWrapper {
+    position: relative;
+    width: 100%;
+    
+    input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        padding-right: 2.5rem;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: var(--text-primary);
+        font-family: variables.$fontPrimary;
+        box-sizing: border-box; /* Fix overflow */
+        
+        &:focus {
+            outline: none;
+            border-color: variables.$peach;
+        }
+    }
+
+    .searchIcon {
+        position: absolute;
+        right: 0.8rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        pointer-events: none;
+        display: flex; /* Ensure centering works well for the icon wrapper */
+    }
+}
+
+.tagList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .tag {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            background: rgba(variables.$peach, 0.2);
+            color: variables.$peach;
+        }
+    }
+}
+
+.statItem {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    span:last-child {
+        color: variables.$peach;
+        font-weight: bold;
+    }
+}

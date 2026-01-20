@@ -12,6 +12,9 @@ router.get('/me', authenticateToken, usersController.getCurrentUser);
 // GET /api/users/all
 router.get('/all', authenticateToken, usersController.getAllUsers);
 
+// GET /api/users/:id/profile
+router.get('/:id/profile', authenticateToken, usersController.getProfile);
+
 // GET /api/users/:id
 router.get('/:id', authenticateToken, usersController.getUserById);
 

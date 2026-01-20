@@ -18,29 +18,16 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
 // Note: .env files are at root. __dirname is src. So ..
 );
 const auth_1 = __importDefault(require("./routes/auth"));
-const users_1 = __importDefault(require("./routes/users"));
-const images_1 = __importDefault(require("./routes/images"));
 const posts_1 = __importDefault(require("./routes/posts"));
+const images_1 = __importDefault(require("./routes/images"));
+const users_1 = __importDefault(require("./routes/users"));
 const ag_1 = __importDefault(require("./routes/ag"));
+const notifications_1 = __importDefault(require("./routes/notifications"));
 const auth_2 = __importDefault(require("./middlewares/auth"));
 const errorHandler_1 = require("./middlewares/errorHandler");
 const app = (0, express_1.default)();
 const PORT = process.env.PORT || 5000;
 const HOST = '0.0.0.0';
-// Derrière un reverse proxy (Nginx/Traefik/Caddy) pour HTTPS
-app.set('trust proxy', 1);
-// Sécurité HTTP (Helmet)
-app.use((0, helmet_1.default)({
-    crossOriginResourcePolicy: { policy: "cross-origin" }, // Autoriser le chargement des images
-}));
-// Rate Limiting (100 requêtes / 15min par IP)
-const limiter = (0, express_rate_limit_1.default)({
-    windowMs: 15 * 60 * 1000,
-    max: 100,
-    standardHeaders: true,
-    legacyHeaders: false,
-});
-app.use('/api', limiter);
 // Liste des origines autorisées (front en dev + LAN + public), surchargée via env
 const envOrigins = process.env.FRONTEND_ORIGINS
     ? process.env.FRONTEND_ORIGINS.split(',').map((o) => o.trim())
@@ -53,11 +40,25 @@ const allowedOrigins = envOrigins.length > 0
         'http://90.90.109.18:3000',
         'https://90.90.109.18',
     ];
-// CORS global
+// CORS global - Must be first!
 app.use((0, cors_1.default)({
     origin: allowedOrigins,
     credentials: true,
 }));
+// Derrière un reverse proxy (Nginx/Traefik/Caddy) pour HTTPS
+app.set('trust proxy', 1);
+// Sécurité HTTP (Helmet)
+app.use((0, helmet_1.default)({
+    crossOriginResourcePolicy: { policy: "cross-origin" }, // Autoriser le chargement des images
+}));
+// Rate Limiting (100 requêtes / 15min par IP -> Passé à 5000 pour dev)
+const limiter = (0, express_rate_limit_1.default)({
+    windowMs: 15 * 60 * 1000,
+    max: 5000,
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+app.use('/api', limiter);
 app.use(express_1.default.json());
 app.use((0, cookie_parser_1.default)());
 // Logging Middleware
@@ -75,6 +76,7 @@ app.use('/api/users', users_1.default);
 app.use('/api/images', images_1.default);
 app.use('/api/posts', posts_1.default);
 app.use('/api/ag', ag_1.default);
+app.use('/api/notifications', notifications_1.default);
 app.get('/home', auth_2.default, (req, res) => {
     // authenticateToken adds user to req
     const user = req.user;

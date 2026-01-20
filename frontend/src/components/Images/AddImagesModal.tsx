@@ -6,6 +6,7 @@ import CustomButton from '@/components/Buttons/CustomButton';
 import css from '@/styles/components/images/addImagesModal.module.scss';
 import SvgClose from '@/components/Icons/SvgClose';
 import { apiUrl } from '@/lib/api';
+import { fetchWithAuth } from '@/lib/apiClient';
 
 interface UploadedItem {
     imageId: number;
@@ -53,9 +54,8 @@ export default function AddImagesModal({
             tags: m.tags.split(',').map(t => t.trim()).filter(Boolean)
         }))));
 
-        const res = await fetch(apiUrl('/api/images/upload'), {
+        const res = await fetchWithAuth(apiUrl('/api/images/upload'), {
             method: 'POST',
-            credentials: 'include',
             body: form,
         });
 

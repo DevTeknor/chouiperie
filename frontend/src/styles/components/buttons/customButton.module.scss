@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../../variables';
 
 .customButton {
@@ -16,7 +17,7 @@
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 
     &:hover {
-        background-color: lighten(variables.$peach, 5%);
+        background-color: color.adjust(variables.$peach, $lightness: 5%);
         transform: translateY(-2px);
         box-shadow: 0 6px 12px rgba(0,0,0,0.15);
     }
@@ -46,12 +47,12 @@
     background-color: variables.$peach;
 }
 .bg-gradient {
-    background: linear-gradient(to right, variables.$peach, lighten(variables.$peach, 10%));
+    background: linear-gradient(to right, variables.$peach, color.adjust(variables.$peach, $lightness: 10%));
     color: variables.$white;
 }
 .bg-gradient:hover {
     transition: all 0.5s ease-in-out;
-    background: linear-gradient(to right, lighten(variables.$peach, 10%), variables.$peach);
+    background: linear-gradient(to right, color.adjust(variables.$peach, $lightness: 10%), variables.$peach);
 }
 .txt-white {
     color: variables.$white;

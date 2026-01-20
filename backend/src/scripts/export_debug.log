@@ -1,0 +1,17 @@
+Starting safe database export with validity check...
+Found 13 tables in DB: ag_reports, announcements, events, image_tags, images, notifications, poll_options, polls, post_likes, posts, roles, tags, users
+Table ag_reports seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.ag_reports' doesn't exist in engine
+Table announcements seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.announcements' doesn't exist in engine
+Table events seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.events' doesn't exist in engine
+Table image_tags seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.image_tags' doesn't exist in engine
+Table images seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.images' doesn't exist in engine
+Table notifications seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.notifications' doesn't exist in engine
+Table poll_options seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.poll_options' doesn't exist in engine
+Table polls seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.polls' doesn't exist in engine
+Table post_likes seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.post_likes' doesn't exist in engine
+Table posts seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.posts' doesn't exist in engine
+Table roles seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.roles' doesn't exist in engine
+Table tags seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.tags' doesn't exist in engine
+Table users seems corrupted or inaccessible: Table 'antigravity_chouiperie_db.users' doesn't exist in engine
+Valid tables (0): 
+Corrupted tables (13): ag_reports, announcements, events, image_tags, images, notifications, poll_options, polls, post_likes, posts, roles, tags, users

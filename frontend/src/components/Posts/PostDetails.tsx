@@ -120,11 +120,14 @@ export default function PostDetails({ post }: PostDetailsProps) {
 
             {viewerIndex !== null && (
                 <ImageViewer
-                    images={images.map((img) => ({
+                    images={images.map((img: any) => ({
                         ...img,
-                        tags: [],
-                        post_id: post.post_id
-                    } as ImageWithTags))}
+                        tags: img.tags || [],
+                        post_id: post.post_id,
+                        // Ensure required fields exist for ImageWithTags
+                        uploaded_at: img.uploaded_at || new Date().toISOString(),
+                        user_id: img.user_id || post.user_id
+                    }))}
                     startIndex={viewerIndex}
                     onClose={() => setViewerIndex(null)}
                 />

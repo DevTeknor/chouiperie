@@ -15,12 +15,12 @@ export const createPost = async (req: Request, res: Response): Promise<any> => {
         return res.status(400).json({ error: 'Contenu est requis' });
     }
 
-    // For replies, if title is missing, default it (as DB requires NOT NULL)
+    // For replies, if title is missing, set to null (DB allows NULL)
     if (parentId && !title) {
-        title = 'Réponse';
+        title = null;
     }
 
-    if (!title) {
+    if (!title && !parentId) {
         return res.status(400).json({ error: 'Titre est requis pour un nouveau sujet' });
     }
 
@@ -37,7 +37,9 @@ export const getAllPosts = async (req: Request, res: Response) => {
     try {
         const user = req.user as User;
         const currentUserId = user?.user_id || 0;
-        const posts = await postService.getAllPosts(currentUserId);
+        const limit = Number(req.query.limit) || 10;
+        const offset = Number(req.query.offset) || 0;
+        const posts = await postService.getAllPosts(currentUserId, limit, offset);
         res.json(posts);
     } catch (error) {
         console.error('Erreur getAllPosts:', error);
@@ -89,6 +91,23 @@ export const toggleLike = async (req: Request, res: Response): Promise<any> => {
         res.json({ isLiked });
     } catch (error) {
         console.error('Erreur toggleLike:', error);
+        res.status(500).json({ error: 'Erreur Serveur' });
+    }
+};
+
+export const toggleReaction = async (req: Request, res: Response): Promise<any> => {
+    const postId = Number(req.params.id);
+    const { reaction } = req.body;
+    const user = req.user as User;
+    if (!user || !user.user_id) return res.status(401).json({ error: 'Unauthorized' });
+
+    if (!reaction) return res.status(400).json({ error: 'Reaction is required' });
+    
+    try {
+        const result = await postService.toggleReaction(postId, user.user_id, reaction);
+        res.json({ reaction: result });
+    } catch (error) {
+        console.error('Erreur toggleReaction:', error);
         res.status(500).json({ error: 'Erreur Serveur' });
     }
 };

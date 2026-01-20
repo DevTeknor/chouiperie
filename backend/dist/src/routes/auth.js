@@ -46,4 +46,6 @@ router.post('/login', auth_1.loginValidation, validation_1.validate, authControl
 // POST /api/auth/logout
 router.post('/logout', authController.logout);
 router.post('/forgot-password', auth_1.passwordResetValidation, validation_1.validate, authController.forgotPassword);
+router.post('/reset-password', auth_1.resetPasswordEndpointValidation, validation_1.validate, authController.resetPassword);
+router.post('/refresh', authController.refresh);
 exports.default = router;

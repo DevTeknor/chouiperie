@@ -15,6 +15,7 @@ router.get('/recent', verifyTokenOptional, postController.getRecentPosts);
 router.get('/:id', verifyTokenOptional, postController.getPostById);
 router.get('/:id/replies', verifyTokenOptional, postController.getReplies);
 router.post('/:id/like', verifyTokenOnly, postController.toggleLike);
+router.post('/:id/react', verifyTokenOnly, postController.toggleReaction);
 router.put('/:id', verifyTokenOnly, updatePostValidation, validate, postController.updatePostById);
 router.delete('/:id', verifyTokenOnly, postController.deletePostById);
 

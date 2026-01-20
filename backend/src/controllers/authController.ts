@@ -9,10 +9,10 @@ const cookieBaseOptions: CookieOptions = {
 };
 
 export const login = async (req: Request, res: Response): Promise<any> => {
-    const { email, password } = req.body;
+    const { email, password, rememberMe } = req.body;
 
     try {
-        const { accessToken, refreshToken } = await authService.login(email, password);
+        const { accessToken, refreshToken, refreshTokenMaxAge } = await authService.login(email, password, rememberMe);
 
         res.cookie('accessToken', accessToken, {
             ...cookieBaseOptions,
@@ -21,7 +21,7 @@ export const login = async (req: Request, res: Response): Promise<any> => {
 
         res.cookie('refreshToken', refreshToken, {
             ...cookieBaseOptions,
-            maxAge: 24 * 60 * 60 * 1000, // 1 jour
+            maxAge: refreshTokenMaxAge,
         });
 
         return res.json({ message: 'Connexion réussie' });
@@ -43,6 +43,46 @@ export const forgotPassword = async (req: Request, res: Response): Promise<any> 
     } catch (err: any) {
         console.error('Erreur forgotPassword :', err);
         return res.status(500).json({ error: 'Erreur serveur' });
+    }
+};
+
+export const resetPassword = async (req: Request, res: Response): Promise<any> => {
+    const { token, password } = req.body;
+
+    if (!token || !password) {
+        return res.status(400).json({ error: 'Token et mot de passe requis' });
+    }
+
+    try {
+        await authService.resetPassword(token, password);
+        return res.json({ message: 'Mot de passe réinitialisé avec succès' });
+    } catch (err: any) {
+        console.error('Erreur resetPassword :', err);
+        return res.status(400).json({ error: err.message });
+    }
+};
+
+export const refresh = async (req: Request, res: Response): Promise<any> => {
+    const refreshToken = req.cookies.refreshToken;
+
+    if (!refreshToken) {
+        return res.status(401).json({ error: 'Refresh token manquant' });
+    }
+
+    try {
+        const { accessToken } = await authService.refreshAccessToken(refreshToken);
+
+        res.cookie('accessToken', accessToken, {
+            ...cookieBaseOptions,
+            maxAge: 30 * 60000, // 30 min
+        });
+
+        return res.json({ message: 'Token rafraîchi' });
+    } catch (err: any) {
+        // Clear cookies if refresh fails (security)
+        res.clearCookie('accessToken', cookieBaseOptions);
+        res.clearCookie('refreshToken', cookieBaseOptions);
+        return res.status(403).json({ error: 'Session expirée, veuillez vous reconnecter' });
     }
 };
 

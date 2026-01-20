@@ -1,0 +1,16 @@
+INSERT INTO posts (title, content, user_id, uploaded_at) VALUES 
+('Découverte du domaine', 'J''ai adoré la visite hier, c''était magnifique. Les jardins sont superbes.', 1, DATE_SUB(NOW(), INTERVAL 1 DAY)),
+('Question sur les horaires', 'Est-ce que le domaine est ouvert le dimanche prochain ?', 1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
+('Photo du lac', 'Je vais poster des photos du lac bientôt.', 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
+('Recette locale', 'Quelqu''un a la recette du gâteau servi au café ?', 1, DATE_SUB(NOW(), INTERVAL 4 DAY)),
+('Objets trouvés', 'J''ai perdu mes clés près de l''entrée, si quelqu''un les trouve...', 1, DATE_SUB(NOW(), INTERVAL 5 DAY)),
+('Événement à venir', 'N''oubliez pas le concert de samedi soir !', 1, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+('Feedback site web', 'Le nouveau site est vraiment pas mal, bravo à l''équipe.', 1, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+('Recherche partenaire de tennis', 'Dispo pour jouer ce week-end ?', 1, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+('Observation oiseaux', 'Vu un héron ce matin, très rare !', 1, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+('Problème parking', 'Le parking était plein à craquer.', 1, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+('Suggestion amélioration', 'Il faudrait plus de poubelles dans le parc.', 1, DATE_SUB(NOW(), INTERVAL 11 DAY)),
+('Bonjour à tous', 'Nouveau sur le forum !', 1, DATE_SUB(NOW(), INTERVAL 12 DAY)),
+('Météo', 'Il va faire beau toute la semaine.', 1, DATE_SUB(NOW(), INTERVAL 13 DAY)),
+('Travaux', 'Attention travaux sur la route d''accès.', 1, DATE_SUB(NOW(), INTERVAL 14 DAY)),
+('Souvenir', 'Je me rappelle des débuts du domaine...', 1, DATE_SUB(NOW(), INTERVAL 15 DAY));

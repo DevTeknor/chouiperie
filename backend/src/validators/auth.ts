@@ -16,3 +16,10 @@ export const passwordResetValidation = [
         .withMessage('Email invalide')
         .normalizeEmail(),
 ];
+
+export const resetPasswordEndpointValidation = [
+    body('token').notEmpty().withMessage('Token requis'),
+    body('password')
+        .isLength({ min: 12 })
+        .withMessage('Le mot de passe doit faire au moins 12 caractères'),
+];

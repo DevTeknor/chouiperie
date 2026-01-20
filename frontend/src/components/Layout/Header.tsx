@@ -8,6 +8,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import CustomButton from '@/components/Buttons/CustomButton';
 import ThemeToggle from '@/components/Layout/ThemeToggle';
+import NotificationDropdown from '../Notifications/NotificationDropdown';
 
 export default function Header() {
     const router = useRouter();
@@ -63,6 +64,7 @@ export default function Header() {
             {/* RIGHT: TOOLS & PROFILE */}
             <div className={css.toolsSection}>
 
+                <NotificationDropdown />
 
                 <div className={css.logoutBtn} onClick={() => logout()} aria-label="Déconnexion">
                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">

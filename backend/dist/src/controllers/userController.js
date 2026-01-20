@@ -33,7 +33,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.deleteUserById = exports.updateUserById = exports.createUser = exports.getAllUsers = exports.getUserById = exports.getCurrentUser = void 0;
+exports.getProfile = exports.deleteUserById = exports.updateUserById = exports.createUser = exports.getAllUsers = exports.getUserById = exports.getCurrentUser = void 0;
 const userService = __importStar(require("../services/userService"));
 // Assuming global declaration of Express.Request.user works
 const getCurrentUser = (req, res) => {
@@ -156,3 +156,27 @@ const deleteUserById = async (req, res) => {
     }
 };
 exports.deleteUserById = deleteUserById;
+const getProfile = async (req, res) => {
+    const userId = Number(req.params.id);
+    const currentUser = req.user;
+    const currentUserId = currentUser?.user_id || 0;
+    if (!userId) {
+        return res.status(400).json({ error: 'ID utilisateur invalide' });
+    }
+    try {
+        const userProfile = await userService.getPublicProfileById(userId);
+        if (!userProfile) {
+            return res.status(404).json({ error: 'Utilisateur non trouvé' });
+        }
+        const posts = await Promise.resolve().then(() => __importStar(require('../services/postService'))).then(s => s.getPostsByUserId(userId, currentUserId));
+        res.json({
+            user: userProfile,
+            posts
+        });
+    }
+    catch (error) {
+        console.error('Erreur getProfile:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
+};
+exports.getProfile = getProfile;

@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use '../variables' as *;
 
 .loginContainer {
@@ -299,7 +300,7 @@
   box-shadow: 0 4px 15px rgba(230, 126, 81, 0.4);
 
   &:hover {
-    background: lighten(#E67E51, 5%);
+    background: color.adjust(#E67E51, $lightness: 5%);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(230, 126, 81, 0.6);
   }

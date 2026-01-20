@@ -3,7 +3,8 @@ import React from 'react';
 
 interface ImageProps {
     image_url: string;
-    description: string;
+    title?: string | null;
+    description?: string | null;
     uploaded_at?: string;
     tags?: string[];
     onClick?: () => void;
@@ -11,6 +12,7 @@ interface ImageProps {
 
 export default function ImageCard({
     image_url,
+    title,
     description,
     uploaded_at,
     tags,
@@ -24,13 +26,20 @@ export default function ImageCard({
           })
         : '';
 
+    const getFilename = (url: string) => {
+        if (!url) return 'Image';
+        return url.split('/').pop() || 'Image';
+    };
+
+    const displayTitle = title || description || getFilename(image_url);
+
     return (
         <figure className={css.card} onClick={onClick}>
             {/* Utilisation de img standard pour compatibilité Masonry simple ou optimization Next/Image plus tard */}
             <img src={image_url} alt={description || 'Image galerie'} loading="lazy" />
             
             <figcaption className={css.overlay}>
-                <strong>{description || 'Sans titre'}</strong>
+                <strong>{displayTitle}</strong>
                 <div className={css.meta}>
                     {dateStr && <time>{dateStr}</time>}
                     {tags && tags.length > 0 && (

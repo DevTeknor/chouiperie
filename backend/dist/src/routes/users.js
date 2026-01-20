@@ -46,6 +46,8 @@ const router = express_1.default.Router();
 router.get('/me', auth_1.default, usersController.getCurrentUser);
 // GET /api/users/all
 router.get('/all', auth_1.default, usersController.getAllUsers);
+// GET /api/users/:id/profile
+router.get('/:id/profile', auth_1.default, usersController.getProfile);
 // GET /api/users/:id
 router.get('/:id', auth_1.default, usersController.getUserById);
 // POST /api/users/create

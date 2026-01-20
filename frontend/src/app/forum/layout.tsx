@@ -14,5 +14,5 @@ export default function ForumLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    return <ProtectedLayout>{children}</ProtectedLayout>;
+    return <>{children}</>;
 }

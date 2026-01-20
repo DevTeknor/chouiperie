@@ -10,6 +10,7 @@ exports.getPostById = getPostById;
 exports.getReplies = getReplies;
 exports.toggleLike = toggleLike;
 exports.updatePostById = updatePostById;
+exports.getPostsByUserId = getPostsByUserId;
 exports.deletePostById = deletePostById;
 const db_1 = __importDefault(require("../db"));
 async function createPost(title, content, userId, parentId = null) {
@@ -23,21 +24,41 @@ async function createPost(title, content, userId, parentId = null) {
 async function getAllPosts(currentUserId = 0) {
     const query = `
     SELECT 
-        p.post_id, p.title, p.content, p.uploaded_at, p.parent_id,
+        p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,
         u.firstname, u.lastname,
         (SELECT COUNT(*) FROM posts WHERE parent_id = p.post_id) as reply_count,
         (SELECT COUNT(*) FROM post_likes WHERE post_id = p.post_id) as like_count,
-        (SELECT COUNT(*) > 0 FROM post_likes WHERE post_id = p.post_id AND user_id = ?) as is_liked_by_me
+        (SELECT COUNT(*) > 0 FROM post_likes WHERE post_id = p.post_id AND user_id = ?) as is_liked_by_me,
+        CONCAT('[', IFNULL(GROUP_CONCAT(DISTINCT 
+            JSON_OBJECT(
+                'image_id', i.image_id, 
+                'image_url', i.image_url,
+                'description', i.description
+            )
+        ), ''), ']') as images
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
+    LEFT JOIN images i ON p.post_id = i.post_id
     WHERE p.parent_id IS NULL
+    GROUP BY p.post_id
     ORDER BY p.uploaded_at DESC
   `;
     const [result] = await db_1.default.query(query, [currentUserId]);
-    return result.map(post => ({
-        ...post,
-        is_liked_by_me: Boolean(post.is_liked_by_me)
-    }));
+    return result.map(post => {
+        let images = [];
+        try {
+            images = typeof post.images === 'string' ? JSON.parse(post.images) : post.images;
+        }
+        catch (e) {
+            console.error('Error parsing images JSON:', e);
+            images = [];
+        }
+        return {
+            ...post,
+            is_liked_by_me: Boolean(post.is_liked_by_me),
+            images: images || []
+        };
+    });
 }
 async function getRecentPosts() {
     const query = `
@@ -74,21 +95,41 @@ async function getPostById(postId, currentUserId = 0) {
 async function getReplies(postId, currentUserId = 0) {
     const query = `
     SELECT 
-        p.post_id, p.title, p.content, p.uploaded_at, p.parent_id,
+        p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,
         u.firstname, u.lastname,
         (SELECT COUNT(*) FROM posts WHERE parent_id = p.post_id) as reply_count,
         (SELECT COUNT(*) FROM post_likes WHERE post_id = p.post_id) as like_count,
-        (SELECT COUNT(*) > 0 FROM post_likes WHERE post_id = p.post_id AND user_id = ?) as is_liked_by_me
+        (SELECT COUNT(*) > 0 FROM post_likes WHERE post_id = p.post_id AND user_id = ?) as is_liked_by_me,
+        CONCAT('[', IFNULL(GROUP_CONCAT(DISTINCT 
+            JSON_OBJECT(
+                'image_id', i.image_id, 
+                'image_url', i.image_url,
+                'description', i.description
+            )
+        ), ''), ']') as images
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
+    LEFT JOIN images i ON p.post_id = i.post_id
     WHERE p.parent_id = ?
+    GROUP BY p.post_id
     ORDER BY p.uploaded_at ASC
   `;
     const [result] = await db_1.default.query(query, [currentUserId, postId]);
-    return result.map(post => ({
-        ...post,
-        is_liked_by_me: Boolean(post.is_liked_by_me)
-    }));
+    return result.map(post => {
+        let images = [];
+        try {
+            images = typeof post.images === 'string' ? JSON.parse(post.images) : post.images;
+        }
+        catch (e) {
+            console.error('Error parsing images JSON:', e);
+            images = [];
+        }
+        return {
+            ...post,
+            is_liked_by_me: Boolean(post.is_liked_by_me),
+            images: images || []
+        };
+    });
 }
 async function toggleLike(postId, userId) {
     // Check if liked
@@ -113,6 +154,45 @@ async function updatePostById(postId, title, content) {
     `;
     const [result] = await db_1.default.query(query, [title, content, postId]);
     return result.affectedRows;
+}
+async function getPostsByUserId(userId, currentUserId = 0) {
+    const query = `
+    SELECT 
+        p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,
+        u.firstname, u.lastname,
+        (SELECT COUNT(*) FROM posts WHERE parent_id = p.post_id) as reply_count,
+        (SELECT COUNT(*) FROM post_likes WHERE post_id = p.post_id) as like_count,
+        (SELECT COUNT(*) > 0 FROM post_likes WHERE post_id = p.post_id AND user_id = ?) as is_liked_by_me,
+        CONCAT('[', IFNULL(GROUP_CONCAT(DISTINCT 
+            JSON_OBJECT(
+                'image_id', i.image_id, 
+                'image_url', i.image_url,
+                'description', i.description
+            )
+        ), ''), ']') as images
+    FROM posts p
+    JOIN users u ON p.user_id = u.user_id
+    LEFT JOIN images i ON p.post_id = i.post_id
+    WHERE p.parent_id IS NULL AND p.user_id = ?
+    GROUP BY p.post_id
+    ORDER BY p.uploaded_at DESC
+  `;
+    const [result] = await db_1.default.query(query, [currentUserId, userId]);
+    return result.map(post => {
+        let images = [];
+        try {
+            images = typeof post.images === 'string' ? JSON.parse(post.images) : post.images;
+        }
+        catch (e) {
+            console.error('Error parsing images JSON:', e);
+            images = [];
+        }
+        return {
+            ...post,
+            is_liked_by_me: Boolean(post.is_liked_by_me),
+            images: images || []
+        };
+    });
 }
 async function deletePostById(postId) {
     const query = `

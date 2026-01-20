@@ -59,6 +59,10 @@ export const getUserById = async (userId: number): Promise<User | null> => {
     return await userRepository.getUserById(userId);
 };
 
+export const getPublicProfileById = async (userId: number): Promise<Omit<User, 'password'> | null> => {
+    return await userRepository.getPublicProfileById(userId);
+};
+
 export const getAllUsers = async (): Promise<User[]> => {
     return await userRepository.getAllUsers();
 };

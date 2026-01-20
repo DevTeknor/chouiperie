@@ -115,17 +115,48 @@ export async function getImageStream(imageId: number): Promise<fs.ReadStream> {
     return fs.createReadStream(filepath);
 }
 
-export async function getRecentImages(limit = 12, offset = 0, filters: any = []) {
+export async function getRecentImages(limit = 12, offset = 0, filters: any = {}, currentUserId: number = 0) {
     const images = await imageRepository.getRecentImages(limit, offset, filters);
     
-    return images.map((img) => ({
-        ...img,
-        image_url: getFullUrl(img.image_url),
-        tags: img.tags
-            ? String(img.tags)
-                  .split(',')
-                  .map((t) => t.trim())
-                  .filter(Boolean)
-            : [],
-    }));
+    return images.map((img) => {
+        // Parse reactions
+        // Format: "❤️:123,😂:456"
+        const reactionsResult: { [key: string]: number } = {};
+        let myReaction = null;
+
+        if (img.all_reactions) {
+            const parts = (img.all_reactions as string).split(',');
+            parts.forEach(part => {
+                const lastSepIndex = part.lastIndexOf(':'); // User ID might be complex? No, int.
+                if(lastSepIndex === -1) return;
+                
+                const emoji = part.substring(0, lastSepIndex);
+                const uid = parseInt(part.substring(lastSepIndex + 1));
+                
+                if (!reactionsResult[emoji]) reactionsResult[emoji] = 0;
+                reactionsResult[emoji]++;
+
+                if (uid === currentUserId) {
+                    myReaction = emoji;
+                }
+            });
+        }
+
+        return {
+            ...img,
+            image_url: getFullUrl(img.image_url),
+            reactions: reactionsResult,
+            my_reaction: myReaction,
+            tags: img.tags
+                ? String(img.tags)
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(Boolean)
+                : [],
+        };
+    });
+}
+
+export async function toggleReaction(userId: number, imageId: number, reaction: string): Promise<void> {
+    return imageRepository.toggleReaction(userId, imageId, reaction);
 }

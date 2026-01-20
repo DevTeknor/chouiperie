@@ -1,8 +1,9 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { createContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useEffect, useState, ReactNode, useContext } from 'react';
 import { apiUrl } from '@/lib/api';
+import { fetchWithAuth } from '@/lib/apiClient';
 
 type Role = 'admin' | 'sci' | 'family' | 'guest' | null;
 
@@ -44,8 +45,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const fetchUser = async () => {
         setIsAuthenticating(true);
         try {
-            const res = await fetch(apiUrl('/api/users/me'), {
-                credentials: 'include',
+            const res = await fetchWithAuth(apiUrl('/api/users/me'), {
+                method: 'GET',
             });
 
             if (!res.ok) throw new Error('Non authentifié');
@@ -74,9 +75,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     const logout = async () => {
-        await fetch(apiUrl('/api/auth/logout'), {
+        await fetchWithAuth(apiUrl('/api/auth/logout'), {
             method: 'POST',
-            credentials: 'include',
         });
         setUser(null);
         router.replace('/');
@@ -96,6 +96,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             {children}
         </AuthContext.Provider>
     );
+};
+
+export const useAuth = () => {
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error('useAuth must be used within an AuthProvider');
+    }
+    return context;
 };
 
 export default AuthContext;

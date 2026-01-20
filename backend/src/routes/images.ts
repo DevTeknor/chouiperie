@@ -59,4 +59,7 @@ router.get('/recent', authenticateToken, imageController.getRecentImages);
 // GET /api/images/:id
 router.get('/:id', authenticateToken, imageController.getImageById);
 
+// POST /api/images/:id/react
+router.post('/:id/react', authenticateToken, imageController.toggleReaction);
+
 export default router;

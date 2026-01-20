@@ -9,6 +9,7 @@ import styles from '@/styles/pages/loginPage.module.scss';
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [rememberMe, setRememberMe] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
@@ -27,7 +28,7 @@ export default function LoginPage() {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ email, password }),
+                body: JSON.stringify({ email, password, rememberMe }),
                 credentials: 'include',
             });
 
@@ -55,6 +56,7 @@ export default function LoginPage() {
 
     return (
         <div className={styles.loginContainer}>
+        {/* ... (background and header unchanged) */}
             <div className={styles.background}>
                  {/* Images are handled by CSS nth-child and animations, just need divs or imgs */}
                 <div className={styles.bgImage}></div>
@@ -116,7 +118,7 @@ export default function LoginPage() {
                             ) : (
                                 // Eye Icon
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8-11-8-11-8z"></path>
                                     <circle cx="12" cy="12" r="3"></circle>
                                 </svg>
                             )}
@@ -125,7 +127,11 @@ export default function LoginPage() {
 
                     <div className={styles.formOptions}>
                         <label className={styles.checkbox}>
-                            <input type="checkbox" />
+                            <input 
+                                type="checkbox" 
+                                checked={rememberMe}
+                                onChange={(e) => setRememberMe(e.target.checked)}
+                            />
                             Rester connecté
                         </label>
                         <a href="/forgot-password" className={styles.forgotPassword}>

@@ -14,5 +14,5 @@ export default function AgLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    return <ProtectedLayout>{children}</ProtectedLayout>;
+    return <>{children}</>;
 }
