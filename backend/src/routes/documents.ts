@@ -18,4 +18,8 @@ import { previewDocument } from '../controllers/documentController';
 // Let's keep it protected for consistency with access control).
 router.get('/:id/preview', authenticateToken, previewDocument);
 
+import { deleteDocument } from '../controllers/documentController';
+// Delete document
+router.delete('/:id', authenticateToken, deleteDocument);
+
 export default router;

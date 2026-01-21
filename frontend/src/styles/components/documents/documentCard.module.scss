@@ -94,6 +94,10 @@
                 svg {
                     transition: color 0.2s;
                 }
+
+                &.deleteBtn:hover {
+                    color: #ef4444; // Red for delete
+                }
             }
         }
     }

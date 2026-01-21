@@ -10,6 +10,7 @@ import SvgFileZip from '@/components/Icons/SvgFileZip';
 import SvgFileTxt from '@/components/Icons/SvgFileTxt';
 import SvgImage from '@/components/Icons/SvgImage';
 import SvgEye from '@/components/Icons/SvgEye';
+import SvgTrash from '@/components/Icons/SvgTrash';
 import SvgDownload from '@/components/Icons/SvgDownload';
 
 interface DocumentCardProps {
@@ -19,9 +20,11 @@ interface DocumentCardProps {
     author: string;
     date: string;
     fileUrl?: string;
+    isOwner?: boolean;
+    onDelete?: () => void;
 }
 
-export default function DocumentCard({ id, type, title, author, date, fileUrl }: DocumentCardProps) {
+export default function DocumentCard({ id, type, title, author, date, fileUrl, isOwner, onDelete }: DocumentCardProps) {
     const renderIcon = () => {
         switch (type) {
             case 'pdf': return <SvgFilePdf />;
@@ -37,7 +40,6 @@ export default function DocumentCard({ id, type, title, author, date, fileUrl }:
 
     const handleDownload = () => {
         if (!fileUrl) return;
-        // Create a temporary link to force download
         const link = document.createElement('a');
         link.href = `/${fileUrl}`;
         link.download = title || 'document';
@@ -49,7 +51,6 @@ export default function DocumentCard({ id, type, title, author, date, fileUrl }:
     const isViewable = () => {
         if (!fileUrl) return false;
         const extension = fileUrl.split('.').pop()?.toLowerCase();
-        // Native + Office formats supported now via backend preview
         return [
             'pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'txt',
             'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'odt', 'odp', 'ods'
@@ -58,17 +59,20 @@ export default function DocumentCard({ id, type, title, author, date, fileUrl }:
 
     const handleView = () => {
         if (!fileUrl) return;
-        
         const extension = fileUrl.split('.').pop()?.toLowerCase();
         const nativeFormats = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'txt'];
         
         if (nativeFormats.includes(extension || '')) {
-            // Native format: open directly
             window.open(`/${fileUrl}`, '_blank');
         } else {
-            // Office format: use preview endpoint
-            // We use the ID to call the preview API
             window.open(`/api/documents/${id}/preview`, '_blank');
+        }
+    };
+
+    const handleDelete = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (confirm('Êtes-vous sûr de vouloir supprimer ce document ?')) {
+            onDelete?.();
         }
     };
 
@@ -97,6 +101,16 @@ export default function DocumentCard({ id, type, title, author, date, fileUrl }:
                     >
                         <SvgDownload />
                     </button>
+                    {isOwner && onDelete && (
+                        <button 
+                            aria-label="Supprimer" 
+                            title="Supprimer" 
+                            onClick={handleDelete}
+                            className={styles.deleteBtn}
+                        >
+                            <SvgTrash />
+                        </button>
+                    )}
                 </div>
             </div>
             

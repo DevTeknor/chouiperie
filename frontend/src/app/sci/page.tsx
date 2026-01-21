@@ -6,7 +6,10 @@ import widgetStyles from '@/styles/components/documents/dashboardWidgets.module.
 import DocumentCard from '@/components/Documents/DocumentCard';
 import { UploadWidget, SearchWidget } from '@/components/Documents/DashboardWidgets';
 
+import { useAuth } from '@/context/AuthContext';
+
 export default function SciPage() {
+    const { user } = useAuth();
     const [documents, setDocuments] = React.useState<any[]>([]);
     const [searchTerm, setSearchTerm] = React.useState('');
     const [selectedYear, setSelectedYear] = React.useState('');
@@ -35,6 +38,22 @@ export default function SciPage() {
         };
         loadDocs();
     }, []);
+
+    const handleDelete = async (docId: number) => {
+        try {
+            const { deleteDocument } = await import('@/api/document.api');
+            await deleteDocument(docId);
+            setDocuments(prev => prev.filter(d => d.document_id !== docId));
+            
+            // Refresh stats to update storage used
+            const { fetchStats } = await import('@/api/stats.api');
+            const statsData = await fetchStats();
+            setStats(statsData);
+        } catch (error) {
+            console.error(error);
+            alert("Erreur lors de la suppression");
+        }
+    };
 
     const getType = (docType: string): 'pdf' | 'image' | 'doc' | 'xls' | 'ppt' | 'zip' | 'txt' => {
         const lower = docType.toLowerCase();
@@ -92,6 +111,11 @@ export default function SciPage() {
                             const { uploadDocument } = await import('@/api/document.api');
                             const newDoc = await uploadDocument(file);
                             setDocuments(prev => [newDoc, ...prev]);
+                            
+                            // Refresh stats
+                            const { fetchStats } = await import('@/api/stats.api');
+                            const statsData = await fetchStats();
+                            setStats(statsData);
                         } catch (error) {
                             console.error(error);
                             alert("Erreur lors de l'upload");
@@ -110,6 +134,8 @@ export default function SciPage() {
                             author={`${doc.firstname || ''} ${doc.lastname || ''}`}
                             date={new Date(doc.uploaded_at).toLocaleDateString('fr-FR')}
                             fileUrl={doc.file_url}
+                            isOwner={user?.userId === doc.user_id || user?.role === 'admin'}
+                            onDelete={() => handleDelete(doc.document_id)}
                         />
                     ))}
                     {filteredDocuments.length === 0 && (

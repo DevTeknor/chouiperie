@@ -1,164 +1,401 @@
 @use '../variables';
 @use '../mixin';
+@use 'sass:color';
 
-.profileHeader {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    padding: 2rem;
-    background: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-
-    @media (max-width: 600px) {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-.avatarLarge {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 4px solid #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-}
-
-.userInfo {
-    h1 {
-        margin: 0 0 0.5rem 0;
-        color: #111827;
-        font-size: 2rem;
-    }
-}
-
-.roleBadge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: #e5e7eb;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    color: #374151;
-    font-weight: 500;
-}
-
-.postsSection {
-    h2 {
-        margin-bottom: 1.5rem;
-        font-size: 1.5rem;
-        color: #4b5563;
-        border-bottom: 2px solid #e5e7eb;
-        padding-bottom: 0.5rem;
-    }
-}
-
-.postsList {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.emptyMessage {
-    text-align: center;
-    color: #6b7280;
-    font-style: italic;
-    padding: 2rem;
-}
 .profilePage {
+    background-color: variables.$black; // #000000
+    min-height: 100vh;
+    padding-bottom: 5rem;
+    font-family: variables.$fontPrimary;
     display: flex;
-    flex-direction: column;
-    h2 {
-        margin: 2rem auto 3vh auto;
-        color: variables.$peach;
-        font-family: variables.$fontSecondary;
-        font-size: 2.5rem;
+    justify-content: center;
+    padding-top: 130px; // Spacing for fixed header
+
+    .profileCard {
+        width: 100%;
+        max-width: 1000px;
+        background-color: #0f0f0f; // Slightly lighter than global BG
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 0 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
-    button {
-        padding: 0;
-        margin: 1vh 0;
-        text-align: left;
-        text-decoration: underline;
-    }
-    article {
+}
+
+// 2. En-tête du Profil
+.profileHeader {
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.banner {
+    height: 200px;
+    width: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #3a1c1c 50%, #5e2c2c 100%), 
+                url('https://images.unsplash.com/photo-1519681393798-28d196a6745e?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    // Fallback gradient/image if real image not available. The instruction said "landscape with starry sky/warm tones".
+    position: relative;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    cursor: pointer;
+
+    .bannerOverlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
         display: flex;
-        justify-content: space-between;
-        width: 40%;
-        margin: 3vh 16%;
-        section {
-            div {
-                display: flex;
-                flex-direction: column;
-                margin: 4vh auto;
-                p {
-                    margin: 0.5vh 0;
-                }
-            }
-            img {
-                height: 30vh;
-                width: 30vh;
-                object-fit: cover;
-                border-radius: 50%;
-                border: 2px solid variables.$peach;
-            }
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        gap: 0.5rem;
+
+        span {
+            color: variables.$white;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
         }
-        section:last-of-type div:first-of-type {
-            flex-direction: row;
-            justify-content: space-between;
-        }
-        section:first-of-type div {
-            align-items: center;
-            transform: translateY(-5vh);
-            button {
-                margin-top: 4vh;
-            }
+
+        .cameraIcon {
+            fill: variables.$white;
+            width: 32px;
+            height: 32px;
         }
     }
+
+    &:hover .bannerOverlay {
+        opacity: 1;
+    }
+}
+
+.headerContent {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 3rem;
+    margin-top: -60px; // Pull up to overlap banner
+    position: relative;
+    gap: 1.5rem;
 
     @include mixin.respond-to(mobile) {
-        h2 {
-            margin-top: 5vh;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-top: -60px;
+    }
+}
+
+.avatarContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+
+    .avatarWrapper {
+        width: 120px;
+        height: 120px;
+        border-radius: 12px; // Rounded square
+        background: variables.$white;
+        padding: 4px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
         }
-        article {
-            flex-direction: column;
-            width: 70%;
-            margin: 3vh auto;
-            section {
-                width: 100%;
-                div {
-                    align-items: center;
-                    margin-bottom: 0;
-                    p {
-                        text-align: center;
-                    }
-                }
-                img {
-                    height: 20vh;
-                    width: 20vh;
-                }
+    }
+
+    .avatarLabel {
+        font-size: 0.65rem;
+        color: variables.$white;
+        letter-spacing: 0.1em;
+        background: rgba(0,0,0,0.5);
+        padding: 2px 6px;
+        border-radius: 4px;
+        backdrop-filter: blur(4px);
+    }
+}
+
+.identityBlock {
+    flex: 1;
+    padding-bottom: 2rem;
+    
+    @include mixin.respond-to(mobile) {
+        padding-bottom: 0;
+    }
+
+    .userName {
+        color: variables.$white;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .userHandle {
+        color: variables.$peach;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+    }
+}
+
+.headerActions {
+    padding-bottom: 2rem;
+
+    @include mixin.respond-to(mobile) {
+        padding-bottom: 0;
+        margin-top: 1rem;
+    }
+
+    .editProfileBtn {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 8px;
+        padding: 0.6rem 1.5rem;
+    }
+}
+
+// 3. Navigation par Onglets
+.tabsNav {
+    display: flex;
+    padding: 0 3rem;
+    border-bottom: 1px solid rgba(variables.$white, 0.1);
+    position: relative;
+    gap: 2rem;
+    margin-top: 1rem;
+
+    @include mixin.respond-to(mobile) {
+        justify-content: center;
+        padding: 0 1rem;
+    }
+}
+
+.tabBtn {
+    background: none;
+    border: none;
+    padding: 1rem 0;
+    color: variables.$text-secondary-dark; // Grey when inactive
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+
+    &.active {
+        color: variables.$peach;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: variables.$peach;
+            border-radius: 3px 3px 0 0;
+        }
+    }
+
+    &:hover:not(.active) {
+        color: variables.$white;
+    }
+}
+
+// 4. Contenu des Onglets
+.tabContent {
+    padding: 3rem;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+
+    @include mixin.respond-to(mobile) {
+        padding: 1.5rem;
+    }
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 3rem;
+    margin-bottom: 4rem;
+
+    @include mixin.respond-to(mobile) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.fieldGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+        color: variables.$text-secondary-dark;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .fieldValue {
+        background-color: #1a1a1a;
+        color: variables.$white;
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        border: 1px solid rgba(255,255,255,0.05);
+
+        &.locationField {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: variables.$text-secondary-dark; // Grey text for location
+            
+            .fieldIcon {
+                opacity: 0.7;
             }
-            section:last-of-type div:first-of-type {
-                flex-direction: column;
-                align-items: center;
-                p {
-                    font-size: 1.5rem;
-                }
-            }
-            section:first-of-type div {
-                transform: translateY(0);
-                margin-top: 0;
-                button {
-                    margin-top: 1.5vh;
-                }
+        }
+
+        &.bioField {
+            min-height: 100px;
+            line-height: 1.6;
+        }
+    }
+
+    &.fullWidth {
+        grid-column: 1 / -1;
+    }
+}
+
+.bottomActions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+
+    .logoutBtn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: transparent;
+        border: 1px solid variables.$peach;
+        color: variables.$peach;
+        padding: 0.8rem 3rem;
+        border-radius: 8px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba(variables.$peach, 0.1);
+        }
+    }
+
+    .supportLink {
+        font-size: 0.8rem;
+        color: variables.$text-secondary-dark;
+        
+        a {
+            color: variables.$text-secondary-dark;
+            margin-left: 0.5rem;
+            text-decoration: underline;
+            
+            &:hover {
+                color: variables.$white;
             }
         }
     }
+
+    .versionInfo {
+        font-size: 0.7rem;
+        color: #444;
+        margin-top: 1rem;
+    }
+}
+
+// 5. Section Sécurité
+.securitySection {
+    animation: fadeIn 0.3s ease;
+}
+
+.securityHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+
+    .securityIcon {
+        color: variables.$peach;
+        width: 28px;
+        height: 28px;
+    }
+
+    h2 {
+        color: variables.$white;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+}
+
+.securityDesc {
+    color: variables.$text-secondary-dark;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.resetCard {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255,255,255,0.05);
+
+    @include mixin.respond-to(mobile) {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .resetInfo {
+        h3 {
+            color: variables.$white;
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        p {
+            color: variables.$text-secondary-dark;
+            margin: 0;
+            font-size: 0.9rem;
+            max-width: 400px;
+        }
+    }
+
+    .sendLinkBtn {
+        white-space: nowrap;
+        font-weight: 700;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }

@@ -157,3 +157,50 @@ export const previewDocument = async (req: Request, res: Response) => {
         res.status(500).json({ message: 'Erreur serveur' });
     }
 };
+
+export const deleteDocument = async (req: Request, res: Response) => {
+    try {
+        const documentId = req.params.id;
+        // Authenticate middleware guarantees user is present
+        const user = (req as any).user;
+        const userId = user?.user_id;
+        const userRole = user?.role;
+
+        // 1. Fetch document to check ownership and get file path
+        const [rows] = await db.query(
+            'SELECT * FROM documents WHERE document_id = ?',
+            [documentId]
+        );
+        const docs = rows as any[];
+
+        if (docs.length === 0) {
+            return res.status(404).json({ message: 'Document non trouvé' });
+        }
+
+        const doc = docs[0];
+
+        // 2. Check permissions: Owner OR Admin
+        if (doc.user_id !== userId && userRole !== 'admin') {
+            return res.status(403).json({ message: 'Non autorisé à supprimer ce document' });
+        }
+
+        // 3. Delete file from disk
+        const absoluteFilePath = path.resolve(__dirname, '../../', doc.file_url);
+        if (fs.existsSync(absoluteFilePath)) {
+            try {
+                fs.unlinkSync(absoluteFilePath);
+            } catch (err) {
+                logger.error(`Error deleting file from disk: ${absoluteFilePath}`, err);
+            }
+        }
+
+        // 4. Delete from DB
+        await db.query('DELETE FROM documents WHERE document_id = ?', [documentId]);
+
+        res.json({ message: 'Document supprimé avec succès' });
+
+    } catch (error) {
+        logger.error('Error deleting document:', error);
+        res.status(500).json({ message: 'Erreur lors de la suppression du document' });
+    }
+};

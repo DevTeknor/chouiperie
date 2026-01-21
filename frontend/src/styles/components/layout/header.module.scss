@@ -216,10 +216,12 @@
             .userName {
                 color: var(--text-primary);
                 font-size: 0.8rem;
-                font-weight: 800; // Bold
+                font-weight: 700; // Match nav
                 text-transform: uppercase;
-                letter-spacing: 0.05rem;
+                letter-spacing: 0.12rem; // Match nav spacing
                 line-height: 1.2;
+                opacity: 0.6; // Match nav default opacity
+                transition: opacity 0.3s ease;
             }
 
             .userRole {
@@ -229,6 +231,10 @@
                text-transform: uppercase;
                letter-spacing: 0.05rem;
             }
+        }
+
+        &:hover .userName {
+            opacity: 1; // Hover effect on parent .userProfile
         }
 
         .userAvatar {

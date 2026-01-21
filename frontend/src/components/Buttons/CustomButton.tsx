@@ -35,6 +35,7 @@ export default function CustomButton({
     children,
     textColor,
     background,
+    border,
     type,
     link,
     disabled,
@@ -45,7 +46,9 @@ export default function CustomButton({
                 href={link}
                 className={`${css.customButton} ${className} ${
                     textColor ? css[textColor] : ''
-                } ${background ? css[background] : ''}`}
+                } ${background ? css[background] : ''} ${
+                    border ? css[border] : ''
+                }`}
             >
                 {children}
             </Link>
@@ -56,7 +59,9 @@ export default function CustomButton({
         <button
             className={`${css.customButton} ${className} ${
                 textColor ? css[textColor] : ''
-            } ${background ? css[background] : ''}`}
+            } ${background ? css[background] : ''} ${
+                border ? css[border] : ''
+            }`}
             onClick={onClick}
             type={type ? type : undefined}
             disabled={disabled}
