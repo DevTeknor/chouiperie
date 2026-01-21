@@ -95,30 +95,70 @@ export const createUser = async (
 
 export const updateUserById = async (
     userId: number,
-    firstname: string,
-    lastname: string,
-    email: string,
+    firstname: string | undefined,
+    lastname: string | undefined,
+    email: string | undefined,
     passwordRaw: string | undefined, 
-    roleId: number
+    roleId: number | undefined,
+    bio?: string,
+    location?: string
 ): Promise<number | null> => {
+    
+    // Check if we need to fetch current user (for password or role or missing fields)
+    const currentUser = await userRepository.getUserById(userId);
+    if (!currentUser) return null;
+
+    console.log('[DEBUG] userService.updateUserById - currentUser fetched:', currentUser);
+
+
     let finalPassword = '';
     
     if (passwordRaw) {
         finalPassword = await hashPassword(passwordRaw);
     } else {
-        const currentUser = await userRepository.getUserById(userId);
-        if (!currentUser) return null;
         finalPassword = currentUser.password || ''; 
     }
 
-    return await userRepository.updateUserById(
+    const finalRoleId = roleId !== undefined ? roleId : currentUser.role_id;
+    const finalFirstname = firstname !== undefined ? firstname : (currentUser.firstname || '');
+    const finalLastname = lastname !== undefined ? lastname : (currentUser.lastname || '');
+    const finalEmail = email !== undefined ? email : currentUser.email;
+
+    const result = await userRepository.updateUserById(
         userId,
-        firstname,
-        lastname,
-        email,
+        finalFirstname,
+        finalLastname,
+        finalEmail,
         finalPassword,
-        roleId
+        finalRoleId,
+        bio,
+        location
     );
+
+    // If result is null (0 rows affected), it means no changes were needed, 
+    // but the user DOES exist (we checked above). So we return 0 to indicate success.
+    if (result === null) {
+        return 0;
+    }
+    return result;
+};
+
+export const updateUserMedia = async (
+    userId: number,
+    type: 'avatar' | 'banner',
+    file: Express.Multer.File
+): Promise<string> => {
+    // 1. Determine URL path (assuming file is already uploaded by middleware to a temp or final location)
+    // Actually, controller handles upload and passes file object. Use the filename/path.
+    // Assuming 'uploads/' is static served.
+    
+    const filePath = `uploads/profiles/${file.filename}`; // Adjust based on your upload Middleware path logic
+    const dbField = type === 'avatar' ? 'avatar_url' : 'banner_url';
+
+    // 2. Update DB
+    await userRepository.updateUserMedia(userId, dbField, filePath);
+    
+    return filePath;
 };
 
 export const deleteUserById = async (userId: number): Promise<number | null> => {

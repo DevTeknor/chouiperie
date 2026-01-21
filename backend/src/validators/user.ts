@@ -20,4 +20,14 @@ export const updateUserValidation = [
         .optional()
         .isLength({ min: 12 })
         .withMessage('Le mot de passe doit faire au moins 12 caractères'),
+    body('bio')
+        .optional()
+        .trim()
+        .isLength({ max: 500 })
+        .withMessage('La bio ne doit pas dépasser 500 caractères'),
+    body('location')
+        .optional()
+        .trim()
+        .isLength({ max: 100 })
+        .withMessage('La localisation ne doit pas dépasser 100 caractères'),
 ];

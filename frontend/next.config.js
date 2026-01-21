@@ -11,6 +11,18 @@ const nextConfig = {
     };
     return config;
   },
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: 'http://backend:5000/api/:path*', // Proxy to backend container
+      },
+      {
+        source: '/uploads/:path*',
+        destination: 'http://backend:5000/uploads/:path*', // Proxy uploads to backend
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

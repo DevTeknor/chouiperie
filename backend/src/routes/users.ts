@@ -24,6 +24,10 @@ router.post('/create', authenticateToken, usersController.createUser);
 // PUT /api/users/:id
 router.put('/:id', authenticateToken, updateUserValidation, validate, usersController.updateUserById);
 
+// POST /api/users/:id/media
+import upload from '../middlewares/upload';
+router.post('/:id/media', authenticateToken, upload('profiles'), usersController.uploadUserMedia);
+
 // DELETE /api/users/:id
 router.delete('/:id', authenticateToken, usersController.deleteUserById);
 

@@ -1,9 +1,16 @@
 import db from '../db';
 import { User, OkPacket } from '../types';
 
+// Helper to get selectable fields
+const USER_FIELDS = `
+    u.user_id, u.firstname, u.lastname, u.email, u.password, 
+    u.bio, u.location, u.avatar_url, u.banner_url, u.username,
+    r.name AS role, r.role_id, r.level
+`;
+
 export async function getUserByEmail(email: string): Promise<User | null> {
     const query = `
-    SELECT u.user_id, u.firstname, u.lastname, u.email, u.password, r.name AS role, r.role_id, r.level
+    SELECT ${USER_FIELDS}
     FROM users u
     JOIN roles r ON u.role_id = r.role_id
     WHERE u.email = ?
@@ -23,7 +30,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
 
 export async function getUserById(userId: number): Promise<User | null> {
     const query = `
-    SELECT u.user_id, u.firstname, u.lastname, u.email, u.password, r.name AS role, r.role_id, r.level
+    SELECT ${USER_FIELDS}
     FROM users u
     JOIN roles r ON u.role_id = r.role_id
     WHERE u.user_id = ?
@@ -43,7 +50,7 @@ export async function getUserById(userId: number): Promise<User | null> {
 
 export async function getPublicProfileById(userId: number): Promise<Omit<User, 'password'> | null> {
     const query = `
-    SELECT u.user_id, u.firstname, u.lastname, u.email, r.name AS role, r.role_id, r.level
+    SELECT u.user_id, u.firstname, u.lastname, u.email, u.bio, u.location, u.avatar_url, u.banner_url, u.username, r.name AS role, r.role_id, r.level
     FROM users u
     JOIN roles r ON u.role_id = r.role_id
     WHERE u.user_id = ?
@@ -64,7 +71,7 @@ export async function getPublicProfileById(userId: number): Promise<Omit<User, '
 
 export async function getAllUsers(): Promise<User[]> {
     const query = `
-    SELECT u.user_id, u.firstname, u.lastname, u.email, r.name AS role, r.role_id, r.level
+    SELECT ${USER_FIELDS}
     FROM users u
     JOIN roles r ON u.role_id = r.role_id
     ORDER BY u.user_id
@@ -112,11 +119,13 @@ export async function updateUserById(
     lastname: string,
     email: string,
     password: string, // assumes hashed
-    roleId: number
+    roleId: number,
+    bio?: string,
+    location?: string
 ): Promise<number | null> {
     const query = `
     UPDATE users
-    SET firstname = ?, lastname = ?, email = ?, password = ?, role_id = ?
+    SET firstname = ?, lastname = ?, email = ?, password = ?, role_id = ?, bio = ?, location = ?
     WHERE user_id = ?
   `;
 
@@ -127,6 +136,8 @@ export async function updateUserById(
             email,
             password,
             roleId,
+            bio || null,
+            location || null,
             userId,
         ]);
         if (result.affectedRows === 0) {
@@ -135,6 +146,25 @@ export async function updateUserById(
         return result.affectedRows;
     } catch (error) {
         console.error('Erreur updateUserById:', error);
+        throw error;
+    }
+}
+
+export async function updateUserMedia(
+    userId: number,
+    field: 'avatar_url' | 'banner_url',
+    url: string
+): Promise<boolean> {
+    // Whitelist field to prevent injection (though prepared statements handle simple values, dynamic column names need care)
+    if (field !== 'avatar_url' && field !== 'banner_url') throw new Error("Invalid media field");
+
+    const query = `UPDATE users SET ${field} = ? WHERE user_id = ?`;
+
+    try {
+        const [result] = await db.query<OkPacket>(query, [url, userId]);
+        return result.affectedRows > 0;
+    } catch (error) {
+        console.error('Erreur updateUserMedia:', error);
         throw error;
     }
 }

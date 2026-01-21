@@ -3,15 +3,27 @@ import * as userService from '../services/userService';
 
 // Assuming global declaration of Express.Request.user works
 
-export const getCurrentUser = (req: Request, res: Response) => {
-    // req.user comes from auth middleware
-    const user = req.user;
+export const getCurrentUser = async (req: Request, res: Response): Promise<any> => {
+    // req.user comes from auth middleware (JWT payload)
+    const jwtUser = req.user;
 
-    if (!user || !user.user_id)
+    if (!jwtUser || !jwtUser.user_id)
         return res.status(404).json({ error: 'Utilisateur non trouvé' });
 
-    const { user_id, firstname, lastname, email, role, level } = user;
-    res.json({ user_id, firstname, lastname, email, role, level });
+    try {
+        // Fetch fresh data from DB
+        const user = await userService.getUserById(jwtUser.user_id);
+        
+        if (!user) {
+            return res.status(404).json({ error: 'Utilisateur non trouvé' });
+        }
+
+        const { password, ...safeUser } = user;
+        res.json(safeUser);
+    } catch (error) {
+        console.error('Erreur getCurrentUser:', error);
+        res.status(500).json({ error: 'Erreur serveur' });
+    }
 };
 
 export const getUserById = async (req: Request, res: Response): Promise<any> => {
@@ -87,7 +99,7 @@ export const createUser = async (req: Request, res: Response): Promise<any> => {
 
 export const updateUserById = async (req: Request, res: Response): Promise<any> => {
     const userId = Number(req.params.id || req.params.userId);
-    const { firstname, lastname, email, password, roleId } = req.body;
+    const { firstname, lastname, email, password, roleId, bio, location } = req.body;
     
     // Auth User from Token
     const authUser = req.user as any; // Using any to avoid type hassle if User type incomplete here
@@ -105,6 +117,9 @@ export const updateUserById = async (req: Request, res: Response): Promise<any> 
         return res.status(403).json({ error: 'Accès interdit (IDOR)' });
     }
 
+    // SECURITY: Only Admin can update role
+    const safeRoleId = isAdmin ? roleId : undefined;
+
     try {
         const updatedRows = await userService.updateUserById(
             userId,
@@ -112,17 +127,41 @@ export const updateUserById = async (req: Request, res: Response): Promise<any> 
             lastname,
             email,
             password, 
-            roleId
+            safeRoleId,
+            bio,
+            location
         );
 
         if (updatedRows === null) {
-             return res.status(404).json({ error: 'Utilisateur non trouvé ou pas de changement' });
+             return res.status(404).json({ error: 'Utilisateur non trouvé' });
         }
 
         res.json({ message: 'Utilisateur mis à jour avec succès' });
     } catch (error: any) {
         console.error('Erreur lors de la mise à jour du user:', error);
         res.status(500).json({ error: 'Erreur serveur' });
+    }
+};
+
+export const uploadUserMedia = async (req: Request, res: Response): Promise<any> => {
+    const userId = Number(req.params.id);
+    const type = req.body.type as 'avatar' | 'banner';
+    const file = req.file;
+
+    const authUser = req.user as any;
+    const isOwner = authUser && authUser.user_id === userId;
+    const isAdmin = authUser && authUser.role === 'admin';
+
+    if (!isOwner && !isAdmin) return res.status(403).json({ error: 'Accès interdit' });
+    if (!file) return res.status(400).json({ error: 'Aucun fichier envoyé' });
+    if (!type || !['avatar', 'banner'].includes(type)) return res.status(400).json({ error: 'Type invalide (avatar/banner)' });
+
+    try {
+        const url = await userService.updateUserMedia(userId, type, file);
+        res.json({ message: 'Media mis à jour', url });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Erreur serveur lors de l\'upload' });
     }
 };
 

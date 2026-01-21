@@ -14,6 +14,10 @@ interface AuthenticatedUser {
     email: string;
     role: Role;
     level: number;
+    bio?: string;
+    location?: string;
+    avatar_url?: string;
+    banner_url?: string;
 }
 
 interface AuthContextType {
@@ -54,12 +58,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             const data = await res.json();
 
             setUser({
-                userId: data.userId,
+                userId: data.user_id,
                 firstname: data.firstname,
                 lastname: data.lastname,
                 email: data.email,
                 role: data.role,
                 level: data.level,
+                bio: data.bio,
+                location: data.location,
+                avatar_url: data.avatar_url,
+                banner_url: data.banner_url,
             });
             setError(null);
         } catch (err: any) {

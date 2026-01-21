@@ -28,16 +28,21 @@
     padding-bottom: 1rem;
 }
 
-.banner {
-    height: 200px;
+.bannerContainer {
     width: 100%;
-    background: linear-gradient(135deg, #1a1a1a 0%, #3a1c1c 50%, #5e2c2c 100%), 
-                url('https://images.unsplash.com/photo-1519681393798-28d196a6745e?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
-    // Fallback gradient/image if real image not available. The instruction said "landscape with starry sky/warm tones".
+    aspect-ratio: 5 / 1;
+    background: linear-gradient(135deg, #1a1a1a 0%, #3a1c1c 50%, #5e2c2c 100%);
     position: relative;
     border-radius: 20px 20px 0 0;
     overflow: hidden;
     cursor: pointer;
+
+    .bannerImage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block; // Remove inline gap
+    }
 
     .bannerOverlay {
         position: absolute;
@@ -50,6 +55,7 @@
         opacity: 0;
         transition: opacity 0.3s ease;
         gap: 0.5rem;
+        z-index: 2; // Ensure above image
 
         span {
             color: variables.$white;
@@ -74,8 +80,9 @@
     display: flex;
     align-items: flex-end;
     padding: 0 3rem;
-    margin-top: -60px; // Pull up to overlap banner
+    margin-top: -50px; // Pull up to overlap banner (adjusted from -60px)
     position: relative;
+    z-index: 10; // Ensure avatar stays above banner overlay
     gap: 1.5rem;
 
     @include mixin.respond-to(mobile) {
@@ -107,21 +114,11 @@
             border-radius: 8px;
         }
     }
-
-    .avatarLabel {
-        font-size: 0.65rem;
-        color: variables.$white;
-        letter-spacing: 0.1em;
-        background: rgba(0,0,0,0.5);
-        padding: 2px 6px;
-        border-radius: 4px;
-        backdrop-filter: blur(4px);
-    }
 }
 
 .identityBlock {
     flex: 1;
-    padding-bottom: 2rem;
+    padding-bottom: 1rem; // Reduced to lower text away from banner
     
     @include mixin.respond-to(mobile) {
         padding-bottom: 0;
@@ -144,7 +141,7 @@
 }
 
 .headerActions {
-    padding-bottom: 2rem;
+    padding-bottom: 1rem; // Reduced to lower button away from banner
 
     @include mixin.respond-to(mobile) {
         padding-bottom: 0;
@@ -246,7 +243,7 @@
         text-transform: uppercase;
     }
 
-    .fieldValue {
+    .fieldValue, .fieldInput {
         background-color: #1a1a1a;
         color: variables.$white;
         padding: 1rem 1.25rem;
@@ -270,9 +267,128 @@
             line-height: 1.6;
         }
     }
+    
+    .fieldInput {
+        width: 100%;
+        border: 1px solid rgba(variables.$peach, 0.3);
+        outline: none;
+        font-family: inherit;
+        
+        &:focus {
+            border-color: variables.$peach;
+            background-color: #222;
+        }
+    }
+
+    .inputWrapper {
+        display: flex;
+        align-items: center;
+        background-color: #1a1a1a;
+        border-radius: 8px;
+        border: 1px solid rgba(variables.$peach, 0.3);
+        
+        &:focus-within {
+             border-color: variables.$peach;
+            background-color: #222;
+        }
+        
+        .inputIcon {
+            padding-left: 1rem;
+            color: variables.$text-secondary-dark; 
+        }
+
+        .fieldInput {
+            border: none;
+            background: transparent;
+            
+            &:focus {
+               background: transparent;
+            }
+        }
+    }
+    
+    .emptyPlaceholder {
+        color: variables.$text-secondary-dark;
+         font-style: italic;
+    }
 
     &.fullWidth {
         grid-column: 1 / -1;
+    }
+}
+
+// Edit Mode specific styles
+.editNameBlock {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    
+    .headerInput {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid variables.$peach;
+        color: variables.$white;
+        font-size: 2rem;
+        font-weight: 700;
+        width: 100%;
+        max-width: 200px;
+        font-family: inherit;
+        
+        &:focus {
+            outline: none;
+            border-bottom-width: 2px;
+        }
+        
+        &::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+    }
+}
+
+.usernameInput {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid variables.$peach;
+    color: variables.$peach;
+    font-size: 0.9rem;
+    font-weight: 500;
+    width: 200px;
+    font-family: inherit;
+    
+    &:focus {
+        outline: none;
+    }
+}
+
+.editActions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+// Avatar clickable
+.avatarWrapper.clickable {
+    cursor: pointer;
+    position: relative;
+    
+    .avatarOverlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        border-radius: 8px;
+        
+        svg {
+            fill: variables.$white;
+        }
+    }
+    
+    &:hover .avatarOverlay {
+        opacity: 1;
     }
 }
 

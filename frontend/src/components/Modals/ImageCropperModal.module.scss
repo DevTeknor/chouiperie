@@ -1,0 +1,69 @@
+@use '../../styles/variables' as *;
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modalContainer {
+    background: #0f0f0f; // Matching profile card background
+    border: 1px solid #333;
+    border-radius: 20px;
+    width: 90vw;
+    max-width: 600px;
+    height: 80vh;
+    max-height: 800px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+    .cropContainer {
+        position: relative;
+        flex: 1;
+        background: #000;
+    }
+
+    .controls {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        background: #0f0f0f;
+        border-top: 1px solid #333;
+
+        .sliderContainer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            
+            label {
+                color: $text-secondary;
+                font-size: 0.9rem;
+                min-width: 50px;
+            }
+
+            input[type=range] {
+                flex: 1;
+                accent-color: $peach;
+                cursor: pointer;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+    }
+}
