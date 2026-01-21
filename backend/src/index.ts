@@ -20,6 +20,7 @@ import postRoutes from './routes/posts';
 import imageRoutes from './routes/images';
 import userRoutes from './routes/users';
 import agRoutes from './routes/ag';
+import documentRoutes from './routes/documents';
 import notificationRoutes from './routes/notifications';
 import authenticateToken from './middlewares/auth';
 import { errorHandler } from './middlewares/errorHandler';
@@ -95,6 +96,7 @@ app.use('/api/posts', postRoutes);
 import statsRoutes from './routes/statsRoutes';
 // ...
 app.use('/api/ag', agRoutes);
+app.use('/api/documents', documentRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/stats', statsRoutes);
 

@@ -6,32 +6,40 @@ import widgetStyles from '@/styles/components/documents/dashboardWidgets.module.
 import DocumentCard from '@/components/Documents/DocumentCard';
 import { UploadWidget, SearchWidget } from '@/components/Documents/DashboardWidgets';
 
-// Mock Data
-const documents = [
-    {
-        id: 1,
-        type: 'pdf' as const,
-        title: 'Plan_Castelet_1854.pdf',
-        author: 'Gaël Admin',
-        date: '12 Janvier 2026'
-    },
-    {
-        id: 2,
-        type: 'image' as const,
-        title: 'Facade_Sud_Restauration.png',
-        author: 'Thomas Pesquet',
-        date: '04 Janvier 2026'
-    },
-    {
-        id: 3,
-        type: 'doc' as const,
-        title: 'Inventaire_Mobilier_XVIII.docx',
-        author: 'Marie Curie',
-        date: '28 Décembre 2025'
-    }
-];
-
 export default function SciPage() {
+    const [documents, setDocuments] = React.useState<any[]>([]);
+    const [searchTerm, setSearchTerm] = React.useState('');
+
+    React.useEffect(() => {
+        const loadDocs = async () => {
+            try {
+                const { fetchDocuments } = await import('@/api/document.api');
+                const docs = await fetchDocuments();
+                setDocuments(docs);
+            } catch (err) {
+                console.error(err);
+            }
+        };
+        loadDocs();
+    }, []);
+
+    const getType = (docType: string): 'pdf' | 'image' | 'doc' => {
+        const lower = docType.toLowerCase();
+        if (lower === 'pdf') return 'pdf';
+        if (['jpg', 'jpeg', 'png', 'image'].includes(lower)) return 'image';
+        return 'doc'; 
+    };
+
+    const filteredDocuments = documents.filter(doc => {
+        const term = searchTerm.toLowerCase();
+        return (
+            doc.title.toLowerCase().includes(term) ||
+            (doc.firstname && doc.firstname.toLowerCase().includes(term)) ||
+            (doc.lastname && doc.lastname.toLowerCase().includes(term)) ||
+            doc.type.toLowerCase().includes(term)
+        );
+    });
+
     return (
         <main className={css.sciPage}>
             <div className={css.container}>
@@ -49,20 +57,38 @@ export default function SciPage() {
                 </header>
 
                 {/* Dashboard Widgets */}
-                {/* Dashboard Widgets */}
-                <WidgetsSection />
+                <WidgetsSection 
+                    onSearch={setSearchTerm} 
+                    totalFiles={documents.length} 
+                    onUpload={async (file) => {
+                        try {
+                            const { uploadDocument } = await import('@/api/document.api');
+                            const newDoc = await uploadDocument(file);
+                            setDocuments(prev => [newDoc, ...prev]);
+                        } catch (error) {
+                            console.error(error);
+                            alert("Erreur lors de l'upload");
+                        }
+                    }}
+                />
 
                 {/* Documents Grid */}
                 <section className={css.documentsGrid}>
-                    {documents.map(doc => (
+                    {filteredDocuments.map(doc => (
                         <DocumentCard 
-                            key={doc.id}
-                            type={doc.type}
+                            key={doc.document_id}
+                            type={getType(doc.type)}
                             title={doc.title}
-                            author={doc.author}
-                            date={doc.date}
+                            author={`${doc.firstname || ''} ${doc.lastname || ''}`}
+                            date={new Date(doc.uploaded_at).toLocaleDateString('fr-FR')}
+                            fileUrl={doc.file_url}
                         />
                     ))}
+                    {filteredDocuments.length === 0 && (
+                        <div style={{gridColumn: '1/-1', textAlign: 'center', color: '#888', padding: '2rem'}}>
+                            Aucun document trouvé pour "{searchTerm}"
+                        </div>
+                    )}
                 </section>
             </div>
         </main>
@@ -70,11 +96,18 @@ export default function SciPage() {
 }
 
 
-function WidgetsSection() {
+
+interface WidgetsSectionProps {
+    onSearch: (t: string) => void;
+    totalFiles: number;
+    onUpload: (file: File) => void;
+}
+
+function WidgetsSection({ onSearch, totalFiles, onUpload }: WidgetsSectionProps) {
     return (
         <div className={widgetStyles.widgetsContainer}>
-            <UploadWidget />
-            <SearchWidget />
+            <UploadWidget onUpload={onUpload} />
+            <SearchWidget onSearch={onSearch} totalFiles={totalFiles} />
         </div>
     )
 }
