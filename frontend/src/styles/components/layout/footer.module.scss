@@ -59,6 +59,8 @@
         font-style: italic;
         font-size: 1.5rem;
         background: rgba(230, 126, 81, 0.05);
+        padding-right: 5px; // Push left (optical center)
+        padding-bottom: 2px; // Slight lift
     }
 
     .brandTitle {

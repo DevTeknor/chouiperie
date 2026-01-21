@@ -19,7 +19,21 @@ export const getAllDocuments = async (req: Request, res: Response) => {
             ORDER BY d.uploaded_at DESC
         `);
 
-        res.json(rows);
+        // Attach file size from disk
+        const documents = (rows as any[]).map(doc => {
+            try {
+                const absolutePath = path.resolve(__dirname, '../../', doc.file_url);
+                if (fs.existsSync(absolutePath)) {
+                    const stats = fs.statSync(absolutePath);
+                    return { ...doc, size: stats.size };
+                }
+                return { ...doc, size: 0 };
+            } catch (e) {
+                return { ...doc, size: 0 };
+            }
+        });
+
+        res.json(documents);
     } catch (error) {
         logger.error('Error fetching documents:', error);
         res.status(500).json({ message: 'Erreur lors de la récupération des documents' });
@@ -43,8 +57,15 @@ export const uploadDocument = async (req: Request, res: Response) => {
 
         // Determine type
         let type = 'doc';
+        const ext = path.extname(originalname).toLowerCase();
+
         if (mimetype === 'application/pdf') type = 'pdf';
         else if (mimetype.startsWith('image/')) type = 'image';
+        else if (['.doc', '.docx'].includes(ext)) type = 'doc';
+        else if (['.xls', '.xlsx'].includes(ext)) type = 'xls';
+        else if (['.ppt', '.pptx'].includes(ext)) type = 'ppt';
+        else if (['.zip', '.rar', '.7z'].includes(ext)) type = 'zip';
+        else if (['.txt', '.log'].includes(ext)) type = 'txt';
         
         // Construct file URL (relative to server root / public)
         const fileUrl = `uploads/docs/${filename}`;

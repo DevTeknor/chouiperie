@@ -1,17 +1,82 @@
 @use '../variables';
 
 .forumPage {
-    max-width: 1280px;
-    margin: 3rem auto;
-    padding: 0 1.5rem;
-    min-height: 80vh;
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 4rem;
-    align-items: start;
+    background-color: #0f0f0f;
+    min-height: 100vh;
+    
+    // Fix layout gap
+    margin-top: -90px;
+    padding-top: 130px; 
+    padding-bottom: 20px; 
 
-    @media (max-width: 900px) {
-        grid-template-columns: 1fr;
+    .container {
+        max-width: 1280px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 3rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        min-height: 80vh;
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 4rem;
+        align-items: start;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+
+        // Header Styles within Layout
+        .header {
+            text-align: center;
+            padding: 0 0 3rem;
+            grid-column: 1 / -1; // Specific for Forum Grid layout
+
+            .logoIdentity {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 2rem;
+
+                .logoCircle {
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 50%;
+                    border: 1px solid rgba(variables.$peach, 0.3);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    
+                    span {
+                        font-family: variables.$fontSecondary;
+                        font-size: 1.8rem;
+                        color: variables.$peach;
+                        font-style: italic;
+                        padding-right: 5px; // Push left (optical center)
+                        padding-bottom: 2px; // Slight lift
+                    }
+                }
+            }
+
+            .pageTitle {
+                font-family: variables.$fontPrimary;
+                color: variables.$peach;
+                font-size: 1.2rem;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+                font-weight: 400;
+            }
+
+            .description {
+                color: var(--text-secondary);
+                font-size: 1rem;
+                max-width: 600px;
+                margin: 0 auto;
+                line-height: 1.5;
+            }
+        }
     }
 
     .mainFeed {
@@ -30,8 +95,8 @@
         font-family: variables.$fontSecondary; // Or italic variant
         font-style: italic; // "variante italique" requested or implies style
         font-size: 1rem;
-        margin-top: 4rem;
-        margin-bottom: 4rem;
+        margin-top: 1rem; // Reduced from 2rem
+        margin-bottom: 1rem; // Reduced from 2rem
         text-decoration: none;
         letter-spacing: 2px;
         text-transform: uppercase;
@@ -45,7 +110,6 @@
             height: 1px;
             background-color: rgba(255, 255, 255, 0.1);
             flex: 1; // Take up remaining space
-             // Or fixed width as per image? Image has long lines.
         }
         
         &:hover {

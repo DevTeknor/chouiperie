@@ -73,60 +73,87 @@
     }
 }
 
-.searchWidget {
-    flex: 1;
-    background-color: var(--card-bg);
-    border-radius: 20px;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    .searchWidget {
+        flex: 1;
+        background-color: var(--card-bg);
+        border-radius: 20px;
+        padding: 1.5rem; // Reduced from 2rem
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(255, 255, 255, 0.05);
 
-    h3 {
-        color: variables.$peach;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 1.5rem;
-        font-family: variables.$fontPrimary;
-        font-weight: 700;
-    }
-
-    .searchBox {
-        position: relative;
-        margin-bottom: auto; // Push stats to bottom
-
-        svg {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-secondary);
-            width: 18px;
-            height: 18px;
-        }
-
-        input {
-            width: 100%;
-            box-sizing: border-box; // Fix width overflow
-            background-color: #0f0f0f; // Matching the stats card bg
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px; // More rounded
-            padding: 16px 16px 16px 45px; // Slightly more padding
-            color: var(--text-primary);
+        h3 {
+            color: variables.$peach;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem; // Reduced from 1.5rem
             font-family: variables.$fontPrimary;
-            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .filtersRow {
+            display: flex;
+            flex-direction: column; 
+            gap: 1rem; // Reduced from 1.5rem
+            margin-bottom: auto;
+            width: 100%;
+        }
+
+        .searchBox {
+            position: relative;
+            width: 100%;
             
-            &::placeholder {
-                color: rgba(variables.$text-secondary-light, 0.5); 
+            svg {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--text-secondary);
+                width: 18px;
+                height: 18px;
+                z-index: 1;
             }
 
-            &:focus {
-                outline: none;
-                border-color: variables.$peach;
+            input {
+                width: 100%;
+                box-sizing: border-box; 
+                background-color: rgba(variables.$black, 0.2); 
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px; 
+                padding: 12px 12px 12px 45px; // Reduced vertical padding (16->12)
+                color: var(--text-primary);
+                font-family: variables.$fontPrimary;
+                font-size: 0.95rem;
+                
+                &::placeholder {
+                    color: rgba(variables.$text-secondary-light, 0.5); 
+                }
+
+                &:focus {
+                    outline: none;
+                    border-color: variables.$peach;
+                }
             }
         }
-    }
+
+        .yearSelect {
+            width: 100%; 
+            display: flex;
+            flex-direction: column;
+            gap: 4px; // Reduced from 8px
+
+            label {
+                font-size: 0.75rem; // Slightly smaller
+                color: variables.$peach; // Peach color
+                font-weight: 700;
+                margin-left: 5px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                font-family: variables.$fontPrimary;
+            }
+        }
+
 
     .stats {
         display: flex;
@@ -138,7 +165,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-            background-color: #0f0f0f; // Very dark bg for inner cards
+            background-color: rgba(variables.$black, 0.2); // Matching Gallery inputs
             padding: 1.5rem;
             border-radius: 16px;
             justify-content: center;
@@ -149,6 +176,7 @@
                 color: variables.$peach;
                 font-weight: 700;
                 line-height: 1;
+                white-space: nowrap; // Ensure value and unit stay on one line
             }
 
             .label {

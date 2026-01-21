@@ -9,13 +9,26 @@ import { UploadWidget, SearchWidget } from '@/components/Documents/DashboardWidg
 export default function SciPage() {
     const [documents, setDocuments] = React.useState<any[]>([]);
     const [searchTerm, setSearchTerm] = React.useState('');
+    const [selectedYear, setSelectedYear] = React.useState('');
+    const [stats, setStats] = React.useState<any>(null);
+
+    const formatBytes = (bytes?: number) => {
+        if (!bytes) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    };
 
     React.useEffect(() => {
         const loadDocs = async () => {
-            try {
+             try {
                 const { fetchDocuments } = await import('@/api/document.api');
+                const { fetchStats } = await import('@/api/stats.api');
                 const docs = await fetchDocuments();
+                const statsData = await fetchStats();
                 setDocuments(docs);
+                setStats(statsData);
             } catch (err) {
                 console.error(err);
             }
@@ -23,22 +36,33 @@ export default function SciPage() {
         loadDocs();
     }, []);
 
-    const getType = (docType: string): 'pdf' | 'image' | 'doc' => {
+    const getType = (docType: string): 'pdf' | 'image' | 'doc' | 'xls' | 'ppt' | 'zip' | 'txt' => {
         const lower = docType.toLowerCase();
         if (lower === 'pdf') return 'pdf';
         if (['jpg', 'jpeg', 'png', 'image'].includes(lower)) return 'image';
+        if (['xls', 'xlsx'].includes(lower)) return 'xls';
+        if (['ppt', 'pptx'].includes(lower)) return 'ppt';
+        if (['zip', 'rar', '7z'].includes(lower)) return 'zip';
+        if (['txt', 'log'].includes(lower)) return 'txt';
         return 'doc'; 
     };
 
     const filteredDocuments = documents.filter(doc => {
         const term = searchTerm.toLowerCase();
-        return (
+        const matchesTerm = (
             doc.title.toLowerCase().includes(term) ||
             (doc.firstname && doc.firstname.toLowerCase().includes(term)) ||
             (doc.lastname && doc.lastname.toLowerCase().includes(term)) ||
             doc.type.toLowerCase().includes(term)
         );
+
+        const docYear = new Date(doc.uploaded_at).getFullYear().toString();
+        const matchesYear = selectedYear === '' || docYear === selectedYear;
+
+        return matchesTerm && matchesYear;
     });
+
+    const totalFilteredSize = filteredDocuments.reduce((acc, doc) => acc + (doc.size || 0), 0);
 
     return (
         <main className={css.sciPage}>
@@ -47,7 +71,7 @@ export default function SciPage() {
                 <header className={css.header}>
                     <div className={css.logoIdentity}>
                         <div className={css.logoCircle}>
-                            <span>V</span>
+                            <span>C</span>
                         </div>
                     </div>
                     <div className={css.pageTitle}>ARCHIVES & DOCUMENTS</div>
@@ -59,7 +83,10 @@ export default function SciPage() {
                 {/* Dashboard Widgets */}
                 <WidgetsSection 
                     onSearch={setSearchTerm} 
-                    totalFiles={documents.length} 
+                    totalFiles={filteredDocuments.length} 
+                    usedSpace={formatBytes(totalFilteredSize)}
+                    selectedYear={selectedYear}
+                    onYearChange={setSelectedYear}
                     onUpload={async (file) => {
                         try {
                             const { uploadDocument } = await import('@/api/document.api');
@@ -87,7 +114,7 @@ export default function SciPage() {
                     ))}
                     {filteredDocuments.length === 0 && (
                         <div style={{gridColumn: '1/-1', textAlign: 'center', color: '#888', padding: '2rem'}}>
-                            Aucun document trouvé pour "{searchTerm}"
+                            Aucun document trouvé pour "{searchTerm}" {selectedYear && `en ${selectedYear}`}
                         </div>
                     )}
                 </section>
@@ -101,14 +128,23 @@ export default function SciPage() {
 interface WidgetsSectionProps {
     onSearch: (t: string) => void;
     totalFiles: number;
+    usedSpace: string;
+    selectedYear: string;
+    onYearChange: (y: string) => void;
     onUpload: (file: File) => void;
 }
 
-function WidgetsSection({ onSearch, totalFiles, onUpload }: WidgetsSectionProps) {
+function WidgetsSection({ onSearch, totalFiles, usedSpace, selectedYear, onYearChange, onUpload }: WidgetsSectionProps) {
     return (
         <div className={widgetStyles.widgetsContainer}>
             <UploadWidget onUpload={onUpload} />
-            <SearchWidget onSearch={onSearch} totalFiles={totalFiles} />
+            <SearchWidget 
+                onSearch={onSearch} 
+                totalFiles={totalFiles} 
+                usedSpace={usedSpace}
+                selectedYear={selectedYear}
+                onYearChange={onYearChange}
+            />
         </div>
     )
 }

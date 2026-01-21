@@ -4,13 +4,17 @@ import React from 'react';
 import styles from '@/styles/components/documents/documentCard.module.scss';
 import SvgFilePdf from '@/components/Icons/SvgFilePdf';
 import SvgFileDoc from '@/components/Icons/SvgFileDoc';
+import SvgFileXls from '@/components/Icons/SvgFileXls';
+import SvgFilePpt from '@/components/Icons/SvgFilePpt';
+import SvgFileZip from '@/components/Icons/SvgFileZip';
+import SvgFileTxt from '@/components/Icons/SvgFileTxt';
 import SvgImage from '@/components/Icons/SvgImage';
 import SvgEye from '@/components/Icons/SvgEye';
 import SvgDownload from '@/components/Icons/SvgDownload';
 
 interface DocumentCardProps {
     id: number;
-    type: 'pdf' | 'image' | 'doc';
+    type: 'pdf' | 'image' | 'doc' | 'xls' | 'ppt' | 'zip' | 'txt';
     title: string;
     author: string;
     date: string;
@@ -23,6 +27,10 @@ export default function DocumentCard({ id, type, title, author, date, fileUrl }:
             case 'pdf': return <SvgFilePdf />;
             case 'image': return <SvgImage />;
             case 'doc': return <SvgFileDoc />;
+            case 'xls': return <SvgFileXls />;
+            case 'ppt': return <SvgFilePpt />;
+            case 'zip': return <SvgFileZip />;
+            case 'txt': return <SvgFileTxt />;
             default: return <SvgFileDoc />;
         }
     };

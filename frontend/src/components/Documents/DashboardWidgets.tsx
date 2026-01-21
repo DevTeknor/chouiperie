@@ -75,30 +75,60 @@ export function UploadWidget({ onUpload }: UploadWidgetProps) {
     );
 }
 
+import CustomSelect from '@/components/Form/CustomSelect';
+
 interface SearchWidgetProps {
     onSearch: (term: string) => void;
     totalFiles: number;
+    usedSpace?: string;
+    selectedYear: string;
+    onYearChange: (year: string) => void;
 }
 
-export function SearchWidget({ onSearch, totalFiles }: SearchWidgetProps) {
+export function SearchWidget({ onSearch, totalFiles, usedSpace = '0 B', selectedYear, onYearChange }: SearchWidgetProps) {
+    // Generate year options
+    const yearOptions = [
+        { value: '', label: 'Toutes' },
+        ...Array.from({ length: 6 }).map((_, idx) => {
+            const y = new Date().getFullYear() - idx;
+            return { value: y, label: String(y) };
+        })
+    ];
+
     return (
         <div className={styles.searchWidget}>
-            <h3>RECHERCHE RAPIDE</h3>
-            <div className={styles.searchBox}>
-                <SvgSearch />
-                <input 
-                    type="text" 
-                    placeholder="Nom, auteur, date..." 
-                    onChange={(e) => onSearch(e.target.value)}
-                />
+            <div className={styles.searchHeader}>
+                <h3>RECHERCHE RAPIDE</h3>
+                
             </div>
+            
+            <div className={styles.filtersRow}>
+                <div className={styles.searchBox}>
+                    <SvgSearch />
+                    <input 
+                        type="text" 
+                        placeholder="Nom, auteur..." 
+                        onChange={(e) => onSearch(e.target.value)}
+                    />
+                </div>
+                <div className={styles.yearSelect}>
+                    <label>ANNÉE</label>
+                    <CustomSelect 
+                        value={selectedYear}
+                        options={yearOptions}
+                        onChange={onYearChange}
+                        placeholder="Année"
+                    />
+                </div>
+            </div>
+
             <div className={styles.stats}>
                 <div className={styles.statItem}>
                     <span className={styles.number}>{totalFiles}</span>
-                    <span className={styles.label}>Files Totaux</span>
+                    <span className={styles.label}>Fichiers totaux</span>
                 </div>
                 <div className={styles.statItem}>
-                    <span className={styles.number}>1.2 GB</span>
+                    <span className={styles.number}>{usedSpace}</span>
                     <span className={styles.label}>Espace Utilisé</span>
                 </div>
             </div>

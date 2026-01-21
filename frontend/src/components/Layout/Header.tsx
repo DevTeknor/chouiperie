@@ -43,7 +43,7 @@ export default function Header() {
             {/* LEFT: IDENTITY */}
             <Link href="/" className={css.identitySection}>
                 <div className={css.logoBox}>
-                    <span>V</span> {/* Changed from C to V to match Footer/Brand context unless C was specific? Image request said 'C' but Footer has 'V'. Let's stick to C as requested in prompt "lettre C blanche". edit: Footer prompt said V, Header prompt said C. I will follow specific Header prompt containing 'C'. */}
+                    <span>C</span> {/* Changed from C to V to match Footer/Brand context unless C was specific? Image request said 'C' but Footer has 'V'. Let's stick to C as requested in prompt "lettre C blanche". edit: Footer prompt said V, Header prompt said C. I will follow specific Header prompt containing 'C'. */}
                     {/* User Prompt: "lettre 'C' blanche stylisée" */}
                     {/* Correction: Wait, the project is "Chouiperie", makes sense. */}
                 </div>

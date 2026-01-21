@@ -5,10 +5,9 @@ export interface CommunityStats {
     topics: number;
     messages: number;
     reactions: number;
+    storageUsed?: number;
 }
 
-export const statsApi = {
-    getCommunityStats: async (): Promise<CommunityStats> => {
-        return apiClient<CommunityStats>('/api/stats');
-    }
+export const fetchStats = async (): Promise<CommunityStats> => {
+    return apiClient<CommunityStats>('/api/stats');
 };

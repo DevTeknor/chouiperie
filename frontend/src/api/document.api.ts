@@ -9,6 +9,7 @@ export interface Document {
     user_id: number;
     firstname?: string;
     lastname?: string;
+    size: number;
 }
 
 export const fetchDocuments = async (): Promise<Document[]> => {

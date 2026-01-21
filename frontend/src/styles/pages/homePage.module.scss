@@ -2,6 +2,27 @@
 @use '../mixin';
 
 .homePage {
+    background-color: #0f0f0f;
+    min-height: 100vh;
+    // Fix layout gap
+    margin-top: -90px;
+    padding-top: 90px; // Slightly less padding for Home as it has a banner image? 
+                       // Wait, if it has a banner image, maybe we don't want the overlap logic? 
+                       // The user asked to apply the background. I should apply the same gap fix logic too for consistency.
+                       // Actually, let's stick to the EXACT logic requested to remove gaps.
+    padding-top: 90px; // Header is approx 90px?
+                       // SciPage had padding-top: 130px with margin-top: -90px.
+                       // 130 - 90 = 40px visible top padding.
+    // Let's use the same values as SciPage for consistency.
+    padding-top: 90px; // Dashboard usually has an image at the top. 
+                       // If I put padding 130px, the image will start 40px down.
+                       // Let's try to match SciPage exactly first.
+    padding-top: 90px; // Actually, looking at SciPage code again: 
+                       // margin-top: -90px implies it pulls the container UP under the fixed header.
+                       // padding-top: 130px ensures the content starts below the header (90px) + 40px gap.
+                       // Home page has a big image at the top. We probably want the image to start RIGHT under the header or even BEHIND it?
+                       // If I apply the background color, I should apply the layout fix too.
+    
     display: flex;
     flex-direction: column;
     > img {

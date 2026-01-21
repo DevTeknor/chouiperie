@@ -10,7 +10,7 @@
     min-height: 200px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    cursor: pointer;
+    cursor: default;
 
     &:hover {
         transform: translateY(-5px);
@@ -52,8 +52,24 @@
                 svg { color: #3498db; }
             }
             &.doc {
-                background-color: rgba(46, 204, 113, 0.1); // Green tint
-                svg { color: #2ecc71; }
+                background-color: rgba(41, 128, 185, 0.1); // Blue
+                svg { color: #2980b9; }
+            }
+            &.xls {
+                background-color: rgba(39, 174, 96, 0.1); // Green
+                svg { color: #27ae60; }
+            }
+            &.ppt {
+                background-color: rgba(230, 126, 34, 0.1); // Orange
+                svg { color: #e67e22; }
+            }
+            &.zip {
+                background-color: rgba(155, 89, 182, 0.1); // Purple
+                svg { color: #9b59b6; }
+            }
+            &.txt {
+                background-color: rgba(149, 165, 166, 0.1); // Grey
+                svg { color: #95a5a6; }
             }
         }
 

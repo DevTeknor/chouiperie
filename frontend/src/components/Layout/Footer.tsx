@@ -10,8 +10,8 @@ export default function Footer() {
                 {/* Left Block: Brand */}
                 <div className={css.brandSection}>
                     <div className={css.brandHeader}>
-                        <div className={css.logoCircle}>V</div>
-                        <h2 className={css.brandTitle}>Vandières</h2>
+                        <div className={css.logoCircle}>C</div>
+                        <h2 className={css.brandTitle}>Chouiperie</h2>
                     </div>
                     <p className={css.brandDesc}>
                         Préserver l'histoire du Domaine à travers le temps. Un espace numérique dédié aux archives privées et à l'évolution architecturale du site.
@@ -49,7 +49,7 @@ export default function Footer() {
 
             <div className={css.bottomBar}>
                 <div className={css.copyright}>
-                    © 2026 TOUS DROITS RÉSERVÉS DOMAINE DE VANDIÈRES
+                    © 2026 TOUS DROITS RÉSERVÉS - Chouiperie
                 </div>
                 <div className={css.bottomLinks}>
                     <Link href="/privacy">CONFIDENTIALITÉ</Link>

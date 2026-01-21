@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
-import { statsApi, CommunityStats } from '@/api/stats.api';
+import { fetchStats, CommunityStats } from '@/api/stats.api';
 
 interface ForumContextType {
     stats: CommunityStats | null;
@@ -15,7 +15,7 @@ export function ForumProvider({ children }: { children: ReactNode }) {
 
     const refreshStats = useCallback(async () => {
         try {
-            const data = await statsApi.getCommunityStats();
+            const data = await fetchStats();
             setStats(data);
         } catch (err) {
             console.error('Failed to refresh stats', err);

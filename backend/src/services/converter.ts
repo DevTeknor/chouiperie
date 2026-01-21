@@ -15,13 +15,10 @@ export const convertToPdf = async (filePath: string, outputDir: string): Promise
         const outputPath = path.join(outputDir, outputFileName);
 
         // 1. Check if cached PDF already exists
-        // TEMPORARY: Force regenerate to apply font fix
-        /*
         if (fs.existsSync(outputPath)) {
             logger.info(`Serving cached PDF for ${fileName}`);
             return outputPath;
         }
-        */
 
         logger.info(`Generating PDF for ${fileName}...`);
 
