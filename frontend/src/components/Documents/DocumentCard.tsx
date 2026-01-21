@@ -9,6 +9,7 @@ import SvgEye from '@/components/Icons/SvgEye';
 import SvgDownload from '@/components/Icons/SvgDownload';
 
 interface DocumentCardProps {
+    id: number;
     type: 'pdf' | 'image' | 'doc';
     title: string;
     author: string;
@@ -16,7 +17,7 @@ interface DocumentCardProps {
     fileUrl?: string;
 }
 
-export default function DocumentCard({ type, title, author, date, fileUrl }: DocumentCardProps) {
+export default function DocumentCard({ id, type, title, author, date, fileUrl }: DocumentCardProps) {
     const renderIcon = () => {
         switch (type) {
             case 'pdf': return <SvgFilePdf />;
@@ -37,15 +38,30 @@ export default function DocumentCard({ type, title, author, date, fileUrl }: Doc
         document.body.removeChild(link);
     };
 
-    const handleView = () => {
-        if (!fileUrl) return;
-        window.open(`/${fileUrl}`, '_blank');
-    };
-
     const isViewable = () => {
         if (!fileUrl) return false;
         const extension = fileUrl.split('.').pop()?.toLowerCase();
-        return ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'txt'].includes(extension || '');
+        // Native + Office formats supported now via backend preview
+        return [
+            'pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'txt',
+            'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'odt', 'odp', 'ods'
+        ].includes(extension || '');
+    };
+
+    const handleView = () => {
+        if (!fileUrl) return;
+        
+        const extension = fileUrl.split('.').pop()?.toLowerCase();
+        const nativeFormats = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'webp', 'txt'];
+        
+        if (nativeFormats.includes(extension || '')) {
+            // Native format: open directly
+            window.open(`/${fileUrl}`, '_blank');
+        } else {
+            // Office format: use preview endpoint
+            // We use the ID to call the preview API
+            window.open(`/api/documents/${id}/preview`, '_blank');
+        }
     };
 
     return (

@@ -77,6 +77,7 @@ export default function SciPage() {
                     {filteredDocuments.map(doc => (
                         <DocumentCard 
                             key={doc.document_id}
+                            id={doc.document_id}
                             type={getType(doc.type)}
                             title={doc.title}
                             author={`${doc.firstname || ''} ${doc.lastname || ''}`}

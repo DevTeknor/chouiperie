@@ -70,3 +70,69 @@ export const uploadDocument = async (req: Request, res: Response) => {
         res.status(500).json({ message: 'Erreur lors de l\'upload du document' });
     }
 };
+
+import path from 'path';
+import fs from 'fs';
+import { convertToPdf } from '../services/converter';
+
+export const previewDocument = async (req: Request, res: Response) => {
+    try {
+        const documentId = req.params.id;
+        
+        // 1. Fetch document info
+        const [rows] = await db.query(
+            'SELECT * FROM documents WHERE document_id = ?', 
+            [documentId]
+        );
+        const docs = rows as any[];
+        
+        if (docs.length === 0) {
+            return res.status(404).json({ message: 'Document non trouvé' });
+        }
+        
+        const doc = docs[0];
+        // file_url is like "uploads/docs/foo.docx"
+        // We need absolute path for LibreOffice
+        const absoluteFilePath = path.resolve(__dirname, '../../', doc.file_url);
+        
+        if (!fs.existsSync(absoluteFilePath)) {
+            logger.error(`File not found on disk: ${absoluteFilePath}`);
+            return res.status(404).json({ message: 'Fichier physique introuvable' });
+        }
+
+        const extension = path.extname(doc.file_url).toLowerCase();
+        
+        // 2. Identify strategy
+        // Native viewable formats: send directly
+        if (['.pdf', '.jpg', '.jpeg', '.png', '.gif', '.webp', '.txt'].includes(extension)) {
+            return res.sendFile(absoluteFilePath);
+        }
+        
+        // Convertible formats: doc, docx, ppt, pptx, xls, xlsx, odt, odp, ods
+        if (['.doc', '.docx', '.ppt', '.pptx', '.xls', '.xlsx', '.odt', '.odp', '.ods'].includes(extension)) {
+            const previewsDir = path.resolve(__dirname, '../../uploads/previews');
+            
+            // Ensure directory exists (redundant with Dockerfile but safe)
+            if (!fs.existsSync(previewsDir)) {
+                fs.mkdirSync(previewsDir, { recursive: true });
+            }
+
+            try {
+                const pdfPath = await convertToPdf(absoluteFilePath, previewsDir);
+                // Send the generated PDF
+                // We use inline disposition to view in browser
+                return res.sendFile(pdfPath);
+            } catch (err) {
+                logger.error('Conversion failed', err);
+                return res.status(500).json({ message: 'Erreur lors de la conversion du document' });
+            }
+        }
+
+        // Neither viewable nor convertible
+        return res.status(415).json({ message: 'Format non visualisable' });
+
+    } catch (error) {
+        logger.error('Error previewing document:', error);
+        res.status(500).json({ message: 'Erreur serveur' });
+    }
+};

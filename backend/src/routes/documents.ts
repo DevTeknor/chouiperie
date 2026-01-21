@@ -12,4 +12,10 @@ router.get('/', authenticateToken, getAllDocuments);
 // Upload new document
 router.post('/', authenticateToken, upload, uploadDocument);
 
+import { previewDocument } from '../controllers/documentController';
+// Preview document (no auth required for purely viewing if we want to allow sharing, 
+// OR keep it protected. User asked for "viewing", usually implies logged in.
+// Let's keep it protected for consistency with access control).
+router.get('/:id/preview', authenticateToken, previewDocument);
+
 export default router;

@@ -5891,3 +5891,41 @@
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-21 15:17:02"}
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-21 15:17:02"}
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/notes.txt","service":"chouiperie-backend","timestamp":"2026-01-21 15:17:22"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/Rapport_Annuel_2025.pdf","service":"chouiperie-backend","timestamp":"2026-01-21 15:27:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/Rapport_Annuel_2025.pdf","service":"chouiperie-backend","timestamp":"2026-01-21 15:27:23"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-21 15:58:47"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-21 15:58:47"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-21 15:59:24"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-21 15:59:24"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-21 16:00:17"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-21 16:00:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-21 16:00:32"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] POST /api/auth/refresh","service":"chouiperie-backend","timestamp":"2026-01-21 16:00:32"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-21 16:00:32"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-21 16:06:59"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-21 16:06:59"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-21 16:06:59"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/notes.txt","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:02"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/docs-1769007050639-capture_d___cran_2024_07_01_181408.png","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:06"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/Rapport_Annuel_2025.pdf","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:13"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents/8/preview","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:24"}
+{"level":"info","message":"Generating PDF for old_contract.doc...","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:24"}
+{"level":"info","message":"PDF generated successfully for old_contract.doc","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:25"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/docs/notes.txt","service":"chouiperie-backend","timestamp":"2026-01-21 16:07:33"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] POST /api/documents","service":"chouiperie-backend","timestamp":"2026-01-21 16:08:22"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents/10/preview","service":"chouiperie-backend","timestamp":"2026-01-21 16:08:26"}
+{"level":"info","message":"Generating PDF for docs-1769011702053-fselkjflksjflkjselkfs.docx...","service":"chouiperie-backend","timestamp":"2026-01-21 16:08:26"}
+{"level":"info","message":"PDF generated successfully for docs-1769011702053-fselkjflksjflkjselkfs.docx","service":"chouiperie-backend","timestamp":"2026-01-21 16:08:27"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-21 16:09:59"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-21 16:09:59"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-21 16:11:48"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-21 16:11:48"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:13"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:13"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:13"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents/10/preview","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:16"}
+{"level":"info","message":"Generating PDF for docs-1769011702053-fselkjflksjflkjselkfs.docx...","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:16"}
+{"level":"info","message":"PDF generated successfully for docs-1769011702053-fselkjflksjflkjselkfs.docx","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents/2/preview","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:26"}
+{"level":"info","message":"Generating PDF for CR_Janvier.docx...","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:26"}
+{"level":"info","message":"PDF generated successfully for CR_Janvier.docx","service":"chouiperie-backend","timestamp":"2026-01-21 16:12:27"}
