@@ -14,6 +14,12 @@ export interface User {
     // The original type had it optional? No, string.
     password?: string;
     role_id: number;
+    // Profile Fields
+    bio?: string | null;
+    location?: string | null;
+    avatar_url?: string | null;
+    banner_url?: string | null;
+    username?: string | null;
     // Joins
     role?: string;
     level?: number;

@@ -29,14 +29,8 @@ CREATE TABLE `users` (
   `password` varchar(255) NOT NULL,
   `role_id` int(11) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-  `bio` text DEFAULT NULL,
-  `location` varchar(100) DEFAULT NULL,
-  `avatar_url` text DEFAULT NULL,
-  `banner_url` text DEFAULT NULL,
-  `username` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`),
-  UNIQUE KEY `username` (`username`),
   KEY `fk_users_roles` (`role_id`),
   CONSTRAINT `fk_users_roles` FOREIGN KEY (`role_id`) REFERENCES `roles` (`role_id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -47,7 +41,7 @@ CREATE TABLE `users` (
 DROP TABLE IF EXISTS `posts`;
 CREATE TABLE `posts` (
   `post_id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
   `content` text NOT NULL,
   `uploaded_at` datetime NOT NULL DEFAULT current_timestamp(),
   `user_id` int(11) NOT NULL,
@@ -78,7 +72,6 @@ CREATE TABLE `post_likes` (
 DROP TABLE IF EXISTS `images`;
 CREATE TABLE `images` (
   `image_id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) DEFAULT NULL,
   `image_url` text NOT NULL,
   `description` text DEFAULT NULL,
   `uploaded_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -113,33 +106,6 @@ CREATE TABLE `image_tags` (
   KEY `fk_imgtags_tag` (`tag_id`),
   CONSTRAINT `fk_imgtags_image` FOREIGN KEY (`image_id`) REFERENCES `images` (`image_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_imgtags_tag` FOREIGN KEY (`tag_id`) REFERENCES `tags` (`tag_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for image_reactions
--- ----------------------------
-DROP TABLE IF EXISTS `image_reactions`;
-CREATE TABLE `image_reactions` (
-  `user_id` int(11) NOT NULL,
-  `image_id` int(11) NOT NULL,
-  `reaction` varchar(50) NOT NULL,
-  PRIMARY KEY (`user_id`,`image_id`),
-  KEY `fk_imgreact_image` (`image_id`),
-  CONSTRAINT `fk_imgreact_image` FOREIGN KEY (`image_id`) REFERENCES `images` (`image_id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for post_reactions
--- ----------------------------
-DROP TABLE IF EXISTS `post_reactions`;
-CREATE TABLE `post_reactions` (
-  `user_id` int(11) NOT NULL,
-  `post_id` int(11) NOT NULL,
-  `reaction` varchar(50) NOT NULL,
-  PRIMARY KEY (`user_id`,`post_id`),
-  KEY `fk_postreact_post` (`post_id`),
-  CONSTRAINT `fk_postreact_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_postreact_post` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
@@ -223,18 +189,32 @@ DROP TABLE IF EXISTS `notifications`;
 CREATE TABLE `notifications` (
   `notification_id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
-  `actor_id` int(11) NOT NULL,
-  `type` varchar(50) NOT NULL,
-  `reference_id` int(11) NOT NULL,
+  `message` varchar(255) NOT NULL,
   `is_read` tinyint(1) NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `type` varchar(50) DEFAULT 'info',
+  `link` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`notification_id`),
   KEY `fk_notif_users` (`user_id`),
-  KEY `fk_notif_actor` (`actor_id`),
-  CONSTRAINT `fk_notif_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_notif_actor` FOREIGN KEY (`actor_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `fk_notif_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+
+-- ----------------------------
+-- Table structure for documents
+-- ----------------------------
+DROP TABLE IF EXISTS `documents`;
+CREATE TABLE `documents` (
+  `document_id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `type` varchar(50) NOT NULL COMMENT 'pdf, doc, docx, xls, xlsx, ppt, pptx, image, txt, zip',
+  `file_url` text NOT NULL,
+  `uploaded_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `user_id` int(11) NOT NULL,
+  PRIMARY KEY (`document_id`),
+  KEY `fk_documents_users` (`user_id`),
+  CONSTRAINT `fk_documents_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
 -- Initial Data Seeding
@@ -260,44 +240,67 @@ INSERT INTO `users` (`user_id`,`firstname`,`lastname`,`email`,`password`,`role_i
 (3, 'Bob', 'Family', 'bob@family.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 3);
 
 -- Posts
--- Posts (Seeding ~15 posts)
 INSERT INTO `posts` (`post_id`, `title`, `content`, `user_id`, `uploaded_at`, `parent_id`) VALUES
-(1, 'Bienvenue sur Chouiperie', 'Ceci est le premier post de bienvenue sur la plateforme Antigravity !', 1, DATE_SUB(NOW(), INTERVAL 10 DAY), NULL),
-(2, 'Discussion Scientifique', 'Parlons des dernières avancées en propulsion.', 2, DATE_SUB(NOW(), INTERVAL 9 DAY), NULL),
-(3, 'Re: Discussion Scientifique', 'Très intéressant, avez-vous vu le dernier papier ?', 3, DATE_SUB(NOW(), INTERVAL 9 DAY), 2),
-(4, 'Galerie Photos', 'Voici un post avec plusieurs images pour tester la grille !', 1, DATE_SUB(NOW(), INTERVAL 8 DAY), NULL),
-(5, 'Question sur le jardinage', 'Quelle est la meilleure saison pour planter des tomates ?', 3, DATE_SUB(NOW(), INTERVAL 7 DAY), NULL),
-(6, 'Technologie', 'Les nouveaux processeurs quantiques sont incroyables.', 2, DATE_SUB(NOW(), INTERVAL 6 DAY), NULL),
-(7, 'Randonnée du dimanche', 'Qui est partant pour une marche en forêt ce week-end ?', 1, DATE_SUB(NOW(), INTERVAL 5 DAY), NULL),
-(8, 'Recette de cuisine', 'Je partage ma recette de tarte aux pommes.', 3, DATE_SUB(NOW(), INTERVAL 5 DAY), NULL),
-(9, 'Cinéma', 'Quel film avez-vous vu récemment ?', 2, DATE_SUB(NOW(), INTERVAL 4 DAY), NULL),
-(10, 'Re: Cinéma', 'J''ai vu Dune 2, c''était époustouflant !', 1, DATE_SUB(NOW(), INTERVAL 4 DAY), 9),
-(11, 'Musique', 'Le dernier album de ce groupe est une pépite.', 3, DATE_SUB(NOW(), INTERVAL 3 DAY), NULL),
-(12, 'Voyage', 'Souvenirs de mon voyage au Japon.', 1, DATE_SUB(NOW(), INTERVAL 3 DAY), NULL),
-(13, 'Re: Voyage', 'Oh la chance ! C''est mon rêve d''y aller.', 2, DATE_SUB(NOW(), INTERVAL 2 DAY), 12),
-(14, 'Astrophotographie', 'J''ai réussi à capturer la voie lactée hier soir.', 2, DATE_SUB(NOW(), INTERVAL 2 DAY), NULL),
-(15, 'Coding', 'Quelqu''un s''y connait en Rust ici ?', 1, DATE_SUB(NOW(), INTERVAL 1 DAY), NULL),
-(16, 'Dernières nouvelles', 'Le projet avance bien !', 1, NOW(), NULL);
+(1, 'Bienvenue sur Chouiperie', 'Ceci est le premier post de bienvenue sur la plateforme Antigravity !', 1, NOW(), NULL),
+(2, 'Discussion Scientifique', 'Parlons des dernières avancées en propulsion.', 2, NOW(), NULL),
+(3, 'Re: Discussion Scientifique', 'Très intéressant, avez-vous vu le dernier papier ?', 3, NOW(), 2);
 
--- Images
-INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`,`post_id`) VALUES 
--- Post 4 (Gallery)
-('https://picsum.photos/id/10/800/600', 'Forêt', DATE_SUB(NOW(), INTERVAL 8 DAY), 1, 4),
-('https://picsum.photos/id/11/800/600', 'Lac', DATE_SUB(NOW(), INTERVAL 8 DAY), 1, 4),
-('https://picsum.photos/id/12/800/600', 'Plage', DATE_SUB(NOW(), INTERVAL 8 DAY), 1, 4),
-('https://picsum.photos/id/13/800/600', 'Montagne', DATE_SUB(NOW(), INTERVAL 8 DAY), 1, 4),
-('https://picsum.photos/id/14/800/600', 'Ville', DATE_SUB(NOW(), INTERVAL 8 DAY), 1, 4),
--- Post 7 (Randonnée)
-('https://picsum.photos/id/15/800/600', 'Forêt dense', DATE_SUB(NOW(), INTERVAL 5 DAY), 1, 7),
--- Post 12 (Voyage)
-('https://picsum.photos/id/16/800/600', 'Temple Japonais', DATE_SUB(NOW(), INTERVAL 3 DAY), 1, 12),
-('https://picsum.photos/id/17/800/600', 'Mont Fuji', DATE_SUB(NOW(), INTERVAL 3 DAY), 1, 12),
--- Post 14 (Astro)
-('https://picsum.photos/id/18/800/600', 'Ciel étoilé', DATE_SUB(NOW(), INTERVAL 2 DAY), 2, 14);
+-- Documents
+INSERT INTO `documents` (`title`, `type`, `file_url`, `uploaded_at`, `user_id`) VALUES
+('Rapport_Annuel_2025.pdf', 'pdf', 'uploads/docs/Rapport_Annuel_2025.pdf', DATE_SUB(NOW(), INTERVAL 10 DAY), 1),
+('Compte_Rendu_Reunion_Janvier.docx', 'docx', 'uploads/docs/CR_Janvier.docx', DATE_SUB(NOW(), INTERVAL 5 DAY), 2),
+('Budget_Previsionnel_2026.xlsx', 'xlsx', 'uploads/docs/Budget_2026.xlsx', DATE_SUB(NOW(), INTERVAL 2 DAY), 1),
+('Plan_Architecte_Vandieres.jpg', 'image', 'uploads/docs/Plan_Vandieres.jpg', DATE_SUB(NOW(), INTERVAL 15 DAY), 1),
+('Presentation_Projet_Renovation.pptx', 'pptx', 'uploads/docs/Projet_Renovation.pptx', DATE_SUB(NOW(), INTERVAL 8 DAY), 2),
+('Notes_Personnelles.txt', 'txt', 'uploads/docs/notes.txt', NOW(), 3),
+('Archives_Photos_2024.zip', 'zip', 'uploads/docs/archives_2024.zip', DATE_SUB(NOW(), INTERVAL 20 DAY), 1),
+('Ancien_Contrat_Assurance.doc', 'doc', 'uploads/docs/old_contract.doc', DATE_SUB(NOW(), INTERVAL 100 DAY), 1);
 
--- Unlinked images (Gallery/Uploads history)
-INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES 
-('uploads/2024/08/vandieres-drone-1.jpg', 'vandieres-drone-1.jpg', NOW(), 1),
-('uploads/2024/08/vortan.png', 'vortan.png', NOW(), 1);
+
+-- Restored Images from Filesystem
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/08/vandieres-drone-1.jpg', 'vandieres-drone-1.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/08/vandieres-drone-2.jpg', 'vandieres-drone-2.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/08/vortan.png', 'vortan.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/09/rhino.jpg', 'rhino.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/09/shipView.png', 'shipView.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/09/technoView.png', 'technoView.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/10/impala.jpg', 'impala.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/10/industryBuildingView.png', 'industryBuildingView.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/10/industryGlobalView.png', 'industryGlobalView.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/10/italy.jpg', 'italy.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/10/luminar.png', 'luminar.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/11/dashboard-bg.png', 'dashboard-bg.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/11/dog-b.jpg', 'dog-b.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/11/dog.jpg', 'dog.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/11/economicGlobalView.png', 'economicGlobalView.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/11/ferrite.png', 'ferrite.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/11/ic.png', 'ic.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/12/agricolGlobalView.png', 'agricolGlobalView.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/12/background.png', 'background.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/12/cat.jpg', 'cat.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2024/12/cerisier.jpg', 'cerisier.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2025/12/1766696386794-769331766.jpeg', '1766696386794-769331766.jpeg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2025/12/1766696386796-151576957.png', '1766696386796-151576957.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768398737013-270814159.jpg', '1768398737013-270814159.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768398737037-385448981.png', '1768398737037-385448981.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875157082-573799024.jpg', '1768875157082-573799024.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875157114-122615699.jpeg', '1768875157114-122615699.jpeg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875240126-594265709.jpg', '1768875240126-594265709.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875240195-483125089.jpeg', '1768875240195-483125089.jpeg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875482814-111075648.jpg', '1768875482814-111075648.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875482870-154714875.jpeg', '1768875482870-154714875.jpeg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875564014-1638202.jpg', '1768875564014-1638202.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768875564053-641251864.jpeg', '1768875564053-641251864.jpeg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768877200986-151087952.png', '1768877200986-151087952.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768877200993-580793635.png', '1768877200993-580793635.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768878568940-880007306.png', '1768878568940-880007306.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/2026/1/1768878568958-92096971.png', '1768878568958-92096971.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/docs/docs-1769007050639-capture_d___cran_2024_07_01_181408.png', 'docs-1769007050639-capture_d___cran_2024_07_01_181408.png', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/docs/Plan_Vandieres.jpg', 'Plan_Vandieres.jpg', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769037907448-efrei.webp', 'profiles-1769037907448-efrei.webp', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038131792-efrei.webp', 'profiles-1769038131792-efrei.webp', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038668236-cropped_1769038668216.webp', 'profiles-1769038668236-cropped_1769038668216.webp', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038722084-cropped_1769038722033.webp', 'profiles-1769038722084-cropped_1769038722033.webp', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038791325-cropped_1769038791292.webp', 'profiles-1769038791325-cropped_1769038791292.webp', NOW(), 1);
 
 SET FOREIGN_KEY_CHECKS = 1;

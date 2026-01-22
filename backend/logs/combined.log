@@ -6508,3 +6508,37 @@
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-21 23:45:34"}
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769038791325-cropped_1769038791292.webp","service":"chouiperie-backend","timestamp":"2026-01-21 23:45:34"}
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-21 23:45:34"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-22 14:02:17"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-22 14:02:17"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-22 14:10:43"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-22 14:10:43"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] POST /api/auth/refresh","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:17"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:31"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/2024/08/vandieres-drone-1.jpg","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:31"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/2024/08/vortan.png","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:31"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-22 14:11:35"}
+{"code":"ER_NO_SUCH_TABLE","errno":1146,"level":"error","message":"Table 'chouiperie_v1.documents' doesn't exist","service":"chouiperie-backend","sql":"\n            SELECT \n                d.document_id,\n                d.title,\n                d.type,\n                d.file_url,\n                d.uploaded_at,\n                d.user_id,\n                u.firstname,\n                u.lastname\n            FROM documents d\n            LEFT JOIN users u ON d.user_id = u.user_id\n            ORDER BY d.uploaded_at DESC\n        ","sqlMessage":"Table 'chouiperie_v1.documents' doesn't exist","sqlState":"42S02","stack":"Error: Table 'chouiperie_v1.documents' doesn't exist\n    at PromisePool.query (/app/node_modules/mysql2/lib/promise/pool.js:36:22)\n    at getAllDocuments (/app/src/controllers/documentController.ts:7:33)\n    at Layer.handleRequest (/app/node_modules/router/lib/layer.js:152:17)\n    at next (/app/node_modules/router/lib/route.js:157:13)\n    at /app/src/middlewares/auth.ts:38:9\n    at /app/node_modules/jsonwebtoken/verify.js:261:12\n    at getSecret (/app/node_modules/jsonwebtoken/verify.js:97:14)\n    at Object.module.exports [as verify] (/app/node_modules/jsonwebtoken/verify.js:101:10)\n    at authenticateToken (/app/src/middlewares/auth.ts:30:9)\n    at Layer.handleRequest (/app/node_modules/router/lib/layer.js:152:17)","timestamp":"2026-01-22 14:11:35"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-22 14:15:39"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-22 14:15:39"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-22 14:16:10"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-22 14:16:10"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:44"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:44"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:44"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/stats","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:44"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:47"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/2024/08/vortan.png","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:47"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/2024/08/vandieres-drone-1.jpg","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:47"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/posts/all?limit=5&offset=0","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:52"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/stats","service":"chouiperie-backend","timestamp":"2026-01-22 14:17:52"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-22 14:22:28"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-22 14:22:28"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-22 14:23:10"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-22 14:23:10"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] POST /api/users/1/media","service":"chouiperie-backend","timestamp":"2026-01-22 14:23:20"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-22 14:23:20"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769091800539-cropped_1769091800480.webp","service":"chouiperie-backend","timestamp":"2026-01-22 14:23:20"}
+{"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-22 14:23:20"}
