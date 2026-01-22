@@ -1,3 +1,16 @@
+@use '../../variables';
+
+@keyframes ring {
+    0% { transform: rotate(0); }
+    15% { transform: rotate(25deg); }
+    30% { transform: rotate(-20deg); }
+    45% { transform: rotate(15deg); }
+    60% { transform: rotate(-10deg); }
+    75% { transform: rotate(5deg); }
+    90% { transform: rotate(-2deg); }
+    100% { transform: rotate(0); }
+}
+
 .wrapper {
     position: relative;
     display: flex;
@@ -14,70 +27,94 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    transition: background-color 0.2s, color 0.2s;
-    color: #4b5563; // Gray-600
+    transition: color 0.3s ease, opacity 0.3s ease;
+    color: var(--text-primary); // Match header
+    opacity: 0.6; // Match header defaults
 
     svg {
         width: 1.5rem;
         height: 1.5rem;
+        transform-origin: top center; 
     }
     
     &:hover {
-        background-color: #f3f4f6; // Gray-100
-        color: #111827; // Gray-900
+        background-color: transparent; 
+        color: variables.$peach;
+        opacity: 1;
+
+        svg {
+            // Finite cycle with damping, slightly faster for "shake" feel
+            animation: ring 0.8s ease-in-out 1;
+        }
     }
 }
 
+
+// Badge
 .badge {
     position: absolute;
     top: 0;
     right: 0;
-    background: #ef4444;
-    color: white;
-    font-size: 0.75rem;
-    font-weight: bold;
-    min-width: 18px;
-    height: 18px;
+    background: variables.$peach;
+    color: variables.$white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
     border-radius: 9999px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid white;
+    border: 2px solid var(--bg-primary); // Match header background for cutout
 }
 
+// Dropdown Container
 .dropdown {
     position: absolute;
     top: 100%;
-    right: 0;
-    width: 320px;
-    background: white;
-    border-radius: 0.5rem;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
+    right: -10px; // Align slightly inwards
+    width: 380px;
+    background: var(--card-bg); // Dark theme card
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); // Deep shadow
+    border: 1px solid rgba(255, 255, 255, 0.1); // Subtle border
     z-index: 50;
     overflow: hidden;
-    margin-top: 0.5rem;
+    margin-top: 1rem;
+    backdrop-filter: blur(10px);
+    
+    // Animation
+    animation: slideDown 0.2s ease-out;
 }
 
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+// Dropdown Header
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid #e5e7eb;
-    background: #f9fafb;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2); 
 
     h3 {
         margin: 0;
-        font-size: 1rem;
-        font-weight: 600;
-        color: #1f2937;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+        // Removed flex: 1 to prevent forced push, let justify-content handle it
     }
 
     .actions {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 1rem; // Balanced gap
     }
 
     .refreshBtn {
@@ -86,77 +123,123 @@
         cursor: pointer;
         padding: 0.4rem;
         border-radius: 50%;
-        color: #6b7280;
+        color: var(--text-secondary);
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background-color 0.2s, color 0.2s;
+        transition: all 0.3s ease;
+        opacity: 0.6; 
 
         svg {
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 1.1rem;
+            height: 1.1rem;
         }
 
         &:hover {
-            background-color: #e5e7eb;
-            color: #111827;
+            background-color: transparent; 
+            color: variables.$peach; 
+            opacity: 1;
+            
+            // Animation: Single turn, ease-in-out
+            svg {
+                animation: spin 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) 1; 
+            }
         }
     }
 
     .markAllBtn {
         background: none;
         border: none;
-        color: #3b82f6;
-        font-size: 0.8rem;
+        color: variables.$peach; 
+        font-size: 0.65rem; // Reduced size to fit better
+        font-weight: 700;
+        text-transform: uppercase;
         cursor: pointer;
-        &:hover { text-decoration: underline; }
+        opacity: 0.8;
+        letter-spacing: 0.05rem;
+        white-space: nowrap; 
+        
+        &:hover { 
+            opacity: 1;
+            text-decoration: underline; 
+        }
     }
 }
 
 .list {
     max-height: 400px;
     overflow-y: auto;
+    
+    // Custom Scrollbar
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        &:hover { background: rgba(255, 255, 255, 0.2); }
+    }
 }
 
 .item {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid #f3f4f6;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     cursor: pointer;
     transition: background 0.2s;
+    background: transparent;
+
+    &:last-child {
+        border-bottom: none;
+    }
 
     &:hover {
-        background: #f9fafb;
+        background: rgba(255, 255, 255, 0.03);
     }
 
     &.unread {
-        background: #eff6ff;
-        &:hover { background: #dbeafe; }
+        background: rgba(variables.$peach, 0.08); // Subtle peach tint
+        border-left: 3px solid variables.$peach;
+        
+        &:hover { 
+            background: rgba(variables.$peach, 0.12); 
+        }
     }
 
     p {
         margin: 0;
         font-size: 0.9rem;
-        color: #374151;
+        color: var(--text-primary);
         line-height: 1.4;
+        
+        strong {
+           color: #fff; 
+        }
     }
 
     .context {
         font-size: 0.8rem;
-        color: #6b7280;
+        color: var(--text-secondary);
         margin-top: 0.25rem;
         font-style: italic;
+        opacity: 0.8;
     }
 
     .date {
         display: block;
-        font-size: 0.75rem;
-        color: #9ca3af;
-        margin-top: 0.25rem;
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+        text-transform: uppercase;
+        opacity: 0.5;
     }
 }
 
 .empty {
-    padding: 2rem;
+    padding: 3rem 1rem;
     text-align: center;
-    color: #9ca3af;
+    color: var(--text-secondary);
+    font-style: italic;
 }

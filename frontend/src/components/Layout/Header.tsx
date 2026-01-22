@@ -80,13 +80,13 @@ export default function Header() {
                         <span className={css.userRole}>{user.role}</span>
                     </div>
                     <div className={css.userAvatar}>
-                        {/* Use a placeholder image or user image if available */}
-                        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" /> 
-                        {/* Using a reliable placeholder service for the demo "Man with glasses" look, 
-                            or specific asset if I had one. 
-                            Prompt mentions "avatar circulaire de l'homme à lunettes". 
-                            I'll use a specific pravatar that looks like it or just a placeholder. 
-                        */}
+                        <img 
+                            src={user.avatar_url ? `/${user.avatar_url}` : "/userTemplate.png"} 
+                            alt={`${user.firstname} Avatar`} 
+                            onError={(e) => {
+                                (e.target as HTMLImageElement).src = "/userTemplate.png";
+                            }}
+                        />
                     </div>
                 </Link>
             </div>
