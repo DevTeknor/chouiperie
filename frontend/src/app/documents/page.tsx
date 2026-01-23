@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import css from '@/styles/pages/sciPage.module.scss';
+import css from '@/styles/pages/documentsPage.module.scss';
 import widgetStyles from '@/styles/components/documents/dashboardWidgets.module.scss';
 import DocumentCard from '@/components/Documents/DocumentCard';
 import { UploadWidget, SearchWidget } from '@/components/Documents/DashboardWidgets';
 
 import { useAuth } from '@/context/AuthContext';
 
-export default function SciPage() {
+export default function DocumentsPage() {
     const { user } = useAuth();
     const [documents, setDocuments] = React.useState<any[]>([]);
     const [searchTerm, setSearchTerm] = React.useState('');
@@ -84,7 +84,7 @@ export default function SciPage() {
     const totalFilteredSize = filteredDocuments.reduce((acc, doc) => acc + (doc.size || 0), 0);
 
     return (
-        <main className={css.sciPage}>
+        <main className={css.documentsPage}>
             <div className={css.container}>
                 {/* Header Section */}
                 <header className={css.header}>

@@ -58,7 +58,7 @@ export default function Header() {
                 <Link href="/dashboard" className={isActive('/dashboard')}>DASHBOARD</Link>
                 <Link href="/forum" className={isActive('/forum')}>FORUM</Link>
                 <Link href="/gallery" className={isActive('/gallery')}>GALERIES</Link>
-                <Link href="/sci" className={isActive('/sci')}>DOCUMENTS</Link>
+                <Link href="/documents" className={isActive('/documents')}>DOCUMENTS</Link>
             </nav>
 
             {/* RIGHT: TOOLS & PROFILE */}

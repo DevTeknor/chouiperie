@@ -1,7 +1,7 @@
 @use '../variables';
 @use '../mixin';
 
-.sciPage { // Keeping same class name for compatibility with existing import if we don't change component name
+.documentsPage { // Keeping same class name for compatibility with existing import if we don't change component name
     background-color: #0f0f0f; // Deep black body bg override specifically for this page if needed, or rely on global .dark
     min-height: 100vh;
     padding-bottom: 5rem;
