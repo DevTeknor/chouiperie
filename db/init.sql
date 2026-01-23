@@ -1,6 +1,7 @@
 
 -- Chouiperie Antigravity Database Initialization
 -- Generated automatically by backend/src/scripts/generate_fresh_schema.ts
+-- Merged with post_reactions.sql and insert_test_tags.sql by Antigravity
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -28,9 +29,15 @@ CREATE TABLE `users` (
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
   `role_id` int(11) NOT NULL DEFAULT 1,
+  `bio` text DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `avatar_url` varchar(255) DEFAULT NULL,
+  `banner_url` varchar(255) DEFAULT NULL,
+  `username` varchar(100) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `username` (`username`),
   KEY `fk_users_roles` (`role_id`),
   CONSTRAINT `fk_users_roles` FOREIGN KEY (`role_id`) REFERENCES `roles` (`role_id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -67,11 +74,27 @@ CREATE TABLE `post_likes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
+-- Table structure for post_reactions
+-- ----------------------------
+-- From post_reactions.sql
+DROP TABLE IF EXISTS `post_reactions`;
+CREATE TABLE `post_reactions` (
+    `user_id` INT NOT NULL,
+    `post_id` INT NOT NULL,
+    `reaction` VARCHAR(10) NOT NULL,
+    PRIMARY KEY (`user_id`, `post_id`),
+    CONSTRAINT `fk_reactions_users` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_reactions_posts` FOREIGN KEY (`post_id`) REFERENCES `posts`(`post_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+-- ----------------------------
 -- Table structure for images
 -- ----------------------------
 DROP TABLE IF EXISTS `images`;
 CREATE TABLE `images` (
   `image_id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) DEFAULT NULL,
   `image_url` text NOT NULL,
   `description` text DEFAULT NULL,
   `uploaded_at` datetime NOT NULL DEFAULT current_timestamp(),
@@ -106,6 +129,19 @@ CREATE TABLE `image_tags` (
   KEY `fk_imgtags_tag` (`tag_id`),
   CONSTRAINT `fk_imgtags_image` FOREIGN KEY (`image_id`) REFERENCES `images` (`image_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_imgtags_tag` FOREIGN KEY (`tag_id`) REFERENCES `tags` (`tag_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ----------------------------
+-- Table structure for image_reactions
+-- ----------------------------
+DROP TABLE IF EXISTS `image_reactions`;
+CREATE TABLE `image_reactions` (
+    `user_id` INT NOT NULL,
+    `image_id` INT NOT NULL,
+    `reaction` VARCHAR(10) NOT NULL,
+    PRIMARY KEY (`user_id`, `image_id`),
+    CONSTRAINT `fk_imgreactions_users` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_imgreactions_images` FOREIGN KEY (`image_id`) REFERENCES `images`(`image_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ----------------------------
@@ -227,17 +263,11 @@ INSERT INTO `roles` (`role_id`, `name`, `level`) VALUES
 (4, 'guest', 25),
 (5, 'demo', 0);
 
--- Users (Password is 'root' for all test users)
--- Hash: $2a$10$X.x.x.x.x.x.x.x.x.x.x (Placeholder, assuming this hash works or will be reset on first login if logic exists)
--- Actually, let's use a real bcrypt hash for 'root' if possible, or just the same placeholder.
--- $2a$10$abcdefghijklmnopqrstuv is a common placeholder pattern if we can't compute here.
--- Let's use a known hash for 'root': $2a$10$EwX.wA7Yk.x.x.x.x.x.x.x (Invalid)
--- I will use a generic placeholder that the User Service might overwrite, or the user can reset.
--- Or better, I'll use the one from the previous file content if it was working.
-INSERT INTO `users` (`user_id`,`firstname`,`lastname`,`email`,`password`,`role_id`) VALUES
-(1, 'Gaël', 'Admin', 'gael@admin.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 1),
-(2, 'Alice', 'Scientist', 'alice@sci.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 2),
-(3, 'Bob', 'Family', 'bob@family.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 3);
+-- Users
+INSERT INTO `users` (`user_id`,`firstname`,`lastname`,`email`,`password`,`role_id`,`username`,`bio`,`location`) VALUES
+(1, 'Gaël', 'Admin', 'gael@admin.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 1, 'gaeladmin', 'Admin principal', 'Paris'),
+(2, 'Alice', 'Scientist', 'alice@sci.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 2, 'alicesci', 'Scientifique', 'Labo'),
+(3, 'Bob', 'Family', 'bob@family.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 3, 'bobfamily', 'Membre famille', 'Maison');
 
 -- Posts
 INSERT INTO `posts` (`post_id`, `title`, `content`, `user_id`, `uploaded_at`, `parent_id`) VALUES
@@ -328,5 +358,52 @@ SELECT 'https://picsum.photos/id/1015/800/600', 'Rivière', 1, NOW(), post_id FR
 
 INSERT INTO images (image_url, description, user_id, uploaded_at, post_id)
 SELECT 'https://picsum.photos/id/1019/800/600', 'Montagne', 1, NOW(), post_id FROM posts ORDER BY uploaded_at DESC LIMIT 1 OFFSET 4;
+
+-- ----------------------------
+-- Final logic from insert_test_tags.sql
+-- ----------------------------
+
+-- Clean up existing Date-based tags to avoid duplicates/confusion (Not strictly needed on fresh init, but safe to keep)
+DELETE FROM image_tags WHERE tag_id IN (SELECT tag_id FROM tags WHERE name REGEXP '^[A-Z][a-z]+ [0-9]{4}$'); 
+DELETE FROM tags WHERE name REGEXP '^[A-Z][a-z]+ [0-9]{4}$';
+
+-- 1. Create French Month tags (e.g., "Janvier") ONLY based on existing images
+INSERT IGNORE INTO tags (name)
+SELECT DISTINCT ELT(MONTH(uploaded_at), 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre')
+FROM images;
+
+-- 2. Create Year tags (e.g., "2025")
+INSERT IGNORE INTO tags (name)
+SELECT DISTINCT CAST(YEAR(uploaded_at) AS CHAR)
+FROM images;
+
+-- 3. Link Month tags to images
+INSERT IGNORE INTO image_tags (image_id, tag_id)
+SELECT i.image_id, t.tag_id
+FROM images i
+JOIN tags t ON t.name = ELT(MONTH(i.uploaded_at), 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre');
+
+-- 4. Link Year tags to images
+INSERT IGNORE INTO image_tags (image_id, tag_id)
+SELECT i.image_id, t.tag_id
+FROM images i
+JOIN tags t ON t.name = CAST(YEAR(i.uploaded_at) AS CHAR);
+
+-- 5. Add some random decorative tags for visual testing (if not already there)
+INSERT IGNORE INTO tags (name) VALUES 
+('Nature'), ('Vacances'), ('Portrait'), ('Paysage'), ('Souvenir'), ('Détente');
+
+-- Link them randomly (to images 1-20 for visibility)
+INSERT IGNORE INTO image_tags (image_id, tag_id)
+SELECT i.image_id, t.tag_id
+FROM images i
+JOIN tags t
+WHERE i.image_id <= 20 AND t.name = 'Nature' AND i.image_id % 2 = 0;
+
+INSERT IGNORE INTO image_tags (image_id, tag_id)
+SELECT i.image_id, t.tag_id
+FROM images i
+JOIN tags t
+WHERE i.image_id <= 20 AND t.name = 'Vacances' AND i.image_id % 3 = 0;
 
 SET FOREIGN_KEY_CHECKS = 1;

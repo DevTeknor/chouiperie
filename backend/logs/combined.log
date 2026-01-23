@@ -6603,3 +6603,66 @@
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-22 16:12:03"}
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769091800539-cropped_1769091800480.webp","service":"chouiperie-backend","timestamp":"2026-01-22 16:12:03"}
 {"ip":"172.18.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-22 16:12:03"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-23 16:02:29"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-23 16:02:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:03:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] POST /api/auth/refresh","service":"chouiperie-backend","timestamp":"2026-01-23 16:03:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] POST /api/auth/login","service":"chouiperie-backend","timestamp":"2026-01-23 16:03:30"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] POST /api/auth/login","service":"chouiperie-backend","timestamp":"2026-01-23 16:04:26"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-23 16:10:48"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-23 16:10:48"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:11:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] POST /api/auth/refresh","service":"chouiperie-backend","timestamp":"2026-01-23 16:11:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:13:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] POST /api/auth/refresh","service":"chouiperie-backend","timestamp":"2026-01-23 16:13:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] POST /api/auth/login","service":"chouiperie-backend","timestamp":"2026-01-23 16:13:25"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:13:25"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-23 16:13:28"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:13"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:13"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/stats","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/posts/all?limit=5&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:28"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:29"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:30"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:30"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:15:30"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:08"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:08"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:20"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:39"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:39"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:39"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:40"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:40"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:17:40"}
+{"level":"info","message":"Serveur démarré sur http://0.0.0.0:5000","service":"chouiperie-backend","timestamp":"2026-01-23 16:20:47"}
+{"0":"http://localhost","1":"http://localhost:3000","level":"info","message":"Origines CORS autorisées :","service":"chouiperie-backend","timestamp":"2026-01-23 16:20:47"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/users/me","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/notifications","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/images/recent?limit=12&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769038791325-cropped_1769038791292.webp","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769038722084-cropped_1769038722033.webp","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769038668236-cropped_1769038668216.webp","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769038131792-efrei.webp","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/profiles/profiles-1769037907448-efrei.webp","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/docs/Plan_Vandieres.jpg","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/docs/docs-1769007050639-capture_d___cran_2024_07_01_181408.png","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/2026/1/1768878568958-92096971.png","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/2026/1/1768878568940-880007306.png","service":"chouiperie-backend","timestamp":"2026-01-23 16:21:00"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/posts/all?limit=5&offset=0","service":"chouiperie-backend","timestamp":"2026-01-23 16:22:16"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/stats","service":"chouiperie-backend","timestamp":"2026-01-23 16:22:16"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/documents","service":"chouiperie-backend","timestamp":"2026-01-23 16:22:26"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /api/stats","service":"chouiperie-backend","timestamp":"2026-01-23 16:22:26"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/docs/notes.txt","service":"chouiperie-backend","timestamp":"2026-01-23 16:22:36"}
+{"ip":"172.19.0.1","level":"info","message":"[Request] GET /uploads/docs/notes.txt","service":"chouiperie-backend","timestamp":"2026-01-23 16:22:38"}
