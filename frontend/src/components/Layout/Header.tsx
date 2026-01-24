@@ -57,7 +57,7 @@ export default function Header() {
             <nav className={css.navSection}>
                 <Link href="/dashboard" className={isActive('/dashboard')}>DASHBOARD</Link>
                 <Link href="/forum" className={isActive('/forum')}>FORUM</Link>
-                <Link href="/gallery" className={isActive('/gallery')}>GALERIES</Link>
+                <Link href="/gallery" className={isActive('/gallery')}>GALERIE</Link>
                 <Link href="/documents" className={isActive('/documents')}>DOCUMENTS</Link>
             </nav>
 

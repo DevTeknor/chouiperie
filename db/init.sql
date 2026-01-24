@@ -1,7 +1,10 @@
 
 -- Chouiperie Antigravity Database Initialization
 -- Generated automatically by backend/src/scripts/generate_fresh_schema.ts
--- Merged with post_reactions.sql and insert_test_tags.sql by Antigravity
+
+DROP DATABASE IF EXISTS `chouiperie_v1_db`;
+CREATE DATABASE `chouiperie_v1_db`;
+USE `chouiperie_v1_db`;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -28,12 +31,12 @@ CREATE TABLE `users` (
   `lastname` varchar(100) DEFAULT NULL,
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `role_id` int(11) NOT NULL DEFAULT 1,
   `bio` text DEFAULT NULL,
   `location` varchar(255) DEFAULT NULL,
-  `avatar_url` varchar(255) DEFAULT NULL,
-  `banner_url` varchar(255) DEFAULT NULL,
+  `avatar_url` text DEFAULT NULL,
+  `banner_url` text DEFAULT NULL,
   `username` varchar(100) DEFAULT NULL,
+  `role_id` int(11) NOT NULL DEFAULT 1,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `email` (`email`),
@@ -72,21 +75,6 @@ CREATE TABLE `post_likes` (
   CONSTRAINT `fk_likes_post` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_likes_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- ----------------------------
--- Table structure for post_reactions
--- ----------------------------
--- From post_reactions.sql
-DROP TABLE IF EXISTS `post_reactions`;
-CREATE TABLE `post_reactions` (
-    `user_id` INT NOT NULL,
-    `post_id` INT NOT NULL,
-    `reaction` VARCHAR(10) NOT NULL,
-    PRIMARY KEY (`user_id`, `post_id`),
-    CONSTRAINT `fk_reactions_users` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
-    CONSTRAINT `fk_reactions_posts` FOREIGN KEY (`post_id`) REFERENCES `posts`(`post_id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 
 -- ----------------------------
 -- Table structure for images
@@ -225,14 +213,18 @@ DROP TABLE IF EXISTS `notifications`;
 CREATE TABLE `notifications` (
   `notification_id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
-  `message` varchar(255) NOT NULL,
+  `actor_id` int(11) NOT NULL,
+  `type` varchar(50) NOT NULL,
+  `reference_id` int(11) NOT NULL,
   `is_read` tinyint(1) NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-  `type` varchar(50) DEFAULT 'info',
-  `link` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`notification_id`),
   KEY `fk_notif_users` (`user_id`),
-  CONSTRAINT `fk_notif_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE
+  KEY `fk_notif_actors` (`actor_id`),
+  KEY `fk_notif_ref` (`reference_id`),
+  CONSTRAINT `fk_notif_users` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_notif_actors` FOREIGN KEY (`actor_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_notif_ref` FOREIGN KEY (`reference_id`) REFERENCES `posts` (`post_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
@@ -263,11 +255,11 @@ INSERT INTO `roles` (`role_id`, `name`, `level`) VALUES
 (4, 'guest', 25),
 (5, 'demo', 0);
 
--- Users
-INSERT INTO `users` (`user_id`,`firstname`,`lastname`,`email`,`password`,`role_id`,`username`,`bio`,`location`) VALUES
-(1, 'Gaël', 'Admin', 'gael@admin.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 1, 'gaeladmin', 'Admin principal', 'Paris'),
-(2, 'Alice', 'Scientist', 'alice@sci.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 2, 'alicesci', 'Scientifique', 'Labo'),
-(3, 'Bob', 'Family', 'bob@family.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 3, 'bobfamily', 'Membre famille', 'Maison');
+-- Users (Password is 'root' for all test users)
+INSERT INTO `users` (`user_id`,`firstname`,`lastname`,`email`,`password`,`role_id`) VALUES
+(1, 'Gaël', 'Admin', 'gael@admin.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 1),
+(2, 'Alice', 'Scientist', 'alice@sci.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 2),
+(3, 'Bob', 'Family', 'bob@family.com', '$argon2id$v=19$m=65536,t=3,p=1$kvxf0UrpIr7Kcdy84s2rgQ$J+G4ALebl2RQ1UHZg8oB8mLY55Onht4QztWIHTEva/Y', 3);
 
 -- Posts
 INSERT INTO `posts` (`post_id`, `title`, `content`, `user_id`, `uploaded_at`, `parent_id`) VALUES
@@ -275,22 +267,35 @@ INSERT INTO `posts` (`post_id`, `title`, `content`, `user_id`, `uploaded_at`, `p
 (2, 'Discussion Scientifique', 'Parlons des dernières avancées en propulsion.', 2, NOW(), NULL),
 (3, 'Re: Discussion Scientifique', 'Très intéressant, avez-vous vu le dernier papier ?', 3, NOW(), 2);
 
-INSERT INTO `posts` (`title`, `content`, `user_id`, `uploaded_at`) VALUES 
+INSERT INTO `posts` (`title`,`content`, `user_id`, `uploaded_at`) VALUES 
 ('Découverte du domaine', 'J''ai adoré la visite hier, c''était magnifique. Les jardins sont superbes.', 1, DATE_SUB(NOW(), INTERVAL 1 DAY)),
 ('Question sur les horaires', 'Est-ce que le domaine est ouvert le dimanche prochain ?', 1, DATE_SUB(NOW(), INTERVAL 2 DAY)),
 ('Photo du lac', 'Je vais poster des photos du lac bientôt.', 1, DATE_SUB(NOW(), INTERVAL 3 DAY)),
 ('Recette locale', 'Quelqu''un a la recette du gâteau servi au café ?', 1, DATE_SUB(NOW(), INTERVAL 4 DAY)),
 ('Objets trouvés', 'J''ai perdu mes clés près de l''entrée, si quelqu''un les trouve...', 1, DATE_SUB(NOW(), INTERVAL 5 DAY)),
-('Événement à venir', 'N''oubliez pas le concert de samedi soir !', 1, DATE_SUB(NOW(), INTERVAL 6 DAY)),
-('Feedback site web', 'Le nouveau site est vraiment pas mal, bravo à l''équipe.', 1, DATE_SUB(NOW(), INTERVAL 7 DAY)),
-('Recherche partenaire de tennis', 'Dispo pour jouer ce week-end ?', 1, DATE_SUB(NOW(), INTERVAL 8 DAY)),
-('Observation oiseaux', 'Vu un héron ce matin, très rare !', 1, DATE_SUB(NOW(), INTERVAL 9 DAY)),
-('Problème parking', 'Le parking était plein à craquer.', 1, DATE_SUB(NOW(), INTERVAL 10 DAY)),
-('Suggestion amélioration', 'Il faudrait plus de poubelles dans le parc.', 1, DATE_SUB(NOW(), INTERVAL 11 DAY)),
-('Bonjour à tous', 'Nouveau sur le forum !', 1, DATE_SUB(NOW(), INTERVAL 12 DAY)),
-('Météo', 'Il va faire beau toute la semaine.', 1, DATE_SUB(NOW(), INTERVAL 13 DAY)),
-('Travaux', 'Attention travaux sur la route d''accès.', 1, DATE_SUB(NOW(), INTERVAL 14 DAY)),
-('Souvenir', 'Je me rappelle des débuts du domaine...', 1, DATE_SUB(NOW(), INTERVAL 15 DAY));
+('Événement à venir', 'N''oubliez pas le concert de samedi soir !', 1, DATE_SUB(NOW(), INTERVAL 6 DAY));
+
+-- Replies
+INSERT INTO `posts` (`title`, `content`, `user_id`, `uploaded_at`, `parent_id`) VALUES
+('Re: Découverte du domaine', 'Merci ! Nous faisons de notre mieux pour l''entretien.', 2, DATE_ADD(DATE_SUB(NOW(), INTERVAL 1 DAY), INTERVAL 1 HOUR), (SELECT post_id FROM (SELECT post_id FROM `posts` WHERE title = 'Découverte du domaine' LIMIT 1) as p)),
+('Re: Découverte du domaine', 'C''est vrai que les rosiers sont magnifiques en ce moment.', 3, DATE_ADD(DATE_SUB(NOW(), INTERVAL 1 DAY), INTERVAL 2 HOUR), (SELECT post_id FROM (SELECT post_id FROM `posts` WHERE title = 'Découverte du domaine' LIMIT 1) as p)),
+('Re: Question sur les horaires', 'Oui, nous sommes ouverts de 10h à 18h.', 2, DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 DAY), INTERVAL 1 HOUR), (SELECT post_id FROM (SELECT post_id FROM `posts` WHERE title = 'Question sur les horaires' LIMIT 1) as p)),
+('Re: Photo du lac', 'Hâte de voir ça !', 3, DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 30 MINUTE), (SELECT post_id FROM (SELECT post_id FROM `posts` WHERE title = 'Photo du lac' LIMIT 1) as p)),
+('Re: Recette locale', 'Je crois que c''est une recette secrète de la grand-mère !', 2, DATE_ADD(DATE_SUB(NOW(), INTERVAL 4 DAY), INTERVAL 2 HOUR), (SELECT post_id FROM (SELECT post_id FROM `posts` WHERE title = 'Recette locale' LIMIT 1) as p)),
+('Re: Événement à venir', 'Je serai là avec toute la famille.', 3, DATE_ADD(DATE_SUB(NOW(), INTERVAL 6 DAY), INTERVAL 5 HOUR), (SELECT post_id FROM (SELECT post_id FROM `posts` WHERE title = 'Événement à venir' LIMIT 1) as p));
+
+-- ----------------------------
+-- Table structure for post_reactions
+-- ----------------------------
+DROP TABLE IF EXISTS `post_reactions`;
+CREATE TABLE `post_reactions` (
+    `user_id` INT NOT NULL,
+    `post_id` INT NOT NULL,
+    `reaction` VARCHAR(10) NOT NULL,
+    PRIMARY KEY (`user_id`, `post_id`),
+    CONSTRAINT `fk_postreactions_users` FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_postreactions_posts` FOREIGN KEY (`post_id`) REFERENCES `posts`(`post_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Documents
 INSERT INTO `documents` (`title`, `type`, `file_url`, `uploaded_at`, `user_id`) VALUES
@@ -302,6 +307,31 @@ INSERT INTO `documents` (`title`, `type`, `file_url`, `uploaded_at`, `user_id`) 
 ('Notes_Personnelles.txt', 'txt', 'uploads/docs/notes.txt', NOW(), 3),
 ('Archives_Photos_2024.zip', 'zip', 'uploads/docs/archives_2024.zip', DATE_SUB(NOW(), INTERVAL 20 DAY), 1),
 ('Ancien_Contrat_Assurance.doc', 'doc', 'uploads/docs/old_contract.doc', DATE_SUB(NOW(), INTERVAL 100 DAY), 1);
+
+
+-- More Replies for testing
+INSERT INTO `posts` (`title`, `content`, `user_id`, `uploaded_at`, `parent_id`) VALUES
+('Re: Bienvenue sur Chouiperie', 'Merci pour cet accueil !', 2, DATE_ADD(NOW(), INTERVAL 10 MINUTE), 1),
+('Re: Bienvenue sur Chouiperie', 'Hâte de voir la suite.', 3, DATE_ADD(NOW(), INTERVAL 20 MINUTE), 1),
+('Re: Bienvenue sur Chouiperie', 'Bravo pour le lancement.', 2, DATE_ADD(NOW(), INTERVAL 30 MINUTE), 1),
+('Re: Discussion Scientifique', 'Effectivement, la propulsion ionique progresse.', 3, DATE_ADD(NOW(), INTERVAL 1 DAY), 2),
+('Re: Discussion Scientifique', 'Je peux partager des sources ?', 1, DATE_ADD(NOW(), INTERVAL 1 DAY), 2);
+
+-- Reactions & Likes
+-- Post 1 (Bienvenue): Liked by 2, 3. Reacted by 2 (heart), 3 (laugh)
+INSERT INTO `post_likes` (`user_id`, `post_id`) VALUES (2, 1), (3, 1);
+INSERT INTO `post_reactions` (`user_id`, `post_id`, `reaction`) VALUES (2, 1, '❤️'), (3, 1, '😂');
+
+-- Post 2 (Science): Liked by 1. Reacted by 1 (bulb/like)
+INSERT INTO `post_likes` (`user_id`, `post_id`) VALUES (1, 2);
+INSERT INTO `post_reactions` (`user_id`, `post_id`, `reaction`) VALUES (1, 2, '👍');
+
+-- Post 'Découverte du domaine' (ID unknown, using subquery if inserting directly or assuming ID based on order)
+-- Since we are in the SQL block string, we can't easily use variables across inserts unless we use SELECT inside VALUES.
+-- Let's add reactions to the 'Découverte' post using subquery for ID.
+INSERT INTO `post_likes` (`user_id`, `post_id`) SELECT 2, post_id FROM `posts` WHERE title = 'Découverte du domaine' LIMIT 1;
+INSERT INTO `post_reactions` (`user_id`, `post_id`, `reaction`) SELECT 2, post_id, '🤩' FROM `posts` WHERE title = 'Découverte du domaine' LIMIT 1;
+INSERT INTO `post_reactions` (`user_id`, `post_id`, `reaction`) SELECT 3, post_id, '❤️' FROM `posts` WHERE title = 'Découverte du domaine' LIMIT 1;
 
 
 -- Restored Images from Filesystem
@@ -349,61 +379,26 @@ INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES 
 INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038668236-cropped_1769038668216.webp', 'profiles-1769038668236-cropped_1769038668216.webp', NOW(), 1);
 INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038722084-cropped_1769038722033.webp', 'profiles-1769038722084-cropped_1769038722033.webp', NOW(), 1);
 INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769038791325-cropped_1769038791292.webp', 'profiles-1769038791325-cropped_1769038791292.webp', NOW(), 1);
+INSERT INTO `images` (`image_url`,`description`,`uploaded_at`,`user_id`) VALUES ('uploads/profiles/profiles-1769091800539-cropped_1769091800480.webp', 'profiles-1769091800539-cropped_1769091800480.webp', NOW(), 1);
 
-INSERT INTO images (image_url, description, user_id, uploaded_at, post_id)
-SELECT 'https://picsum.photos/id/1018/800/600', 'Nature', 1, NOW(), post_id FROM posts ORDER BY uploaded_at DESC LIMIT 1 OFFSET 0;
+-- Post 1 Images (>5)
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) VALUES ('https://picsum.photos/id/1060/800/600', 'Image Test 10', 1, NOW(), 1);
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) VALUES ('https://picsum.photos/id/1061/800/600', 'Image Test 11', 1, NOW(), 1);
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) VALUES ('https://picsum.photos/id/1062/800/600', 'Image Test 12', 1, NOW(), 1);
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) VALUES ('https://picsum.photos/id/1063/800/600', 'Image Test 13', 1, NOW(), 1);
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) VALUES ('https://picsum.photos/id/1064/800/600', 'Image Test 14', 1, NOW(), 1);
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) VALUES ('https://picsum.photos/id/1065/800/600', 'Image Test 15', 1, NOW(), 1);
 
-INSERT INTO images (image_url, description, user_id, uploaded_at, post_id)
-SELECT 'https://picsum.photos/id/1015/800/600', 'Rivière', 1, NOW(), post_id FROM posts ORDER BY uploaded_at DESC LIMIT 1 OFFSET 2;
+-- Post 'Photo du lac' Images (3)
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1020/800/600', 'Lac 1', 1, NOW(), post_id FROM posts WHERE title = 'Photo du lac';
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1021/800/600', 'Lac 2', 1, NOW(), post_id FROM posts WHERE title = 'Photo du lac';
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1022/800/600', 'Lac 3', 1, NOW(), post_id FROM posts WHERE title = 'Photo du lac';
 
-INSERT INTO images (image_url, description, user_id, uploaded_at, post_id)
-SELECT 'https://picsum.photos/id/1019/800/600', 'Montagne', 1, NOW(), post_id FROM posts ORDER BY uploaded_at DESC LIMIT 1 OFFSET 4;
-
--- ----------------------------
--- Final logic from insert_test_tags.sql
--- ----------------------------
-
--- Clean up existing Date-based tags to avoid duplicates/confusion (Not strictly needed on fresh init, but safe to keep)
-DELETE FROM image_tags WHERE tag_id IN (SELECT tag_id FROM tags WHERE name REGEXP '^[A-Z][a-z]+ [0-9]{4}$'); 
-DELETE FROM tags WHERE name REGEXP '^[A-Z][a-z]+ [0-9]{4}$';
-
--- 1. Create French Month tags (e.g., "Janvier") ONLY based on existing images
-INSERT IGNORE INTO tags (name)
-SELECT DISTINCT ELT(MONTH(uploaded_at), 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre')
-FROM images;
-
--- 2. Create Year tags (e.g., "2025")
-INSERT IGNORE INTO tags (name)
-SELECT DISTINCT CAST(YEAR(uploaded_at) AS CHAR)
-FROM images;
-
--- 3. Link Month tags to images
-INSERT IGNORE INTO image_tags (image_id, tag_id)
-SELECT i.image_id, t.tag_id
-FROM images i
-JOIN tags t ON t.name = ELT(MONTH(i.uploaded_at), 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre');
-
--- 4. Link Year tags to images
-INSERT IGNORE INTO image_tags (image_id, tag_id)
-SELECT i.image_id, t.tag_id
-FROM images i
-JOIN tags t ON t.name = CAST(YEAR(i.uploaded_at) AS CHAR);
-
--- 5. Add some random decorative tags for visual testing (if not already there)
-INSERT IGNORE INTO tags (name) VALUES 
-('Nature'), ('Vacances'), ('Portrait'), ('Paysage'), ('Souvenir'), ('Détente');
-
--- Link them randomly (to images 1-20 for visibility)
-INSERT IGNORE INTO image_tags (image_id, tag_id)
-SELECT i.image_id, t.tag_id
-FROM images i
-JOIN tags t
-WHERE i.image_id <= 20 AND t.name = 'Nature' AND i.image_id % 2 = 0;
-
-INSERT IGNORE INTO image_tags (image_id, tag_id)
-SELECT i.image_id, t.tag_id
-FROM images i
-JOIN tags t
-WHERE i.image_id <= 20 AND t.name = 'Vacances' AND i.image_id % 3 = 0;
+-- Random Images linked to recent posts
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1031/800/600', 'Random 0', 1, NOW(), post_id FROM posts WHERE title = 'Découverte du domaine';
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1032/800/600', 'Random 1', 1, NOW(), post_id FROM posts WHERE title = 'Découverte du domaine';
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1033/800/600', 'Random 2', 1, NOW(), post_id FROM posts WHERE title = 'Découverte du domaine';
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1035/800/600', 'Random 3', 1, NOW(), post_id FROM posts WHERE title = 'Découverte du domaine';
+INSERT INTO images (image_url, description, user_id, uploaded_at, post_id) SELECT 'https://picsum.photos/id/1036/800/600', 'Random 4', 1, NOW(), post_id FROM posts WHERE title = 'Découverte du domaine';
 
 SET FOREIGN_KEY_CHECKS = 1;

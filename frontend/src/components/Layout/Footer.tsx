@@ -39,7 +39,7 @@ export default function Footer() {
                     {/* Column 3 */}
                     <div className={css.col}>
                         <h4>Technique</h4>
-                        <span className={css.technicalText}>API V2.4.8</span>
+                        <span className={css.technicalText}>Chouiperie-v1.0</span>
                         <span className={css.technicalText}>BUILD ID: #VND-2026-001</span>
                     </div>
                 </div>

@@ -1,31 +1,96 @@
 services:
   backend:
-    # Overwrite the command to run in dev mode
-    command: npm run dev
+    build: ./backend
+    container_name: chouiperie-v1-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
     environment:
+      - PORT=5000
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=rootpassword
+      - DB_NAME=chouiperie_v1_db
+      - FRONTEND_ORIGINS=http://localhost,http://localhost:3000
+      - UPLOADS_PATH=/app/uploads
+      - JWT_SECRET=temporaire_secret_a_changer
+      # Hot reloading polling for Windows/WSL stability
       - CHOKIDAR_USEPOLLING=true
-    # Mount the local directory to the container for hot-reloading
+    depends_on:
+      - db
     volumes:
       - ./backend:/app
-      - ./backend/uploads:/app/uploads
-      # Keep node_modules from the container, don't overwrite with local (empty) node_modules if they differ
       - /app/node_modules
+      - ./backend/uploads:/app/uploads
+    command: npm run dev
+    networks:
+      - chouiperie-network
 
   frontend:
-    # Overwrite the command to run in dev mode
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: chouiperie-v1-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+      - ./backend/src/types:/app/backend/src/types
+      # Keep .next build folder to avoid conflicts
+      - /app/frontend/.next
     command: npm run dev
     environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost
       - WATCHPACK_POLLING=true
       - CHOKIDAR_USEPOLLING=true
       - NODE_OPTIONS=--max-old-space-size=4096
-    # Mount the local directory
-    volumes:
-      - ./frontend:/app/frontend
-      # Keep node_modules
-      - /app/frontend/node_modules
-      # Keep .next build folder ? specific for nextjs
-      - /app/frontend/.next
-      # Mount shared types so frontend sees backend changes
-      - ./backend/src/types:/app/backend/src/types
+    depends_on:
+      - backend
+    networks:
+      - chouiperie-network
 
-  # DB and Caddy remain as defined in the main docker-compose.yml
+  db:
+    image: mysql:8.0
+    container_name: chouiperie-v1-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: chouiperie_v1_db
+    # Force UTF8mb4 for emoji support
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - chouiperie-network
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: chouiperie-v1-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - chouiperie-network
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  chouiperie-network:
+    driver: bridge

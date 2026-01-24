@@ -2,18 +2,29 @@
     email {$ACME_EMAIL}
 }
 
-{$DOMAIN_NAME} {
+https://{$DOMAIN_NAME} {
     # Backend API and Uploads
+    # Proxying to internal service 'backend' on port 5000
     handle /api/* {
-        reverse_proxy backend:5000
+        reverse_proxy backend:5000 {
+            header_up X-Forwarded-Proto https
+            header_up X-Forwarded-Port 443
+        }
     }
 
     handle /uploads/* {
-        reverse_proxy backend:5000
+        reverse_proxy backend:5000 {
+            header_up X-Forwarded-Proto https
+            header_up X-Forwarded-Port 443
+        }
     }
 
     # Frontend
+    # Proxying to internal service 'frontend' on port 3000
     handle /* {
-        reverse_proxy frontend:3000
+        reverse_proxy frontend:3000 {
+            header_up X-Forwarded-Proto https
+            header_up X-Forwarded-Port 443
+        }
     }
 }

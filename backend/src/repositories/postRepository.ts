@@ -17,6 +17,7 @@ export async function createPost(title: string | null, content: string, userId: 
 }
 
 export async function getAllPosts(currentUserId: number = 0, limit: number = 10, offset: number = 0): Promise<(PostWithUser & { images: any[] })[]> {
+    await db.query('SET SESSION group_concat_max_len = 100000;');
     const query = `
     SELECT 
         p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,
@@ -77,6 +78,7 @@ export async function getRecentPosts(): Promise<PostWithUser[]> {
 
 
 export async function getPostById(postId: number, currentUserId: number = 0): Promise<(PostWithUser & { images: any[] }) | null> {
+    await db.query('SET SESSION group_concat_max_len = 100000;');
     const query = `
         SELECT 
             p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,
@@ -107,6 +109,7 @@ export async function getPostById(postId: number, currentUserId: number = 0): Pr
 
 
 export async function getReplies(postId: number, currentUserId: number = 0): Promise<(PostWithUser & { images: any[] })[]> {
+    await db.query('SET SESSION group_concat_max_len = 100000;');
     const query = `
     SELECT 
         p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,
@@ -201,6 +204,7 @@ export async function updatePostById(postId: number, title: string, content: str
 }
 
 export async function getPostsByUserId(userId: number, currentUserId: number = 0): Promise<(PostWithUser & { images: any[] })[]> {
+    await db.query('SET SESSION group_concat_max_len = 100000;');
     const query = `
     SELECT 
         p.post_id, p.title, p.content, p.uploaded_at, p.parent_id, p.user_id,

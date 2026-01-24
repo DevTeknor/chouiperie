@@ -40,3 +40,15 @@ export const getCommunityStats = async (req: Request, res: Response) => {
     res.status(500).json({ message: 'Error fetching community stats' });
   }
 };
+
+export const getUserStats = async (req: Request, res: Response) => {
+    try {
+        const userId = (req as any).user.user_id;
+        
+        const stats = await statsRepository.getUserStats(userId);
+        res.json(stats);
+    } catch (error) {
+        console.error('Error in getUserStats controller:', error);
+        res.status(500).json({ message: 'Error fetching user stats' });
+    }
+};

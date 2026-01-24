@@ -2,49 +2,217 @@
 @use '../mixin';
 
 .homePage {
-    background-color: #0f0f0f;
+    background-color: var(--bg-primary);
     min-height: 100vh;
-    // Fix layout gap
-    margin-top: -90px;
-    padding-top: 90px; // Slightly less padding for Home as it has a banner image? 
-                       // Wait, if it has a banner image, maybe we don't want the overlap logic? 
-                       // The user asked to apply the background. I should apply the same gap fix logic too for consistency.
-                       // Actually, let's stick to the EXACT logic requested to remove gaps.
-    padding-top: 90px; // Header is approx 90px?
-                       // SciPage had padding-top: 130px with margin-top: -90px.
-                       // 130 - 90 = 40px visible top padding.
-    // Let's use the same values as SciPage for consistency.
-    padding-top: 90px; // Dashboard usually has an image at the top. 
-                       // If I put padding 130px, the image will start 40px down.
-                       // Let's try to match SciPage exactly first.
-    padding-top: 90px; // Actually, looking at SciPage code again: 
-                       // margin-top: -90px implies it pulls the container UP under the fixed header.
-                       // padding-top: 130px ensures the content starts below the header (90px) + 40px gap.
-                       // Home page has a big image at the top. We probably want the image to start RIGHT under the header or even BEHIND it?
-                       // If I apply the background color, I should apply the layout fix too.
-    
     display: flex;
     flex-direction: column;
-    > img {
+}
+
+// Hero Section
+.heroSection {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: -90px; // Pull under header
+
+    .heroImage {
+        position: absolute;
+        top: 0;
+        left: 0;
         width: 100%;
-        height: 50vh;
+        height: 100%;
         object-fit: cover;
-        border-bottom: 3px solid variables.$peach;
-    }
-    h2 {
-        margin: 6vh 0 3vh 6%;
-        color: variables.$peach;
-        // font-family: variables.$fontSecondary;
-        font-size: 2.5rem;
+        z-index: 0;
+        filter: brightness(0.6); // Darken for text readability
     }
 
-    @include mixin.respond-to(mobile) {
-        > img {
-            height: 30vh;
+    .heroContent {
+        position: relative;
+        z-index: 1;
+        padding: 0 2rem;
+        max-width: 800px;
+        animation: fadeInUp 1s ease-out;
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+
+            span {
+                color: variables.$peach;
+                font-style: italic;
+            }
         }
-        h2 {
-            margin: 4vh 0 2vh 6%;
-            font-size: 2rem;
+
+        p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .ctaButton {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: variables.$peach;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+                background-color: lighten(variables.$peach, 5%);
+            }
         }
     }
+}
+
+// Quick Access Grid
+.quickAccessSection {
+    padding: 4rem 6%;
+    margin-top: -50px; // Overlap hero slightly
+    position: relative;
+    z-index: 2;
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+
+        @include mixin.respond-to(mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.accessCard {
+    background: rgba(30, 30, 30, 0.95); // Dark card
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    &:hover {
+        transform: translateY(-10px);
+        border-color: variables.$peach;
+
+        .iconWrapper {
+            background-color: variables.$peach;
+            color: #fff;
+        }
+    }
+
+    .iconWrapper {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+        transition: background-color 0.3s ease;
+        
+        svg {
+            width: 30px;
+            height: 30px;
+            color: variables.$peach;
+            transition: color 0.3s ease;
+        }
+    }
+
+    h3 {
+        color: var(--text-primary);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+    }
+
+    p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+}
+
+// Esprit du Lieu Section
+.spiritSection {
+    padding: 4rem 6%;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: variables.$peach;
+        margin-bottom: 1.5rem;
+    }
+
+    p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
+    .divider {
+        width: 100px;
+        height: 3px;
+        background-color: variables.$peach;
+        margin: 0 auto;
+    }
+}
+
+// Weather Widget (Mock)
+.weatherWidget {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #fff;
+    z-index: 2;
+
+    @include mixin.respond-to(mobile) {
+        display: none; // Hide on mobile for simplicity or create smaller version
+    }
+
+    .temperature {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .location {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }

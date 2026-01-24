@@ -8,6 +8,12 @@ export interface CommunityStats {
   reactions: number;
 }
 
+export interface UserStats {
+    postsCount: number;
+    imagesCount: number;
+    documentsCount: number;
+}
+
 export async function getCommunityStats(): Promise<CommunityStats> {
   try {
     const [membersResult] = await db.query<RowDataPacket[]>('SELECT COUNT(*) as count FROM users');
@@ -26,3 +32,22 @@ export async function getCommunityStats(): Promise<CommunityStats> {
     throw error;
   }
 }
+
+
+export async function getUserStats(userId: number): Promise<UserStats> {
+    try {
+        const [posts] = await db.query<RowDataPacket[]>('SELECT COUNT(*) as count FROM posts WHERE user_id = ?', [userId]);
+        const [images] = await db.query<RowDataPacket[]>('SELECT COUNT(*) as count FROM images WHERE user_id = ?', [userId]);
+        const [documents] = await db.query<RowDataPacket[]>('SELECT COUNT(*) as count FROM documents WHERE user_id = ?', [userId]);
+
+        return {
+            postsCount: posts[0].count,
+            imagesCount: images[0].count,
+            documentsCount: documents[0].count
+        };
+    } catch (error) {
+        console.error('Error fetching user stats:', error);
+        throw error;
+    }
+}
+
