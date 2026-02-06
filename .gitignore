@@ -1,1 +1,19 @@
-README.md
+# Global exclusions
+.env*
+.vscode/
+*.log
+node_modules/
+.DS_Store
+*.pem
+
+# Database
+db/init.sql
+
+# Backend sensitive data
+backend/uploads/
+backend/logs/
+backend/debug_log.txt
+
+# Documentation
+*.md
+# !README.md

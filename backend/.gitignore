@@ -1,2 +1,14 @@
+# Dependencies
 /node_modules
+
+# Environment
 .env*
+
+# Build and Logs
+dist/
+coverage/
+logs/
+debug_log.txt
+
+# Uploads
+uploads/

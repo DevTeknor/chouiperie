@@ -99,6 +99,9 @@ app.use('/api/ag', agRoutes);
 app.use('/api/documents', documentRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/stats', statsRoutes);
+app.get('/api/test-encoding', (req, res) => {
+    res.json({ message: "Ceci est un test d'encodage : é à è î ô û ç € ❤️" });
+});
 
 app.get('/home', authenticateToken, (req: Request, res: Response) => {
      // authenticateToken adds user to req
